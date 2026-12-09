@@ -300,10 +300,10 @@ const ContactForm = ({ sectionNumber = "08" }: { sectionNumber?: string }) => {
                     className="mt-0.5 w-4 h-4 shrink-0 rounded border-bone/25 bg-carbon text-ember accent-ember focus:outline-none focus:ring-2 focus:ring-ember/20"
                   />
                   <span className="text-bone-dim text-xs leading-relaxed">
-                    I consent to receive appointment confirmations, quote follow-ups, and service
-                    reminders from OJ Exterior Care at the phone number provided. Message frequency
-                    varies. Message &amp; data rates may apply. Reply HELP for help or STOP to opt
-                    out.
+                    Optional: I agree to receive text messages from OJ Exterior Care about my quote,
+                    appointment confirmations, reminders and service updates at the phone number provided.
+                    Consent is not a condition of purchase. Message frequency varies. Message &amp; data
+                    rates may apply. Reply HELP for help or STOP to opt out.
                   </span>
                 </label>
 
@@ -328,9 +328,8 @@ const ContactForm = ({ sectionNumber = "08" }: { sectionNumber?: string }) => {
                 </button>
 
                 <p className="text-bone-dim text-xs leading-relaxed text-center">
-                  By submitting, you agree to receive text messages from OJ Exterior Care about
-                  your quote. Msg &amp; data rates may apply. Msg frequency varies. Consent is not
-                  a condition of purchase. Reply STOP to opt out, HELP for help. See our{" "}
+                  We only text you if you check the box above, and we never share your mobile number
+                  or text consent with third parties for marketing. See our{" "}
                   <a href="/privacy-policy" className="text-ember hover:text-ember-bright underline underline-offset-2">
                     Privacy Policy
                   </a>{" "}
