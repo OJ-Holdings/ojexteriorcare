@@ -66,7 +66,7 @@ const TermsOfService = () => {
             not process or store payment card information through this Site.
           </p>
 
-          <h2 className={h2}>Communications & SMS Terms</h2>
+          <h2 className={h2}>SMS Terms</h2>
           <p className={p}>
             If you request a quote, we may call or email you at the contact details you provide
             to respond to your request. We send text messages only if you opt in, by checking the
@@ -78,7 +78,7 @@ const TermsOfService = () => {
               Message types: quote follow-ups, appointment confirmations and service reminders.
             </li>
             <li>Message frequency varies.</li>
-            <li>Msg &amp; data rates may apply.</li>
+            <li>Message and data rates may apply.</li>
             <li>Consent to receive text messages is not a condition of purchase.</li>
             <li>Reply STOP at any time to opt out. Reply HELP for help.</li>
             <li>

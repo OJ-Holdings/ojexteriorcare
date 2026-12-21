@@ -64,9 +64,11 @@ const PrivacyPolicy = () => {
             <li>Consent to receive text messages is not a condition of purchase.</li>
             <li>Reply STOP at any time to opt out of text messages, or HELP for help.</li>
             <li>
-              We never share or sell your mobile number or your SMS opt-in consent to third
-              parties or affiliates for marketing or promotional purposes. Text messaging
-              originator opt-in data and consent are not shared with any third parties.
+              We do not sell or share your SMS opt-in data or personal information with third
+              parties for marketing purposes. We never share or sell your mobile number or your SMS
+              opt-in consent to third parties or affiliates for marketing or promotional purposes.
+              Text messaging originator opt-in data and consent are not shared with any third
+              parties.
             </li>
             <li>
               Text messaging data is used only to send you the messages you agreed to receive.
