@@ -22,7 +22,7 @@ const TermsOfService = () => {
           <h1 className="font-display font-semibold text-4xl md:text-6xl leading-[1.02] tracking-[-0.03em] text-bone mb-4">
             Terms of Service
           </h1>
-          <p className="text-bone-dim text-sm mb-12">Last updated: October 2026</p>
+          <p className="text-bone-dim text-sm mb-12">Last updated: December 2026</p>
 
           <p className={p}>
             These Terms of Service ("Terms") govern your use of ojexteriorcare.com (the "Site") and
@@ -66,17 +66,36 @@ const TermsOfService = () => {
             not process or store payment card information through this Site.
           </p>
 
-          <h2 className={h2}>Communications & SMS</h2>
+          <h2 className={h2}>Communications & SMS Terms</h2>
           <p className={p}>
-            By submitting your phone number through our Site, chat widget, or contact form, you
-            consent to be contacted by call or text regarding your inquiry or service. Message and
-            data rates may apply, and consent is not a condition of purchase. Reply STOP at any
-            time to opt out of SMS messages. Carriers are not liable for delayed or undelivered
-            messages. See our{" "}
+            If you request a quote, we may call or email you at the contact details you provide
+            to respond to your request. We send text messages only if you opt in, by checking the
+            optional text consent box on our quote forms or by texting us first.
+          </p>
+          <ul className={ul}>
+            <li>Program name: OJ Exterior Care (OJ Holdings LLC).</li>
+            <li>
+              Message types: quote follow-ups, appointment confirmations and service reminders.
+            </li>
+            <li>Message frequency varies.</li>
+            <li>Msg &amp; data rates may apply.</li>
+            <li>Consent to receive text messages is not a condition of purchase.</li>
+            <li>Reply STOP at any time to opt out. Reply HELP for help.</li>
+            <li>
+              Support: email{" "}
+              <a href="mailto:ojexteriorcare@gmail.com" className="text-ember hover:text-ember-bright">
+                ojexteriorcare@gmail.com
+              </a>
+              .
+            </li>
+            <li>Carriers are not liable for delayed or undelivered messages.</li>
+          </ul>
+          <p className={p}>
+            See our{" "}
             <a href="/privacy-policy" className="text-ember hover:text-ember-bright">
               Privacy Policy
             </a>{" "}
-            for full details, including how to opt out.
+            for how we handle your mobile number and text messaging data.
           </p>
 
           <h2 className={h2}>Website Use & Content</h2>

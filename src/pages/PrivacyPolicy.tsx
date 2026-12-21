@@ -22,7 +22,7 @@ const PrivacyPolicy = () => {
           <h1 className="font-display font-semibold text-4xl md:text-6xl leading-[1.02] tracking-[-0.03em] text-bone mb-4">
             Privacy Policy
           </h1>
-          <p className="text-bone-dim text-sm mb-12">Last updated: October 2026</p>
+          <p className="text-bone-dim text-sm mb-12">Last updated: December 2026</p>
 
           <p className={p}>
             OJ Holdings LLC, doing business as OJ Exterior Care ("OJ Exterior Care," "we," "us," or
@@ -51,21 +51,27 @@ const PrivacyPolicy = () => {
             <li>To improve our services and the Site</li>
           </ul>
 
-          <h2 className={h2}>Text Messaging (SMS) Terms</h2>
+          <h2 className={h2}>Text Messaging (SMS)</h2>
           <p className={p}>
-            If you provide your phone number through our website chat widget, contact form, or by
-            texting us directly, you may receive text messages from OJ Exterior Care (OJ Holdings
-            LLC) related to your quote request, scheduling, and service updates.
+            OJ Exterior Care (OJ Holdings LLC) sends text messages only to people who opt in, by
+            checking the optional text consent box on our quote forms or by texting us first.
+            Giving us your phone number alone does not sign you up for text messages. Messages
+            include quote follow-ups, appointment confirmations and service reminders.
           </p>
           <ul className={ul}>
             <li>Message frequency varies.</li>
-            <li>Message and data rates may apply.</li>
-            <li>Consent to receive text messages is not a condition of any purchase.</li>
-            <li>Reply STOP at any time to opt out of text messages, or HELP for assistance.</li>
+            <li>Msg &amp; data rates may apply.</li>
+            <li>Consent to receive text messages is not a condition of purchase.</li>
+            <li>Reply STOP at any time to opt out of text messages, or HELP for help.</li>
             <li>
-              No mobile information, including text messaging originator opt-in data and consent,
-              will be shared with any third parties or affiliates for marketing or promotional
-              purposes.
+              We never share or sell your mobile number or your SMS opt-in consent to third
+              parties or affiliates for marketing or promotional purposes. Text messaging
+              originator opt-in data and consent are not shared with any third parties.
+            </li>
+            <li>
+              Text messaging data is used only to send you the messages you agreed to receive.
+              The service providers that deliver those messages for us process it only for that
+              purpose.
             </li>
           </ul>
 
