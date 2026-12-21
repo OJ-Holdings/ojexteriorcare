@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { LEAD_PREFIX, SPRING_LOCKIN_EVENT, WASHER_SERVICES, type Timing } from "@/config/season";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
+import SmsConsentCheckbox from "@/components/SmsConsentCheckbox";
 
 const inputClass =
   "w-full bg-carbon border border-bone/15 rounded-xl px-4 py-3.5 text-base text-bone placeholder:text-bone-dim/60 focus:outline-none focus:border-ember/60 focus:ring-2 focus:ring-ember/20 transition-all duration-200";
@@ -292,20 +293,7 @@ const ContactForm = ({ sectionNumber = "08" }: { sectionNumber?: string }) => {
                   />
                 </div>
 
-                <label className="flex items-start gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={smsConsent}
-                    onChange={(e) => setSmsConsent(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 shrink-0 rounded border-bone/25 bg-carbon text-ember accent-ember focus:outline-none focus:ring-2 focus:ring-ember/20"
-                  />
-                  <span className="text-bone-dim text-xs leading-relaxed">
-                    Optional: I agree to receive text messages from OJ Exterior Care about my quote,
-                    appointment confirmations, reminders and service updates at the phone number provided.
-                    Consent is not a condition of purchase. Message frequency varies. Message &amp; data
-                    rates may apply. Reply HELP for help or STOP to opt out.
-                  </span>
-                </label>
+                <SmsConsentCheckbox checked={smsConsent} onChange={setSmsConsent} />
 
                 {phase === "winter" && (
                   <p className="flex items-start justify-center gap-2 text-sm text-ice leading-relaxed text-center">
