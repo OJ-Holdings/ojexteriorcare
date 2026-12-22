@@ -11,15 +11,15 @@ export const ReviewWall = () => (
           Read all {REVIEW_COUNT} on Google
         </a>
       </div>
-      <ul tabIndex={0} aria-label="Google reviews" className="snap-row items-start md:block md:columns-2 lg:columns-3 md:gap-5 md:mx-0 md:px-0 md:overflow-visible">
+      <div role="region" tabIndex={0} aria-label="Google reviews" className="snap-row items-start md:block md:columns-2 lg:columns-3 md:gap-5 md:mx-0 md:px-0 md:overflow-visible">
         {REVIEWS.slice(0, 9).map((r) => (
-          <li key={r.name} className="panel rounded-xl p-6 w-[84vw] max-w-[380px] md:w-auto md:max-w-none md:mb-5 break-inside-avoid">
+          <figure key={r.name} className="panel rounded-xl p-6 w-[84vw] max-w-[380px] md:w-auto md:max-w-none md:mb-5 break-inside-avoid">
             <StarRow />
-            <p className="mt-3 text-[1.0625rem] leading-[1.55]">{r.text}</p>
-            <p className="mt-4 font-semibold">{r.name}</p>
-          </li>
+            <blockquote className="mt-3 text-[1.0625rem] leading-[1.55]">{r.text}</blockquote>
+            <figcaption className="mt-4 font-semibold">{r.name}</figcaption>
+          </figure>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 );
