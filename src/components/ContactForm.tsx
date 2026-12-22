@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Loader2, CheckCircle2, ArrowRight, Snowflake } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { LEAD_PREFIX, SPRING_LOCKIN_EVENT, WASHER_SERVICES, type Timing } from "@/config/season";
+import { usePrerenderedForm } from "@/hooks/use-prerendered-form";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
 import SmsConsentCheckbox from "@/components/SmsConsentCheckbox";
 
@@ -26,6 +27,12 @@ const ContactForm = ({ sectionNumber = "08" }: { sectionNumber?: string }) => {
     address: "",
     service_needed: "",
     description: "",
+  });
+
+  const formRef = useRef<HTMLFormElement>(null);
+  const ready = usePrerenderedForm(formRef, ({ timing: _timing, ...typed }, ticked) => {
+    if (Object.keys(typed).length) setFormData((prev) => ({ ...prev, ...typed }));
+    if (ticked.sms_consent) setSmsConsent(true);
   });
 
   const isWasher = WASHER_SERVICES.includes(formData.service_needed);
@@ -169,6 +176,7 @@ const ContactForm = ({ sectionNumber = "08" }: { sectionNumber?: string }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
+              ref={formRef}
               onSubmit={handleSubmit}
               className="surface rounded-2xl p-7 md:p-12"
             >
@@ -305,8 +313,9 @@ const ContactForm = ({ sectionNumber = "08" }: { sectionNumber?: string }) => {
 
                 <button
                   type="submit"
-                  disabled={loading}
-                  className="group btn-shine w-full bg-ember text-carbon py-5 rounded-full font-display font-semibold text-base flex items-center justify-center gap-3 hover:bg-ember-bright glow-ember-sm transition-colors duration-200 disabled:opacity-60"
+                  disabled={loading || !ready}
+                  className="group btn-shine w-full bg-ember text-carbon py-5 rounded-full font-display font-semibold text-base flex items-center justify-center gap-3 hover:bg-ember-bright glow-ember-sm transition-colors duration-200 aria-busy:opacity-60"
+                  aria-busy={loading}
                 >
                   {loading ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
