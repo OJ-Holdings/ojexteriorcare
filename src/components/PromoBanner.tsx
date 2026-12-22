@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Snowflake, X } from "lucide-react";
 import { BANNER } from "@/config/season";
+import { useClientValue } from "@/hooks/use-client-value";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
 
 // Copy, colors, and dismiss keys all come from src/config/season.ts.
 // The close button keeps its 26px look; an invisible ::before widens its tap area to 44x44.
 // The banner sits at the top of the screen, so the extra height goes mostly below the button.
-// The dismissed flag is read synchronously on first render so the banner
-// never pops in after paint and pushes the header down.
+// The banner is in the prerendered HTML. If this visitor already closed it, a small script in the
+// page head (see src/entry-server.tsx) hides it by its data-promo key before first paint, so it
+// never flashes in and pushes the header down.
 const readDismissed = (key: string) => {
   try {
     return sessionStorage.getItem(key) === "1";
@@ -19,7 +21,8 @@ const readDismissed = (key: string) => {
 const PromoBanner = () => {
   const phase = useSeasonPhase();
   const copy = BANNER[phase];
-  const [visible, setVisible] = useState(() => !readDismissed(copy.dismissKey));
+  const dismissed = useClientValue(() => readDismissed(copy.dismissKey), false);
+  const [closed, setClosed] = useState(false);
 
   const dismiss = () => {
     try {
@@ -27,15 +30,15 @@ const PromoBanner = () => {
     } catch {
       /* storage blocked: still close for this view */
     }
-    setVisible(false);
+    setClosed(true);
   };
 
-  if (!visible) return null;
+  if (dismissed || closed) return null;
 
   // Off phase: the exact banner that was live before the winter update.
   if (copy.tone === "ember") {
     return (
-      <div className="relative z-[60] bg-ember text-carbon">
+      <div data-promo={copy.dismissKey} className="relative z-[60] bg-ember text-carbon">
         <div className="container flex items-center justify-center gap-3 py-2 text-center pr-10">
           <span className="hidden sm:inline font-mono font-semibold text-[10px] uppercase tracking-[0.2em] border border-carbon/30 rounded-full px-2.5 py-0.5">
             {copy.pill}
@@ -60,7 +63,7 @@ const PromoBanner = () => {
 
   // Winter phases: same layout, ice background, dark text, one line at every width.
   return (
-    <div className="relative z-[60] bg-ice text-carbon">
+    <div data-promo={copy.dismissKey} className="relative z-[60] bg-ice text-carbon">
       <div className="container flex items-center justify-center gap-1.5 sm:gap-3 py-2 text-center pr-10">
         <Snowflake aria-hidden className="sm:hidden w-3 h-3 shrink-0" strokeWidth={2.25} />
         <span className="hidden sm:inline-flex items-center gap-1.5 shrink-0 font-mono font-semibold text-[10px] uppercase tracking-[0.2em] border border-carbon/30 rounded-full px-2.5 py-0.5">

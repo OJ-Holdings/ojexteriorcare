@@ -84,7 +84,8 @@ const CommercialContactForm = () => {
       }
 
       setSubmitted(true);
-    } catch (error: any) {
+    } catch (e) {
+      const error = e as { message?: string; error_description?: string } | null;
       console.error("Error submitting commercial quote request:", error);
       const msg = error?.message || error?.error_description || JSON.stringify(error);
       toast.error(`Submit failed: ${msg}`);

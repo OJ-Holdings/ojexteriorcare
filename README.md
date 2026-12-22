@@ -7,3 +7,12 @@ TODO: Document your project here
 The site deploys from `main` through Vercel (Oscar's Vercel account). Vercel only builds a commit if its Git author has access to the Vercel project. A commit authored by someone without access (for example a direct push from Jacob) shows "Deployment was blocked" and nothing goes live.
 
 To ship such changes: open a pull request and have Oscar merge it with a merge commit (not squash), or have Oscar push a commit on top. A blocked deployment is not a code problem; the build itself passes.
+
+## Pages and search
+
+`npm run build` prerenders every public page, so its text, title, canonical, social tags and schema are in the HTML before any JavaScript runs.
+
+- **Add a page:** add its route in `src/App.tsx` and its title and description in `src/seo/routes.ts`. The build writes the HTML file and the sitemap entry. `npm test` fails if one is missing.
+- **Unknown URLs** get a real 404 page. `/admin` is kept out of the sitemap and marked noindex.
+- **Anything that depends on the visitor** (today's date, session storage) must match the prerendered HTML on first render. Use `useClientValue` (see `src/hooks/use-client-value.ts`).
+- **Business facts and profile links** live in `src/config/business.ts`.

@@ -6,8 +6,10 @@ import { isWinterPhase } from "@/config/season";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
 
 // ─── Counter hook ────────────────────────────────────────────────
+// Starts at the real number so the prerendered HTML reads "100+", not "0+". The stats are still
+// invisible (fading in) when the count restarts from 0.
 function useCountUp(target: number, duration = 1500, active = false) {
-  const [val, setVal] = useState(0);
+  const [val, setVal] = useState(target);
   const rafRef = useRef<number>();
   const startRef = useRef<number>();
 
@@ -159,30 +161,18 @@ const Hero = () => {
         </motion.a>
 
         {/* Headline */}
-        <div className="mb-8 max-w-5xl">
-          <div className="overflow-hidden pb-1">
-            <motion.h1
-              custom={0}
-              variants={lineVariants}
-              initial="hidden"
-              animate="visible"
-              className="font-display font-semibold text-[13vw] sm:text-[10vw] lg:text-[6.6rem] xl:text-[7.4rem] leading-[0.98] tracking-[-0.04em] text-bone"
-            >
-              Obsessive about
-            </motion.h1>
-          </div>
-          <div className="overflow-hidden pb-2">
-            <motion.h1
-              custom={1}
-              variants={lineVariants}
-              initial="hidden"
-              animate="visible"
-              className="font-display font-semibold text-[13vw] sm:text-[10vw] lg:text-[6.6rem] xl:text-[7.4rem] leading-[0.98] tracking-[-0.04em] text-bone"
-            >
+        <h1 className="mb-8 max-w-5xl font-display font-semibold text-[13vw] sm:text-[10vw] lg:text-[6.6rem] xl:text-[7.4rem] leading-[0.98] tracking-[-0.04em] text-bone">
+          <span className="block overflow-hidden pb-1">
+            <motion.span custom={0} variants={lineVariants} initial="hidden" animate="visible" className="block">
+              Obsessive about{" "}
+            </motion.span>
+          </span>
+          <span className="block overflow-hidden pb-2">
+            <motion.span custom={1} variants={lineVariants} initial="hidden" animate="visible" className="block">
               the <span className="accent-serif text-ember-gradient pr-2">finish.</span>
-            </motion.h1>
-          </div>
-        </div>
+            </motion.span>
+          </span>
+        </h1>
 
         {/* Sub + CTAs */}
         <motion.p

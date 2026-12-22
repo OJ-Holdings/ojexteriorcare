@@ -1,13 +1,14 @@
 import { Phone, Mail, MessageCircle, ArrowUpRight } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { BUILD_YEAR } from "@/build-info";
+import { CITY_PAGES, SERVICE_PAGES, SOCIALS } from "@/config/business";
+import { useClientValue } from "@/hooks/use-client-value";
 
 const services = [
-  "House Washing",
-  "Driveway Cleaning",
-  "Patio Cleaning",
-  "Sidewalk Cleaning",
-  "Deck Cleaning",
-  "Window Cleaning",
+  { label: "House Washing", href: "/#services" },
+  ...SERVICE_PAGES,
+  { label: "Sidewalk Cleaning", href: "/#services" },
+  { label: "Deck Cleaning", href: "/#services" },
 ];
 
 const areas = [
@@ -20,14 +21,8 @@ const areas = [
   "Cook County, IL",
 ];
 
-const socials = [
-  { label: "Instagram", href: "https://www.instagram.com/ojexteriorcare/" },
-  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61579825178604" },
-  { label: "TikTok", href: "https://www.tiktok.com/@oj.exterior.care" },
-  { label: "YouTube", href: "https://www.youtube.com/@ojexteriorcare" },
-];
-
 const Footer = () => {
+  const year = useClientValue(() => new Date().getFullYear(), BUILD_YEAR);
   return (
     <footer className="relative bg-carbon-2/60 border-t border-bone/10 overflow-hidden grain">
       {/* Ambient glow */}
@@ -62,9 +57,9 @@ const Footer = () => {
             <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone-dim mb-5">Services</h4>
             <ul className="space-y-2.5">
               {services.map((s) => (
-                <li key={s}>
-                  <a href="/#services" className="text-sm text-bone/70 hover:text-ember transition-colors duration-200">
-                    {s}
+                <li key={s.label}>
+                  <a href={s.href} className="text-sm text-bone/70 hover:text-ember transition-colors duration-200">
+                    {s.label}
                   </a>
                 </li>
               ))}
@@ -82,6 +77,13 @@ const Footer = () => {
             </ul>
             <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone-dim mb-5">Service Areas</h4>
             <ul className="space-y-2.5">
+              {CITY_PAGES.map((c) => (
+                <li key={c.href}>
+                  <a href={c.href} className="text-sm text-bone/70 hover:text-ember transition-colors duration-200">
+                    {c.label}
+                  </a>
+                </li>
+              ))}
               {areas.map((a) => (
                 <li key={a} className="text-sm text-bone/70">{a}</li>
               ))}
@@ -109,7 +111,7 @@ const Footer = () => {
             </ul>
 
             <div className="flex gap-4 mt-7">
-              {socials.map((s) => (
+              {SOCIALS.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -128,7 +130,7 @@ const Footer = () => {
         {/* Bottom rule */}
         <div className="border-t border-bone/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone-dim">
-            © {new Date().getFullYear()} OJ Exterior Care. All rights reserved.
+            © {year} OJ Exterior Care. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
             <a

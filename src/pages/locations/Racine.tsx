@@ -24,8 +24,6 @@ const Racine = () => (
     intro="From downtown Racine driveways to lakefront patios in Wind Point, we've seen what Wisconsin winters and summer storms do to exterior surfaces. Our team brings commercial-grade equipment and genuine attention to detail. You'll notice the difference before we even pack up."
     services={services}
     neighborhoods={neighborhoods}
-    metaTitle="House Washing & Pressure Washing in Racine, WI | OJ Exterior Care"
-    metaDescription="House washing, pressure washing and window cleaning in Racine, WI and across Racine County. Free quotes: (262) 515-3083."
   />
 );
 

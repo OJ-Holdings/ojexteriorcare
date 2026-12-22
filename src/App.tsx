@@ -1,9 +1,10 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import CustomCursor from "@/components/CustomCursor";
+import PageTitle from "@/components/PageTitle";
 import ScrollProgress from "@/components/ScrollProgress";
 
 // Core pages
@@ -35,31 +36,30 @@ const App = () => (
       <ScrollProgress />
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <Routes>
-          {/* Core */}
-          <Route path="/" element={<Index />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/our-work" element={<OurWork />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/commercial" element={<Commercial />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/terms-of-service" element={<TermsOfService />} />
+      <PageTitle />
+      <Routes>
+        {/* Core */}
+        <Route path="/" element={<Index />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/our-work" element={<OurWork />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/commercial" element={<Commercial />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-service" element={<TermsOfService />} />
 
-          {/* Location landing pages */}
-          <Route path="/pressure-washing-kenosha" element={<Kenosha />} />
-          <Route path="/pressure-washing-racine" element={<Racine />} />
-          <Route path="/pressure-washing-zion-il" element={<Zion />} />
+        {/* Location landing pages */}
+        <Route path="/pressure-washing-kenosha" element={<Kenosha />} />
+        <Route path="/pressure-washing-racine" element={<Racine />} />
+        <Route path="/pressure-washing-zion-il" element={<Zion />} />
 
-          {/* Service detail pages */}
-          <Route path="/services/driveway-pressure-washing" element={<DrivewayPressureWashing />} />
-          <Route path="/services/window-cleaning" element={<WindowCleaning />} />
-          <Route path="/services/patio-cleaning" element={<PatioCleaning />} />
+        {/* Service detail pages */}
+        <Route path="/services/driveway-pressure-washing" element={<DrivewayPressureWashing />} />
+        <Route path="/services/window-cleaning" element={<WindowCleaning />} />
+        <Route path="/services/patio-cleaning" element={<PatioCleaning />} />
 
-          {/* Catch-all */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+        {/* Catch-all */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </TooltipProvider>
   </QueryClientProvider>
 );

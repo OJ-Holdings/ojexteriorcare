@@ -23,8 +23,6 @@ const Zion = () => (
     intro="Just south of Kenosha, Zion and the surrounding north shore Illinois communities are a natural part of our service area. We make the drive so you get the same quality and reliability as our Wisconsin clients, no upcharge, no hassle. Tell us what needs cleaning and we'll get you a number, fast."
     services={services}
     neighborhoods={neighborhoods}
-    metaTitle="House Washing & Pressure Washing in Zion, IL | OJ Exterior Care"
-    metaDescription="House washing, pressure washing and window cleaning in Zion, IL and across Lake County. Free quotes: (262) 515-3083."
   />
 );
 
