@@ -63,7 +63,7 @@ const HeroMedia = () => {
         // One pixel in on each side, so the still stays the largest thing on screen and the browser times the page by it
         className={`absolute inset-y-0 inset-x-px w-[calc(100%-2px)] h-full object-cover transition-opacity duration-700 ${shown ? "opacity-100" : "opacity-0"}`}
       />
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,hsl(var(--carbon))_4%,hsl(var(--carbon)/.86)_34%,hsl(var(--carbon)/.25)_66%,hsl(var(--carbon)/.6)_100%)] md:bg-[linear-gradient(75deg,hsl(var(--carbon)/.94)_8%,hsl(var(--carbon)/.62)_42%,transparent_72%),linear-gradient(to_bottom,hsl(var(--carbon)/.6),transparent_22%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,hsl(var(--carbon))_4%,hsl(var(--carbon)/.88)_38%,hsl(var(--carbon)/.42)_66%,hsl(var(--carbon)/.6)_100%)] md:bg-[linear-gradient(75deg,hsl(var(--carbon)/.94)_8%,hsl(var(--carbon)/.62)_42%,transparent_72%),linear-gradient(to_bottom,hsl(var(--carbon)/.6),transparent_22%)]" />
       {shown && (
         <button
           type="button"

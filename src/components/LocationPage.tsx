@@ -31,7 +31,7 @@ const LocationPage = ({ path }: { path: string }) => {
           </div>
           {heroPair && (
             <div>
-              <Compare pair={heroPair} priority ratio={1} sizes="(min-width: 1024px) 560px, 92vw" />
+              <Compare pair={heroPair} priority ratio={1} sizes="(min-width: 1024px) 560px, 62vw" />
               <p className="small mt-3">
                 {heroPair.title}, {heroPair.town}. Drag the handle.
               </p>

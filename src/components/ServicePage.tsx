@@ -32,7 +32,7 @@ const ServicePage = ({ path }: { path: string }) => {
           </div>
           {heroPair && (
             <div>
-              <Compare pair={heroPair} priority sizes="(min-width: 1024px) 560px, 92vw" />
+              <Compare pair={heroPair} priority sizes="(min-width: 1024px) 560px, 62vw" />
               <p className="small mt-3">
                 {heroPair.title}, {heroPair.town}. Drag the handle.
               </p>
@@ -88,7 +88,7 @@ const ServicePage = ({ path }: { path: string }) => {
           <h2 className="h-lg">{s.pairs.length > 1 ? "More before and afters" : "Before and after"}</h2>
           <div className={`mt-8 md:mt-11 grid gap-8 md:gap-6 ${s.pairs.length === 1 ? "max-w-[820px]" : s.pairs.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
             {s.pairs.map((slug) => (
-              <PairFigure key={slug} pair={pair(slug)} ratio={s.pairs.length === 1 ? 1.5 : s.pairs.length === 3 ? 1 : 1.15} sizes="(min-width: 768px) 600px, 92vw" />
+              <PairFigure key={slug} pair={pair(slug)} ratio={s.pairs.length === 1 ? 1.5 : s.pairs.length === 3 ? 1 : 1.15} sizes="(min-width: 768px) 600px, 62vw" />
             ))}
           </div>
           <p className="mt-9">

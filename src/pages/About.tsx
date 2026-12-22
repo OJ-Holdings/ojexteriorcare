@@ -25,7 +25,7 @@ const About = () => (
           </div>
         </div>
         <figure>
-          <Photo name="founders" alt="Oscar and Jacob, co-founders of OJ Exterior Care" ratio={3 / 4} priority sizes="(min-width: 1024px) 540px, 92vw" className="rounded-xl w-full aspect-[4/5] object-cover object-top" />
+          <Photo name="founders" alt="Oscar and Jacob, co-founders of OJ Exterior Care" ratio={3 / 4} priority sizes="(min-width: 1024px) 540px, 62vw" className="rounded-xl w-full aspect-[4/5] object-cover object-top" />
           <figcaption className="small mt-3">Oscar and Jacob, co-founders</figcaption>
         </figure>
       </div>

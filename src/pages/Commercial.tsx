@@ -35,7 +35,7 @@ const Commercial = () => (
           </div>
         </div>
         <figure>
-          <Photo name="office-half-clean" alt="Cleaning an office window: the left side is clear, the right side still has a hazy film" ratio={4 / 3} priority sizes="(min-width: 1024px) 560px, 92vw" className="w-full rounded-xl aspect-[4/3] object-cover" />
+          <Photo name="office-half-clean" alt="Cleaning an office window: the left side is clear, the right side still has a hazy film" ratio={4 / 3} priority sizes="(min-width: 1024px) 560px, 62vw" className="w-full rounded-xl aspect-[4/3] object-cover" />
           <figcaption className="small mt-3">Halfway through an office window in Union Grove. Left side done, right side not yet.</figcaption>
         </figure>
       </div>
@@ -93,7 +93,7 @@ const Commercial = () => (
 
     <section className="tone-paper band">
       <div className="container grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-        <Photo name="office-building" alt="Two-story office building in Union Grove with long rows of windows" ratio={4 / 3} sizes="(min-width: 1024px) 600px, 92vw" className="w-full rounded-xl aspect-[4/3] object-cover" />
+        <Photo name="office-building" alt="Two-story office building in Union Grove with long rows of windows" ratio={4 / 3} sizes="(min-width: 1024px) 600px, 62vw" className="w-full rounded-xl aspect-[4/3] object-cover" />
         <div>
           <h2 className="h-lg">Easy to deal with</h2>
           <ul className="mt-6 border-t-2 border-fg">

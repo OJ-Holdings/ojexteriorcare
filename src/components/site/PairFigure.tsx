@@ -3,7 +3,7 @@ import Compare from "./Compare";
 import Photo from "./Photo";
 
 /** A before and after with its caption: a slider when the photos line up, two photos when they don't. */
-const PairFigure = ({ pair, sizes = "(min-width: 1024px) 400px, 90vw", ratio, hideTown }: { pair: Pair; sizes?: string; ratio?: number; hideTown?: boolean }) => (
+const PairFigure = ({ pair, sizes = "(min-width: 1024px) 400px, 62vw", ratio, hideTown }: { pair: Pair; sizes?: string; ratio?: number; hideTown?: boolean }) => (
   <figure>
     {pair.sideBySide ? (
       <div className="grid grid-cols-2 gap-1 rounded-xl overflow-hidden" style={{ aspectRatio: ratio ?? 1 }}>

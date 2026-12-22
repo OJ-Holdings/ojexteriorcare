@@ -63,7 +63,7 @@ export const Results = () => {
           </p>
         </div>
         <div>
-          <Compare key={p.slug} pair={p} ratio={Math.max(1, Math.min(p.ratio, 1.2))} sizes="(min-width: 1024px) 680px, 92vw" />
+          <Compare key={p.slug} pair={p} ratio={Math.max(1, Math.min(p.ratio, 1.2))} sizes="(min-width: 1024px) 680px, 62vw" />
           <p className="small mt-3">
             {p.title}, {p.town}
           </p>
@@ -182,7 +182,7 @@ const STEPS = [
 export const Founders = () => (
   <section className="tone-paper band" id="about-us">
     <div className="container grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-20 items-center">
-      <Photo name="founders" alt="Oscar and Jacob, owners of OJ Exterior Care" ratio={3 / 4} sizes="(min-width: 1024px) 540px, 92vw" className="rounded-xl w-full aspect-[4/5] object-cover object-top" />
+      <Photo name="founders" alt="Oscar and Jacob, owners of OJ Exterior Care" ratio={3 / 4} sizes="(min-width: 1024px) 540px, 62vw" className="rounded-xl w-full aspect-[4/5] object-cover object-top" />
       <div>
         <h2 className="h-lg max-w-[13ch]">You hire us, you get us</h2>
         <p className="lede mt-5 max-w-[48ch]">We're Oscar and Jacob, two guys from Kenosha who started OJ in 2025. We answer the phone, and one of us signs off on every job.</p>
