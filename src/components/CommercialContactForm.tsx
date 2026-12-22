@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Loader2, CheckCircle2, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import SmsConsentCheckbox from "@/components/SmsConsentCheckbox";
+import { usePrerenderedForm } from "@/hooks/use-prerendered-form";
 
 const inputClass =
   "w-full bg-carbon border border-bone/15 rounded-xl px-4 py-3.5 text-base text-bone placeholder:text-bone-dim/60 focus:outline-none focus:border-ember/60 focus:ring-2 focus:ring-ember/20 transition-all duration-200";
@@ -24,6 +25,13 @@ const CommercialContactForm = () => {
     service_needed: "",
     water_access: "",
     description: "",
+  });
+
+  const formRef = useRef<HTMLFormElement>(null);
+  const ready = usePrerenderedForm(formRef, (typed, ticked) => {
+    if (Object.keys(typed).length) setFormData((prev) => ({ ...prev, ...typed }));
+    if (ticked.sms_consent) setSmsConsent(true);
+    if (ticked.recurring_interest) setRecurringInterest(true);
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -145,6 +153,7 @@ const CommercialContactForm = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
+              ref={formRef}
               onSubmit={handleSubmit}
               className="surface rounded-2xl p-7 md:p-12"
             >
@@ -274,6 +283,7 @@ const CommercialContactForm = () => {
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
                     type="checkbox"
+                    name="recurring_interest"
                     checked={recurringInterest}
                     onChange={(e) => setRecurringInterest(e.target.checked)}
                     className="mt-0.5 w-4 h-4 shrink-0 rounded border-bone/25 bg-carbon text-ember accent-ember focus:outline-none focus:ring-2 focus:ring-ember/20"
@@ -288,8 +298,9 @@ const CommercialContactForm = () => {
 
                 <button
                   type="submit"
-                  disabled={loading}
-                  className="group btn-shine w-full bg-ember text-carbon py-5 rounded-full font-display font-semibold text-base flex items-center justify-center gap-3 hover:bg-ember-bright glow-ember-sm transition-colors duration-200 disabled:opacity-60"
+                  disabled={loading || !ready}
+                  className="group btn-shine w-full bg-ember text-carbon py-5 rounded-full font-display font-semibold text-base flex items-center justify-center gap-3 hover:bg-ember-bright glow-ember-sm transition-colors duration-200 aria-busy:opacity-60"
+                  aria-busy={loading}
                 >
                   {loading ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
