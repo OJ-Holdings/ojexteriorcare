@@ -110,7 +110,7 @@ const Footer = () => {
               </li>
             </ul>
 
-            <div className="flex gap-4 mt-7">
+            <div className="flex flex-wrap gap-x-4 gap-y-2.5 mt-7">
               {SOCIALS.map((s) => (
                 <a
                   key={s.label}
