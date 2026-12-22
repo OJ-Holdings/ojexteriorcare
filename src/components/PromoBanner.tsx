@@ -40,10 +40,10 @@ const PromoBanner = () => {
     return (
       <div data-promo={copy.dismissKey} className="relative z-[60] bg-ember text-carbon">
         <div className="container flex items-center justify-center gap-3 py-2 text-center pr-10">
-          <span className="hidden sm:inline font-mono font-semibold text-[10px] uppercase tracking-[0.2em] border border-carbon/30 rounded-full px-2.5 py-0.5">
+          <span className="hidden sm:inline font-semibold text-sm leading-tight border border-carbon/30 rounded-full px-2.5 py-0.5">
             {copy.pill}
           </span>
-          <p className="font-mono font-medium text-[11px] sm:text-xs uppercase tracking-[0.1em]">
+          <p className="font-semibold text-[15px] leading-snug">
             {copy.text}{" "}
             <a href="#contact" className="font-semibold underline underline-offset-4 hover:opacity-75 transition-opacity">
               {copy.cta} →
@@ -66,11 +66,11 @@ const PromoBanner = () => {
     <div data-promo={copy.dismissKey} className="relative z-[60] bg-ice text-carbon">
       <div className="container flex items-center justify-center gap-1.5 sm:gap-3 py-2 text-center pr-10">
         <Snowflake aria-hidden className="sm:hidden w-3 h-3 shrink-0" strokeWidth={2.25} />
-        <span className="hidden sm:inline-flex items-center gap-1.5 shrink-0 font-mono font-semibold text-[10px] uppercase tracking-[0.2em] border border-carbon/30 rounded-full px-2.5 py-0.5">
+        <span className="hidden sm:inline-flex items-center gap-1.5 shrink-0 font-semibold text-sm leading-tight border border-carbon/30 rounded-full px-2.5 py-0.5">
           <Snowflake aria-hidden className="w-3 h-3" strokeWidth={2.25} />
           {copy.pill}
         </span>
-        <p className="min-w-0 whitespace-nowrap max-[359px]:whitespace-normal font-mono font-medium text-[10px] sm:text-[11px] xl:text-xs uppercase tracking-[0.02em] sm:tracking-[0.1em] lg:tracking-[0.05em] xl:tracking-[0.1em]">
+        <p className="min-w-0 font-semibold text-[15px] leading-snug max-[359px]:text-sm">
           <span className="lg:hidden">{copy.textShort}</span>
           <span className="hidden lg:inline">{copy.text}</span>{" "}
           <a href="#contact" className="font-semibold underline underline-offset-4 hover:opacity-75 transition-opacity">

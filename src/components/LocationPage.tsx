@@ -1,163 +1,120 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Phone, MapPin, Star, Check } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { ArrowRight } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import { city } from "@/content/cities";
+import { service } from "@/content/services";
+import { CLIPS, pair } from "@/content/work";
+import Clip from "./site/Clip";
+import Compare from "./site/Compare";
+import Cta from "./site/Cta";
+import Faqs from "./site/Faqs";
+import { ClipRow } from "./site/HomeSections";
+import Page from "./site/Page";
+import PairFigure from "./site/PairFigure";
+import { Rating } from "./site/Stars";
 
-interface LocationPageProps {
-  city: string;
-  state: string;
-  headline: string;
-  subheadline: string;
-  intro: string;
-  services: string[];
-  neighborhoods?: string[];
-}
-
-const trustItems = (city: string) => [
-  "5.0 Google Rating",
-  "Fully Insured",
-  city === "Kenosha" ? "Local to Kenosha" : `Serving ${city}`,
-  "Free Quotes",
-];
-
-const LocationPage = ({
-  city,
-  state,
-  headline,
-  subheadline,
-  intro,
-  services,
-  neighborhoods = [],
-}: LocationPageProps) => {
+const LocationPage = ({ path }: { path: string }) => {
+  const c = city(path);
+  const heroPair = "pair" in c.hero ? pair(c.hero.pair) : null;
+  const heroClip = "clip" in c.hero ? CLIPS[c.hero.clip] : null;
   return (
-    <div className="min-h-screen bg-carbon">
-      <div className="fixed top-0 inset-x-0 z-50">
-        <Header />
-      </div>
-
-      {/* Hero */}
-      <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 overflow-hidden grain">
-        <div
-          aria-hidden
-          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, hsl(var(--ember) / 0.10) 0%, transparent 65%)", filter: "blur(60px)" }}
-        />
-        <div className="container relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
-            <div className="glass rounded-full px-4 py-2 flex items-center gap-2.5 w-fit mb-8">
-              <MapPin className="w-3.5 h-3.5 text-ember" strokeWidth={1.5} />
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone/90">
-                {city}, {state}
-              </span>
+    <Page>
+      <section className="tone-dark pt-28 md:pt-40 pb-14 md:pb-24">
+        <div className="container grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-9 lg:gap-16 items-center">
+          <div>
+            <h1 className="h-lg !text-[clamp(2.7rem,1.7rem+4vw,5.2rem)] !leading-[0.92]">{c.h1}</h1>
+            <p className="lede mt-5 max-w-[48ch]">{c.lede}</p>
+            <Cta className="mt-7" />
+            <div className="mt-3 flex flex-wrap items-center gap-x-6">
+              <Rating />
+              <span className="small">Fully insured</span>
             </div>
-            <h1 className="font-display font-semibold text-5xl md:text-7xl leading-[1.0] tracking-[-0.04em] text-bone mb-6 max-w-4xl">
-              {headline}{" "}
-              <span className="accent-serif text-ember-gradient">{city}.</span>
-            </h1>
-            <p className="text-bone-dim text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">{subheadline}</p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="#contact"
-                className="group btn-shine bg-ember text-carbon px-8 py-4 rounded-full font-display font-semibold text-base flex items-center gap-2.5 hover:bg-ember-bright glow-ember-sm transition-colors duration-200"
-              >
-                Get a Free Quote
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
-              </a>
-              <a
-                href="tel:+12625153083"
-                className="glass text-bone px-8 py-4 rounded-full font-display font-medium text-base flex items-center gap-2.5 hover:border-bone/25 transition-colors duration-200"
-              >
-                <Phone className="w-4 h-4 text-ember" /> (262) 515-3083
-              </a>
+          </div>
+          {heroPair && (
+            <div>
+              <Compare pair={heroPair} priority ratio={1} sizes="(min-width: 1024px) 560px, 92vw" />
+              <p className="small mt-3">
+                {heroPair.title}, {heroPair.town}. Drag the handle.
+              </p>
             </div>
-          </motion.div>
+          )}
+          {heroClip && (
+            <div className="w-full max-w-[440px] lg:justify-self-end">
+              <Clip clip={heroClip} priority />
+              <p className="small mt-3">
+                {heroClip.title}, {heroClip.town}
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Trust strip */}
-      <div className="bg-carbon-2 border-y border-bone/10">
-        <div className="container py-4 flex flex-wrap justify-center gap-x-10 gap-y-2">
-          {trustItems(city).map((t) => (
-            <span key={t} className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-bone/70">
-              <span className="text-ember" aria-hidden>✦</span> {t}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* About + services */}
-      <section className="py-16 md:py-24 bg-carbon-2/50">
+      <section className="tone-paper band">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-              <span className="eyebrow block mb-5">
-                Professional Exterior Cleaning in {city}
-              </span>
-              <p className="font-serif text-xl md:text-2xl text-bone/85 leading-relaxed mb-8">{intro}</p>
-              {neighborhoods.length > 0 && (
-                <>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone-dim mb-4">
-                    Areas we serve in {city}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {neighborhoods.map((n) => (
-                      <span key={n} className="glass rounded-full px-3.5 py-1.5 font-mono text-[11px] text-bone/80">
-                        {n}
-                      </span>
-                    ))}
-                  </div>
-                </>
-              )}
-            </motion.div>
-
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1, duration: 0.5 }}>
-              <span className="eyebrow block mb-5">Services Available in {city}</span>
-              <ul className="border-t border-bone/10">
-                {services.map((s, i) => (
-                  <li key={s} className="flex items-center gap-4 py-3.5 border-b border-bone/10">
-                    <span className="font-mono text-[10px] text-bone-dim tabular-nums shrink-0">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-display font-medium text-lg text-bone flex-1">{s}</span>
-                    <Check className="w-4 h-4 text-leaf shrink-0" />
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+          <h2 className="h-lg max-w-[18ch]">{c.homesTitle}</h2>
+          <p className="lede mt-4 max-w-[54ch]">{c.homesIntro}</p>
+          <div className="mt-9 md:mt-12 grid md:grid-cols-2 gap-x-16">
+            {c.homes.map((h) => (
+              <div key={h.title} className="border-t-2 border-fg pt-5 pb-9" data-rv>
+                <h3 className="h-md">{h.title}</h3>
+                <p className="txt mt-3 max-w-[54ch]">{h.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Social proof */}
-      <section className="py-16 md:py-24">
+      <section className="tone-white band">
         <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <div className="flex justify-center gap-1 mb-6" aria-label="5 star review">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-ember text-ember" />
-              ))}
-            </div>
-            <blockquote className="font-serif text-2xl md:text-3xl text-bone/90 leading-relaxed mb-6">
-              &ldquo;I highly recommend OJ Exterior Care. They did an extraordinary job
-              on my back patio and my side walkway. These are hard working young men
-              and they deliver a quality product at a reasonable price.&rdquo;
-            </blockquote>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-bone-dim">
-              Andrew Capobianco, Google review
-            </p>
-          </motion.div>
+          <h2 className="h-lg max-w-[18ch]">{c.workTitle}</h2>
+          <p className="lede mt-4 max-w-[54ch]">{c.workIntro}</p>
+          <div className={`mt-8 md:mt-11 grid gap-8 md:gap-6 ${c.pairs.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+            {c.pairs.map((slug) => (
+              <PairFigure key={slug} pair={pair(slug)} ratio={c.pairs.length === 3 ? 1 : 1.15} />
+            ))}
+          </div>
         </div>
       </section>
 
+      <section className="tone-paper band">
+        <div className="container grid lg:grid-cols-2 gap-14 lg:gap-20">
+          <div>
+            <h2 className="h-lg">Services and prices</h2>
+            <ul className="mt-7 border-t-2 border-fg">
+              {c.services.map((row) => {
+                const s = service(row.path);
+                return (
+                  <li key={row.path} className="border-b rule">
+                    <a href={row.path} className="group flex items-center justify-between gap-5 py-4">
+                      <span>
+                        <span className="h-sm block group-hover:text-hot transition-colors">{s.name}</span>
+                        <span className="txt !text-base">{row.note}</span>
+                      </span>
+                      <ArrowRight className="w-5 h-5 shrink-0 hot" aria-hidden />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="small mt-4">$150 minimum per visit. We never charge more than we quote.</p>
+          </div>
+          <div>
+            <h2 className="h-lg">{c.areasTitle}</h2>
+            <dl className="mt-7 border-t-2 border-fg">
+              {c.areas.map((a) => (
+                <div key={a.name} className="border-b rule py-4">
+                  <dt className="h-sm">{a.name}</dt>
+                  <dd className="txt !text-base mt-1">{a.places}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <ClipRow clips={c.clips} title="How we work" />
+      <Faqs items={c.faqs} title={`${c.city} questions`} tone="tone-white" />
       <ContactForm />
-      <Footer />
-    </div>
+    </Page>
   );
 };
 

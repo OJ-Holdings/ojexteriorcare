@@ -1,214 +1,117 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Phone, ShieldCheck, AppWindow, Droplets, Repeat, Quote, Clock } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { Check } from "lucide-react";
 import CommercialContactForm from "@/components/CommercialContactForm";
+import Clip from "@/components/site/Clip";
+import Cta from "@/components/site/Cta";
+import Faqs from "@/components/site/Faqs";
+import Page from "@/components/site/Page";
+import Photo from "@/components/site/Photo";
+import { Rating } from "@/components/site/Stars";
+import { COMMERCIAL_FAQS } from "@/content/services";
+import { CLIPS, pair } from "@/content/work";
 
 const services = [
-  {
-    icon: AppWindow,
-    title: "Storefront Window Cleaning",
-    description:
-      "Interior and exterior glass, streak-free. Our flagship commercial service, available as a one-time clean or a recurring plan.",
-    tag: "Recurring available",
-  },
-  {
-    icon: Droplets,
-    title: "Storefront & Entryway Washing",
-    description:
-      "Entryways, awnings, and small paved areas cleaned up front. Requires an accessible outdoor water spigot on site.",
-    tag: "Water access required",
-  },
-  {
-    icon: Repeat,
-    title: "Sidewalk & Walkway Cleaning",
-    description:
-      "Keep the approach to your business looking maintained year-round, scheduled around your open hours.",
-    tag: "One-time or recurring",
-  },
+  { t: "Window cleaning", d: "Storefront and office glass, inside and out. Once, monthly or quarterly." },
+  { t: "Entryways and awnings", d: "The spot every customer walks through. We need an outdoor spigot on site." },
+  { t: "Sidewalks and walkways", d: "Dirt, algae and stains off the approach, done around your open hours." },
 ];
-
-const trust = [
-  { icon: ShieldCheck, label: "Insured", detail: "$1M general liability. COI available on request." },
-  { icon: Clock, label: "Flexible scheduling", detail: "Early morning, evening, or closed hours. Your call." },
-  { icon: Repeat, label: "Recurring plans", detail: "Monthly or quarterly service, no long-term contract lock-in." },
+const facts = [
+  "$1M general liability. Certificate of insurance on request.",
+  "Early morning, evening or closed hours. You pick.",
+  "Monthly or quarterly service with no long-term contract.",
+  "You deal with the owners, not a call center.",
 ];
+const office = pair("office-window");
 
-const steps = [
-  { t: "Quick call or site visit", d: "Tell us about the property so we can scope the job accurately." },
-  { t: "Custom quote", d: "Priced on actual scope and access, not a generic rate card for commercial work." },
-  { t: "Scheduled around you", d: "We work around your business hours so cleaning never disrupts customers." },
-];
-
-const Commercial = () => {
-  return (
-    <div className="min-h-screen bg-carbon">
-      <div className="fixed top-0 inset-x-0 z-50">
-        <Header />
+const Commercial = () => (
+  <Page quoteHref="#commercial-contact">
+    <section className="tone-dark pt-28 md:pt-40 pb-14 md:pb-24">
+      <div className="container grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-9 lg:gap-16 items-center">
+        <div>
+          <h1 className="h-lg !text-[clamp(2.7rem,1.7rem+4vw,5.2rem)] !leading-[0.92]">Commercial window and storefront cleaning</h1>
+          <p className="lede mt-5 max-w-[48ch]">For shops, offices and small buildings in southeast Wisconsin and northern Illinois. We work around your hours, so your customers only see the result.</p>
+          <Cta href="#commercial-contact" label="Get a commercial quote" className="mt-7" />
+          <div className="mt-3">
+            <Rating />
+          </div>
+        </div>
+        <figure>
+          <Photo name="office-half-clean" alt="Cleaning an office window: the left side is clear, the right side still has a hazy film" ratio={4 / 3} priority sizes="(min-width: 1024px) 560px, 92vw" className="w-full rounded-xl aspect-[4/3] object-cover" />
+          <figcaption className="small mt-3">Halfway through an office window in Union Grove. Left side done, right side not yet.</figcaption>
+        </figure>
       </div>
+    </section>
 
-      {/* Hero */}
-      <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 overflow-hidden grain">
-        <div
-          aria-hidden
-          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, hsl(var(--ember) / 0.10) 0%, transparent 65%)", filter: "blur(60px)" }}
-        />
-        <div className="container relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
-            <div className="glass rounded-full px-4 py-2 flex items-center gap-2.5 w-fit mb-8">
-              <ShieldCheck className="w-3.5 h-3.5 text-ember" strokeWidth={1.5} />
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone/90">
-                Commercial &middot; Southeast WI
-              </span>
+    <section className="tone-paper band">
+      <div className="container">
+        <h2 className="h-lg max-w-[16ch]">What we do for businesses</h2>
+        <div className="mt-9 grid md:grid-cols-3 gap-x-10 gap-y-2">
+          {services.map((s) => (
+            <div key={s.t} className="border-t-2 border-fg pt-5 pb-7">
+              <h3 className="h-md">{s.t}</h3>
+              <p className="txt mt-3">{s.d}</p>
             </div>
-            <h1 className="font-display font-semibold text-5xl md:text-7xl leading-[1.0] tracking-[-0.04em] text-bone mb-6 max-w-4xl">
-              Storefronts that look{" "}
-              <span className="accent-serif text-ember-gradient">as sharp</span> as your business.
-            </h1>
-            <p className="text-bone-dim text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
-              Recurring window cleaning and storefront exterior care for small businesses,
-              retail, and offices, scheduled around your hours, never your customers.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="#commercial-contact"
-                className="group btn-shine bg-ember text-carbon px-8 py-4 rounded-full font-display font-semibold text-base flex items-center gap-2.5 hover:bg-ember-bright glow-ember-sm transition-colors duration-200"
-              >
-                Request a Commercial Quote
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
-              </a>
-              <a
-                href="tel:+12625153083"
-                className="glass text-bone px-8 py-4 rounded-full font-display font-medium text-base flex items-center gap-2.5 hover:border-bone/25 transition-colors duration-200"
-              >
-                <Phone className="w-4 h-4 text-ember" /> (262) 515-3083
-              </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section className="tone-white band">
+      <div className="container">
+        <h2 className="h-lg max-w-[18ch]">Office glass in Union Grove</h2>
+        <p className="lede mt-4 max-w-[52ch]">Before, after, and one of us partway through.</p>
+        <div className="mt-8 md:mt-11 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
+          {(["before", "after"] as const).map((w) => (
+            <div key={w} className="relative rounded-xl overflow-hidden aspect-[4/5]">
+              <Photo name={`office-window-${w}`} alt={`${w === "before" ? "Before" : "After"}: ${office[w]}`} ratio={4 / 5} sizes="(min-width: 768px) 400px, 46vw" className="w-full h-full object-cover" />
+              <span className={`tag tag-${w} absolute left-3 top-3`}>{w === "before" ? "Before" : "After"}</span>
             </div>
-          </motion.div>
+          ))}
+          <Clip clip={CLIPS["office-glass"]} className="col-span-2 md:col-span-1" />
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Trust bar */}
-      <section className="py-14 md:py-20 bg-carbon-2/50">
-        <div className="container">
-          <div className="grid sm:grid-cols-3 gap-6">
-            {trust.map((t, i) => (
-              <motion.div
-                key={t.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.45 }}
-                className="surface rounded-2xl p-6 flex items-start gap-4"
-              >
-                <span className="w-10 h-10 rounded-full bg-ember/10 border border-ember/25 flex items-center justify-center shrink-0">
-                  <t.icon className="w-4.5 h-4.5 text-ember" strokeWidth={1.5} />
-                </span>
-                <div>
-                  <p className="font-display font-semibold text-base text-bone mb-1">{t.label}</p>
-                  <p className="text-sm text-bone-dim leading-relaxed">{t.detail}</p>
-                </div>
-              </motion.div>
-            ))}
+    <section className="tone-dark band">
+      <div className="container grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-20 items-center">
+        <div className="grid grid-cols-2 gap-3 md:gap-5">
+          <figure>
+            <Photo name="storefront-pole" alt="One of us washing tall storefront windows with a pole" ratio={4 / 5} sizes="(min-width: 1024px) 280px, 46vw" className="w-full rounded-xl aspect-[4/5] object-cover" />
+            <figcaption className="small mt-2.5">Storefront, Kenosha</figcaption>
+          </figure>
+          <div>
+            <Clip clip={CLIPS["window-high"]} />
+            <p className="small mt-2.5">Second story, from the ground</p>
           </div>
         </div>
-      </section>
+        <div>
+          <h2 className="h-lg">How high we go</h2>
+          <p className="lede mt-5 max-w-[50ch]">We reach second-story glass from the ground with a pole, so there's no lift parked in front of your door. House washing we do up to three stories.</p>
+          <p className="lede mt-4 max-w-[50ch]">We're not a high-rise company. If your building is taller, put the height in the form and we'll say straight out whether it's a job for us.</p>
+        </div>
+      </div>
+    </section>
 
-      {/* Services */}
-      <section className="py-16 md:py-24">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12 md:mb-16 max-w-2xl"
-          >
-            <span className="eyebrow eyebrow-dim block mb-4">Commercial Services</span>
-            <h2 className="font-display font-semibold text-3xl md:text-5xl tracking-[-0.03em] text-bone">
-              Scoped to what we do{" "}
-              <span className="accent-serif text-ember-gradient">best.</span>
-            </h2>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {services.map((s, i) => (
-              <motion.div
-                key={s.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.45 }}
-                className="surface rounded-2xl p-7 lift"
-              >
-                <span className="w-11 h-11 rounded-full bg-ember/10 border border-ember/25 flex items-center justify-center mb-5">
-                  <s.icon className="w-5 h-5 text-ember" strokeWidth={1.5} />
-                </span>
-                <h3 className="font-display font-semibold text-xl text-bone mb-2.5 tracking-[-0.01em]">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-bone-dim leading-relaxed mb-4">{s.description}</p>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ember">
-                  {s.tag}
-                </span>
-              </motion.div>
+    <section className="tone-paper band">
+      <div className="container grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+        <Photo name="office-building" alt="Two-story office building in Union Grove with long rows of windows" ratio={4 / 3} sizes="(min-width: 1024px) 600px, 92vw" className="w-full rounded-xl aspect-[4/3] object-cover" />
+        <div>
+          <h2 className="h-lg">Easy to deal with</h2>
+          <ul className="mt-6 border-t-2 border-fg">
+            {facts.map((f) => (
+              <li key={f} className="border-b rule py-4 flex gap-3 text-[1.1rem]">
+                <Check className="w-6 h-6 shrink-0 text-[hsl(95_52%_32%)]" strokeWidth={3} aria-hidden />
+                {f}
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="txt mt-6">Tell us about the property, we'll look at it or talk it through, and you'll get a price for that building, not a rate card.</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Testimonial */}
-      <section className="py-16 md:py-24 bg-carbon-2/50">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="surface rounded-2xl max-w-3xl mx-auto p-10 md:p-14 text-center"
-          >
-            <Quote className="w-8 h-8 text-ember mx-auto mb-6" strokeWidth={1.5} />
-            <p className="font-serif text-xl md:text-2xl text-bone/90 leading-relaxed mb-6">
-              &ldquo;I haven&rsquo;t seen these windows this clean since I bought the place.&rdquo;
-            </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-bone-dim">
-              Recurring Commercial Client &middot; Kenosha, WI
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-16 md:py-24">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12 max-w-2xl"
-          >
-            <span className="eyebrow eyebrow-dim block mb-4">How It Works</span>
-            <h2 className="font-display font-semibold text-3xl md:text-5xl tracking-[-0.03em] text-bone">
-              No rate card.{" "}
-              <span className="accent-serif text-ember-gradient">A real quote.</span>
-            </h2>
-          </motion.div>
-          <div className="grid sm:grid-cols-3 gap-x-10 gap-y-8 max-w-4xl">
-            {steps.map((s, i) => (
-              <div key={s.t} className="flex gap-4">
-                <span className="font-mono text-[11px] text-ember mt-1 shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <p className="font-display font-semibold text-base text-bone mb-1.5">{s.t}</p>
-                  <p className="text-sm text-bone-dim leading-relaxed">{s.d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CommercialContactForm />
-      <Footer />
-    </div>
-  );
-};
+    <Faqs items={COMMERCIAL_FAQS} tone="tone-white" title="Before you ask" />
+    <CommercialContactForm />
+  </Page>
+);
 
 export default Commercial;

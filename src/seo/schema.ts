@@ -1,4 +1,6 @@
 import { BUSINESS_NAME, EMAIL, LISTINGS, PHONE_E164, SITE_URL, SOCIALS } from "@/config/business";
+import { CITIES } from "@/content/cities";
+import { COMMERCIAL_FAQS, HOME_FAQS, SERVICES, type Faq } from "@/content/services";
 import { pageUrl, type PageMeta } from "@/seo/routes";
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
@@ -43,6 +45,13 @@ const business = {
   sameAs: [...SOCIALS, ...LISTINGS].map((s) => s.href),
 };
 
+/** The questions shown on each page. Schema may only list what people can read there. */
+const pageFaqs = (path: string): Faq[] => {
+  if (path === "/") return HOME_FAQS;
+  if (path === "/commercial") return COMMERCIAL_FAQS;
+  return [...SERVICES, ...CITIES].find((p) => p.path === path)?.faqs ?? [];
+};
+
 /** The structured data for one page, as one graph. */
 export function pageSchema(page: PageMeta) {
   const graph: object[] = [business];
@@ -72,6 +81,13 @@ export function pageSchema(page: PageMeta) {
       description: page.description,
       url: pageUrl(page.path),
       provider: { "@id": BUSINESS_ID },
+    });
+  }
+  const faqs = pageFaqs(page.path);
+  if (faqs.length) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };

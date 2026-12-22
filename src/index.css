@@ -1,14 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+@font-face { font-family: 'Barlow'; font-weight: 400; font-style: normal; font-display: swap; src: url('./assets/fonts/barlow-400.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; font-style: normal; font-display: swap; src: url('./assets/fonts/barlow-600.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-style: normal; font-display: swap; src: url('./assets/fonts/barlow-condensed-600.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-style: normal; font-display: swap; src: url('./assets/fonts/barlow-condensed-800.woff2') format('woff2'); }
+/* Same width as the real fonts, so nothing jumps when they arrive */
+@font-face { font-family: 'Barlow Fallback'; src: local('Arial'); size-adjust: 94%; ascent-override: 106%; descent-override: 21%; }
+@font-face { font-family: 'Barlow Condensed Fallback'; src: local('Arial Narrow'), local('Arial'); size-adjust: 88%; ascent-override: 113%; descent-override: 22%; }
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ────────────────────────────────────────────────────────────────
-   OJ EXTERIOR CARE - CINEMATIC PREMIUM
-   Carbon black · Bone white · Brand ember orange · Leaf green.
-   Instrument Sans / Instrument Serif (italic accents) / Spline Sans Mono.
-──────────────────────────────────────────────────────────────── */
+/* OJ Exterior Care. Black, orange and green from the logo, lettering from the yard sign. */
 
 @layer base {
   :root {
@@ -17,7 +19,7 @@
     --carbon-2: 240 5% 7%;
     --carbon-3: 240 4% 10%;
     --bone: 30 20% 94%;
-    --bone-dim: 30 8% 62%;
+    --bone-dim: 30 10% 72%;
     --ember: 21 84% 55%;
     --ember-bright: 26 92% 62%;
     --leaf: 95 48% 50%;
@@ -45,7 +47,7 @@
     --secondary-foreground: 30 20% 94%;
 
     --muted: 240 4% 12%;
-    --muted-foreground: 30 8% 62%;
+    --muted-foreground: 30 10% 72%;
 
     --accent: 95 48% 50%;
     --accent-foreground: 240 6% 4%;
@@ -68,10 +70,10 @@
     --sidebar-border: 240 4% 14%;
     --sidebar-ring: 21 84% 55%;
 
-    --font-display: 'Instrument Sans', sans-serif;
-    --font-serif: 'Instrument Serif', Georgia, serif;
-    --font-body: 'Instrument Sans', sans-serif;
-    --font-mono: 'Spline Sans Mono', monospace;
+    --font-display: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif;
+    --font-serif: var(--font-display);
+    --font-body: 'Barlow', 'Barlow Fallback', Arial, sans-serif;
+    --font-mono: var(--font-body);
   }
 }
 
@@ -94,7 +96,7 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.005em;
   }
 
   ::selection {
@@ -181,12 +183,7 @@
   .font-mono    { font-family: var(--font-mono); }
 
   /* Serif italic accent inside display headlines */
-  .accent-serif {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-  }
+  .accent-serif { font-family: var(--font-display); font-style: normal; font-weight: inherit; letter-spacing: inherit; }
 
   /* Mono eyebrow label */
   .eyebrow {
@@ -388,3 +385,65 @@
     background-clip: text;
   }
 }
+
+/* ─── Site ──────────────────────────────────────────────────── */
+@layer components {
+/* Two tones. Shared parts read --fg, --dim, --line and --panel, so they work on both. */
+.tone-dark  { --fg: 30 20% 94%; --dim: 30 10% 74%; --line: 30 15% 94% / 0.16; --panel: 240 5% 9%; --hot: 21 84% 58%; background: hsl(var(--carbon)); color: hsl(var(--fg)); }
+.tone-paper { --fg: 240 8% 9%; --dim: 30 7% 30%; --line: 30 12% 15% / 0.16; --panel: 0 0% 100%; --hot: 19 88% 36%; background: hsl(36 30% 95%); color: hsl(var(--fg)); }
+.tone-white { --fg: 240 8% 9%; --dim: 30 7% 30%; --line: 30 12% 15% / 0.16; --panel: 36 30% 95%; --hot: 19 88% 36%; background: #fff; color: hsl(var(--fg)); }
+
+.h-xl, .h-lg, .h-md { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; text-wrap: balance; }
+.h-xl { font-size: clamp(2.4rem, 1rem + 7.6vw, 6.4rem); line-height: 0.9; letter-spacing: -0.012em; }
+.h-lg { font-size: clamp(2.3rem, 1.6rem + 3vw, 4.1rem); line-height: 0.94; letter-spacing: -0.008em; }
+.h-md { font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.4rem); line-height: 0.98; }
+.h-sm { font-family: var(--font-display); font-weight: 600; font-size: 1.55rem; line-height: 1.08; letter-spacing: 0; }
+.lede { font-size: clamp(1.08rem, 1rem + 0.35vw, 1.3rem); line-height: 1.5; color: hsl(var(--dim)); text-wrap: pretty; }
+.txt  { font-size: 1.0625rem; line-height: 1.6; color: hsl(var(--dim)); text-wrap: pretty; }
+.small { font-size: 0.9375rem; line-height: 1.45; color: hsl(var(--dim)); }
+.hot  { color: hsl(var(--hot)); }
+.rule { border-color: hsl(var(--line)); }
+.panel { background: hsl(var(--panel)); }
+.a { color: hsl(var(--hot)); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.a:hover { text-decoration-thickness: 3px; }
+.band { padding-block: clamp(3.25rem, 2.2rem + 5vw, 7rem); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 54px; padding: 0.8rem 1.5rem; border-radius: 8px; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; transition: background-color .18s, border-color .18s, transform .18s; }
+.btn:active { transform: translateY(1px); }
+.btn-hot { background: hsl(var(--ember)); color: hsl(var(--carbon)); }
+.btn-hot:hover { background: hsl(var(--ember-bright)); }
+.btn-line { border: 2px solid hsl(var(--fg) / 0.35); color: hsl(var(--fg)); }
+.btn-line:hover { border-color: hsl(var(--fg)); }
+
+.tag { font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1; padding: 0.35rem 0.65rem 0.4rem; border-radius: 6px; }
+.tag-before { background: hsl(var(--carbon) / 0.86); color: #fff; }
+.tag-after { background: hsl(95 52% 32%); color: #fff; }
+}
+
+/* Before and after slider. The line is the edge of the washer's pass. */
+@property --pos { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+.compare { position: relative; overflow: hidden; border-radius: 12px; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; background: hsl(var(--carbon-3)); }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.compare-top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare-line { position: absolute; inset-block: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+.compare-line::after { content: ''; position: absolute; top: 50%; left: 50%; width: 50px; height: 50px; translate: -50% -50%; border-radius: 50%; background: hsl(var(--ember)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 26px no-repeat; box-shadow: 0 2px 14px rgb(0 0 0 / .4); }
+.compare input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.compare:has(input:focus-visible) { outline: 3px solid hsl(var(--ember)); outline-offset: 3px; }
+@keyframes compare-sweep { 0% { --pos: 50%; } 35% { --pos: 84%; } 75% { --pos: 22%; } 100% { --pos: 50%; } }
+.compare.sweep { animation: compare-sweep 2.2s cubic-bezier(.6,0,.3,1) .25s both; }
+
+/* Things below the fold rise in once. Only applies after JavaScript is running (see use-reveal). */
+.rv-wait { opacity: 0; transform: translateY(18px); }
+.rv-in { opacity: 1; transform: none; transition: opacity .55s ease-out, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) { .compare.sweep { animation: none; } .rv-wait { opacity: 1; transform: none; } }
+
+.snap-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+.snap-row::-webkit-scrollbar { display: none; }
+.snap-row > * { scroll-snap-align: start; flex: none; }
+
+details.q > summary { list-style: none; cursor: pointer; }
+details.q > summary::-webkit-details-marker { display: none; }
+details.q > summary .plus { transition: rotate .2s; }
+details.q[open] > summary .plus { rotate: 45deg; }
+:target { scroll-margin-top: 110px; }
+section[id] { scroll-margin-top: 76px; }

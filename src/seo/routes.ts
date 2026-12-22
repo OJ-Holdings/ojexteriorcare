@@ -61,12 +61,44 @@ export const PAGES: PageMeta[] = [
     service: { name: "Pressure Washing and House Washing", area: "Racine, WI" },
   },
   {
+    path: "/pressure-washing-milwaukee",
+    title: "Pressure Washing & House Washing Serving Milwaukee | OJ",
+    description:
+      "House washing, window cleaning and pressure washing serving Milwaukee and Milwaukee County. Duplexes from $400. 5.0 on Google. Free quotes: (262) 515-3083.",
+    crumb: "Milwaukee, WI",
+    service: { name: "Pressure Washing and House Washing", area: "Milwaukee, WI" },
+  },
+  {
+    path: "/pressure-washing-waukesha",
+    title: "Pressure Washing & House Washing Serving Waukesha | OJ",
+    description:
+      "House washing, driveway, deck and window cleaning serving Waukesha, Brookfield, Pewaukee and New Berlin. Clear prices, free quotes: (262) 515-3083.",
+    crumb: "Waukesha, WI",
+    service: { name: "Pressure Washing and House Washing", area: "Waukesha, WI" },
+  },
+  {
     path: "/pressure-washing-zion-il",
     title: "House Washing & Pressure Washing in Zion, IL | OJ Exterior Care",
     description:
       "House washing, pressure washing and window cleaning in Zion, IL and across Lake County. Free quotes: (262) 515-3083.",
     crumb: "Zion, IL",
     service: { name: "Pressure Washing and House Washing", area: "Zion, IL" },
+  },
+  {
+    path: "/services/house-washing",
+    title: "House Washing in SE Wisconsin, From $300 | OJ Exterior Care",
+    description:
+      "Soft wash house washing for vinyl and painted siding, trim and soffits. From $300 for one story. See real before and afters. Free quotes: (262) 515-3083.",
+    crumb: "House Washing",
+    service: { name: "House Washing", area: "Southeast Wisconsin" },
+  },
+  {
+    path: "/services/deck-cleaning",
+    title: "Deck Cleaning in SE Wisconsin | OJ Exterior Care",
+    description:
+      "Deck cleaning for wood and composite in Kenosha and southeast Wisconsin. Boards, rails and steps, $150 to $400. Gentle on the grain. Free quotes.",
+    crumb: "Deck Cleaning",
+    service: { name: "Deck Cleaning", area: "Southeast Wisconsin" },
   },
   {
     path: "/services/driveway-pressure-washing",

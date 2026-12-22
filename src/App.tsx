@@ -1,67 +1,54 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
 import { Route, Routes } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import CustomCursor from "@/components/CustomCursor";
 import PageTitle from "@/components/PageTitle";
-import ScrollProgress from "@/components/ScrollProgress";
+import { loaded, loadPage } from "@/pages/table";
 
-// Core pages
-import Index from "./pages/Index.tsx";
-import Admin from "./pages/Admin.tsx";
-import OurWork from "./pages/OurWork.tsx";
-import About from "./pages/About.tsx";
-import Commercial from "./pages/Commercial.tsx";
-import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
-import TermsOfService from "./pages/TermsOfService.tsx";
-import NotFound from "./pages/NotFound.tsx";
+const lazyPages: Record<string, ComponentType> = {};
+const View = ({ page }: { page: string }) => {
+  const Component = loaded[page] ?? (lazyPages[page] ??= lazy(() => loadPage(page)));
+  return <Component />;
+};
 
-// Location pages
-import Kenosha from "./pages/locations/Kenosha.tsx";
-import Racine from "./pages/locations/Racine.tsx";
-import Zion from "./pages/locations/Zion.tsx";
+/** Pop-up messages, only used when a form fails to send. Loaded after the page is up. */
+const Toasts = () => {
+  const [Toaster, setToaster] = useState<ComponentType>();
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      import("@/components/ui/sonner").then((m) => setToaster(() => m.Toaster as ComponentType)).catch(() => {});
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return Toaster ? <Toaster /> : null;
+};
 
-// Service pages
-import DrivewayPressureWashing from "./pages/services/DrivewayPressureWashing.tsx";
-import WindowCleaning from "./pages/services/WindowCleaning.tsx";
-import PatioCleaning from "./pages/services/PatioCleaning.tsx";
-
-const queryClient = new QueryClient();
-
+// Add a page here, in src/pages/table.ts and in src/seo/routes.ts. The tests fail if one is missing.
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <CustomCursor />
-      <ScrollProgress />
-      <Toaster />
-      <Sonner />
-      <PageTitle />
+  <>
+    <PageTitle />
+    <Toasts />
+    <Suspense fallback={null}>
       <Routes>
-        {/* Core */}
-        <Route path="/" element={<Index />} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/our-work" element={<OurWork />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/commercial" element={<Commercial />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-of-service" element={<TermsOfService />} />
-
-        {/* Location landing pages */}
-        <Route path="/pressure-washing-kenosha" element={<Kenosha />} />
-        <Route path="/pressure-washing-racine" element={<Racine />} />
-        <Route path="/pressure-washing-zion-il" element={<Zion />} />
-
-        {/* Service detail pages */}
-        <Route path="/services/driveway-pressure-washing" element={<DrivewayPressureWashing />} />
-        <Route path="/services/window-cleaning" element={<WindowCleaning />} />
-        <Route path="/services/patio-cleaning" element={<PatioCleaning />} />
-
-        {/* Catch-all */}
-        <Route path="*" element={<NotFound />} />
+        <Route path="/" element={<View page="/" />} />
+        <Route path="/admin" element={<View page="/admin" />} />
+        <Route path="/our-work" element={<View page="/our-work" />} />
+        <Route path="/about" element={<View page="/about" />} />
+        <Route path="/commercial" element={<View page="/commercial" />} />
+        <Route path="/privacy-policy" element={<View page="/privacy-policy" />} />
+        <Route path="/terms-of-service" element={<View page="/terms-of-service" />} />
+        <Route path="/pressure-washing-kenosha" element={<View page="/pressure-washing-kenosha" />} />
+        <Route path="/pressure-washing-racine" element={<View page="/pressure-washing-racine" />} />
+        <Route path="/pressure-washing-milwaukee" element={<View page="/pressure-washing-milwaukee" />} />
+        <Route path="/pressure-washing-waukesha" element={<View page="/pressure-washing-waukesha" />} />
+        <Route path="/pressure-washing-zion-il" element={<View page="/pressure-washing-zion-il" />} />
+        <Route path="/services/house-washing" element={<View page="/services/house-washing" />} />
+        <Route path="/services/driveway-pressure-washing" element={<View page="/services/driveway-pressure-washing" />} />
+        <Route path="/services/window-cleaning" element={<View page="/services/window-cleaning" />} />
+        <Route path="/services/patio-cleaning" element={<View page="/services/patio-cleaning" />} />
+        <Route path="/services/deck-cleaning" element={<View page="/services/deck-cleaning" />} />
+        <Route path="*" element={<View page="*" />} />
       </Routes>
-    </TooltipProvider>
-  </QueryClientProvider>
+    </Suspense>
+  </>
 );
 
 export default App;
