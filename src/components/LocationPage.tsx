@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { useEffect } from "react";
 import { ArrowRight, Phone, MapPin, Star, Check } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -13,14 +12,12 @@ interface LocationPageProps {
   intro: string;
   services: string[];
   neighborhoods?: string[];
-  metaTitle: string;
-  metaDescription: string;
 }
 
 const trustItems = (city: string) => [
   "5.0 Google Rating",
   "Fully Insured",
-  `Local to ${city}`,
+  city === "Kenosha" ? "Local to Kenosha" : `Serving ${city}`,
   "Free Quotes",
 ];
 
@@ -32,22 +29,7 @@ const LocationPage = ({
   intro,
   services,
   neighborhoods = [],
-  metaTitle,
-  metaDescription,
 }: LocationPageProps) => {
-  // Per-route title + description (index.html holds the site-wide defaults)
-  useEffect(() => {
-    const prevTitle = document.title;
-    const descTag = document.querySelector('meta[name="description"]');
-    const prevDesc = descTag?.getAttribute("content");
-    document.title = metaTitle;
-    descTag?.setAttribute("content", metaDescription);
-    return () => {
-      document.title = prevTitle;
-      if (prevDesc != null) descTag?.setAttribute("content", prevDesc);
-    };
-  }, [metaTitle, metaDescription]);
-
   return (
     <div className="min-h-screen bg-carbon">
       <div className="fixed top-0 inset-x-0 z-50">
@@ -167,7 +149,7 @@ const LocationPage = ({
               and they deliver a quality product at a reasonable price.&rdquo;
             </blockquote>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-bone-dim">
-              Andrew Capobianco, {city}
+              Andrew Capobianco, Google review
             </p>
           </motion.div>
         </div>

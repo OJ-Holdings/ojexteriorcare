@@ -1,5 +1,7 @@
+import { Fragment } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Phone, MessageCircle } from "lucide-react";
+import { CITY_PAGES, SERVICE_PAGES } from "@/config/business";
 import { sectionNum } from "@/config/season";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
 
@@ -36,6 +38,9 @@ const areas = [
   },
 ];
 
+const cityHref = (town: string) => CITY_PAGES.find((c) => c.town === town)?.href;
+const linkClass = "text-bone underline decoration-ember/60 underline-offset-4 hover:text-ember transition-colors duration-200";
+
 const ServiceArea = () => {
   const phase = useSeasonPhase();
   return (
@@ -62,6 +67,16 @@ const ServiceArea = () => {
               From our home base in Kenosha, we serve homeowners across seven counties,
               from Milwaukee and Waukesha down through Lake County and the North Shore.
               Don&rsquo;t see your town? Just ask. We may still cover you.
+            </p>
+            <p className="text-bone-dim text-sm leading-relaxed mb-8 max-w-md">
+              What we do most:{" "}
+              {SERVICE_PAGES.map((s, i) => (
+                <Fragment key={s.href}>
+                  {i > 0 && (i === SERVICE_PAGES.length - 1 ? " and " : ", ")}
+                  <a href={s.href} className={linkClass}>{s.label.toLowerCase()}</a>
+                </Fragment>
+              ))}
+              .
             </p>
 
             <div className="surface rounded-2xl p-7">
@@ -129,7 +144,15 @@ const ServiceArea = () => {
                       )}
                     </div>
                     <p className="mt-1 text-sm text-bone-dim leading-relaxed">
-                      {area.towns.join(" · ")}
+                      {area.towns.map((town, t) => {
+                        const href = cityHref(town);
+                        return (
+                          <Fragment key={town}>
+                            {t > 0 && " · "}
+                            {href ? <a href={href} className={linkClass}>{town}</a> : town}
+                          </Fragment>
+                        );
+                      })}
                     </p>
                   </div>
                 </div>

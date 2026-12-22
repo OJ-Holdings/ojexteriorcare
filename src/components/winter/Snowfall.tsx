@@ -59,11 +59,13 @@ function makeFlake(w: number, h: number, anywhere: boolean): Flake {
 
 const Snowfall = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [enabled, setEnabled] = useState(() => !prefersReducedMotion());
+  // Off for the first render so it matches the prerendered HTML, then on for anyone who allows motion
+  const [enabled, setEnabled] = useState(false);
   const [started, setStarted] = useState(false);
 
   // Follow live changes to the reduced-motion setting
   useEffect(() => {
+    setEnabled(!prefersReducedMotion());
     const mq = window.matchMedia?.(reducedMotionQuery);
     if (!mq) return;
     const onChange = () => setEnabled(!mq.matches);

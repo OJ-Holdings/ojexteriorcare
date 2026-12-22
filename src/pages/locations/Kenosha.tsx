@@ -24,8 +24,6 @@ const Kenosha = () => (
     intro="As a Kenosha-based business, we know this city and the homeowners in it. We've cleaned driveways across Southport, patios in Allendale, and homes all over the north side. Whether you need a seasonal refresh or a deep clean before you list your home, we'll give you a free quote and get the job done right."
     services={services}
     neighborhoods={neighborhoods}
-    metaTitle="House Washing & Pressure Washing in Kenosha, WI | OJ Exterior Care"
-    metaDescription="House washing, pressure washing and window cleaning in Kenosha, WI. Driveways, patios, sidewalks and more. Free quotes: (262) 515-3083."
   />
 );
 

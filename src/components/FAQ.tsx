@@ -90,7 +90,8 @@ const FAQ = () => {
                       </span>
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent className="text-bone-dim text-[15px] leading-relaxed pb-7 pl-[3.1rem] max-w-2xl">
+                  {/* forceMount keeps the answers in the HTML for search engines; closed ones are hidden with CSS */}
+                  <AccordionContent forceMount className="text-bone-dim text-[15px] leading-relaxed pb-7 pl-[3.1rem] max-w-2xl">
                     {faq.a}
                   </AccordionContent>
                 </AccordionItem>
