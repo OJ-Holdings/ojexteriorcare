@@ -1,15 +1,14 @@
-import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { Loader2, CheckCircle2, ArrowRight } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
+import { loadClient, useClientPreload } from "@/lib/quote-client";
 import SmsConsentCheckbox from "@/components/SmsConsentCheckbox";
+import { PHONE_DISPLAY, SMS, TEL } from "@/config/business";
 import { usePrerenderedForm } from "@/hooks/use-prerendered-form";
 
 const inputClass =
-  "w-full bg-carbon border border-bone/15 rounded-xl px-4 py-3.5 text-base text-bone placeholder:text-bone-dim/60 focus:outline-none focus:border-ember/60 focus:ring-2 focus:ring-ember/20 transition-all duration-200";
+  "w-full min-h-[52px] bg-carbon border border-bone/30 rounded-lg px-4 py-3 text-[1.0625rem] text-bone placeholder:text-bone-dim/70 focus:outline-none focus:border-ember focus:ring-2 focus:ring-ember/30 transition-colors";
 
-const labelClass = "font-mono text-[10px] uppercase tracking-[0.2em] text-bone-dim mb-2 block";
+const labelClass = "font-semibold text-bone mb-2 block";
 
 const CommercialContactForm = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -24,10 +23,12 @@ const CommercialContactForm = () => {
     address: "",
     service_needed: "",
     water_access: "",
+    building_height: "",
     description: "",
   });
 
   const formRef = useRef<HTMLFormElement>(null);
+  useClientPreload(formRef);
   const ready = usePrerenderedForm(formRef, (typed, ticked) => {
     if (Object.keys(typed).length) setFormData((prev) => ({ ...prev, ...typed }));
     if (ticked.sms_consent) setSmsConsent(true);
@@ -47,6 +48,12 @@ const CommercialContactForm = () => {
 
     try {
       const id = crypto.randomUUID();
+      // Height goes in front of the details, so it lands in the lead and the email with no database change
+      const details = formData.description.trim();
+      const description = formData.building_height
+        ? `[BUILDING HEIGHT: ${formData.building_height}]${details ? ` ${details}` : ""}`
+        : formData.description;
+      const supabase = await loadClient();
       const { error } = await supabase.from("quote_requests").insert({
         id,
         name: formData.name,
@@ -54,7 +61,7 @@ const CommercialContactForm = () => {
         email: formData.email || null,
         address: formData.address || null,
         service_needed: formData.service_needed || null,
-        description: formData.description || null,
+        description: description || null,
         sms_consent: smsConsent,
         property_type: "commercial",
         business_name: formData.business_name,
@@ -76,7 +83,7 @@ const CommercialContactForm = () => {
               email: formData.email || "Not provided",
               address: formData.address || "Not provided",
               service: formData.service_needed || "Not specified",
-              description: formData.description || "No details provided",
+              description: description || "No details provided",
               smsConsent: smsConsent ? "Yes" : "No",
               propertyType: "commercial",
               businessName: formData.business_name,
@@ -96,6 +103,7 @@ const CommercialContactForm = () => {
       const error = e as { message?: string; error_description?: string } | null;
       console.error("Error submitting commercial quote request:", error);
       const msg = error?.message || error?.error_description || JSON.stringify(error);
+      const { toast } = await import("sonner");
       toast.error(`Submit failed: ${msg}`);
     } finally {
       setLoading(false);
@@ -103,59 +111,41 @@ const CommercialContactForm = () => {
   };
 
   return (
-    <section id="commercial-contact" className="py-24 md:py-36 relative overflow-hidden grain">
-      <div
-        aria-hidden
-        className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, hsl(var(--ember) / 0.10) 0%, transparent 65%)", filter: "blur(60px)" }}
-      />
-      <div className="container relative z-10">
-        <div className="max-w-3xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center mb-12 md:mb-16"
-          >
-            <span className="eyebrow eyebrow-dim block mb-6">Commercial Quote</span>
-            <h2 className="font-display font-semibold text-4xl md:text-6xl leading-[1.02] tracking-[-0.03em] text-bone mb-5">
-              Request a commercial{" "}
-              <span className="accent-serif text-ember-gradient">quote.</span>
-            </h2>
-            <p className="text-bone-dim leading-relaxed max-w-xl mx-auto">
-              Tell us about your property and we&rsquo;ll follow up to scope the job and put
-              together a custom quote, one-time or recurring.
-            </p>
-          </motion.div>
-
+    <section id="commercial-contact" className="tone-dark band">
+      <div className="container grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-9 lg:gap-20">
+        <div>
+          <h2 className="h-lg">Get a commercial quote</h2>
+          <p className="lede mt-4 max-w-[40ch]">Tell us about the property and we&rsquo;ll follow up to scope the job and put together a custom quote, one-time or recurring.</p>
+          <p className="mt-6">
+            <a href={TEL} className="font-display font-extrabold text-[2.2rem] leading-none hover:text-ember transition-colors">
+              {PHONE_DISPLAY}
+            </a>
+          </p>
+          <p className="small mt-2">
+            Call, or{" "}
+            <a href={SMS} className="a">
+              text us a photo
+            </a>
+            .
+          </p>
+        </div>
+        <div>
           {submitted ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="surface rounded-2xl p-12 text-center glow-ember-sm"
-            >
-              <span className="w-14 h-14 rounded-full bg-leaf/15 border border-leaf/30 flex items-center justify-center mx-auto mb-6">
+            <div className="rounded-xl bg-carbon-2 border border-leaf/50 p-8 md:p-12" role="status">
+              <span className="w-14 h-14 rounded-full bg-leaf/15 border border-leaf/30 flex items-center justify-center mb-6">
                 <CheckCircle2 className="w-7 h-7 text-leaf" strokeWidth={1.5} />
               </span>
-              <h3 className="font-display font-semibold text-2xl md:text-3xl tracking-[-0.02em] text-bone mb-3">
-                Request{" "}
-                <span className="accent-serif text-ember">received.</span>
-              </h3>
+              <h3 className="h-md mb-3">Request received</h3>
               <p className="text-bone-dim leading-relaxed">
                 We&rsquo;ll reach out to discuss scope and scheduling. Thank you for considering
                 OJ Exterior Care.
               </p>
-            </motion.div>
+            </div>
           ) : (
-            <motion.form
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+            <form
               ref={formRef}
               onSubmit={handleSubmit}
-              className="surface rounded-2xl p-7 md:p-12"
+              className="rounded-xl bg-carbon-2 border border-bone/15 p-5 md:p-10"
             >
               <div className="space-y-7">
                 <div className="grid sm:grid-cols-2 gap-x-6 gap-y-7">
@@ -268,6 +258,23 @@ const CommercialContactForm = () => {
                 </div>
 
                 <div>
+                  <label htmlFor="ccf-height" className={labelClass}>How tall is the building?</label>
+                  <select
+                    id="ccf-height"
+                    name="building_height"
+                    value={formData.building_height}
+                    onChange={handleChange}
+                    className={`${inputClass} cursor-pointer`}
+                  >
+                    <option value="">Select a height</option>
+                    <option>1 story</option>
+                    <option>2 stories</option>
+                    <option>3 stories</option>
+                    <option>4 or more stories</option>
+                    <option>Not sure</option>
+                  </select>
+                </div>
+                <div>
                   <label htmlFor="ccf-desc" className={labelClass}>Tell us about the property</label>
                   <textarea
                     id="ccf-desc"
@@ -299,13 +306,13 @@ const CommercialContactForm = () => {
                 <button
                   type="submit"
                   disabled={loading || !ready}
-                  className="group btn-shine w-full bg-ember text-carbon py-5 rounded-full font-display font-semibold text-base flex items-center justify-center gap-3 hover:bg-ember-bright glow-ember-sm transition-colors duration-200 aria-busy:opacity-60"
+                  className="btn btn-hot w-full !min-h-[60px] !text-[1.4rem] disabled:opacity-60 disabled:cursor-wait"
                   aria-busy={loading}
                 >
                   {loading ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
                   ) : (
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
+                    <ArrowRight className="w-5 h-5" />
                   )}
                   {loading ? "Submitting..." : "Request Commercial Quote"}
                 </button>
@@ -323,7 +330,7 @@ const CommercialContactForm = () => {
                   .
                 </p>
               </div>
-            </motion.form>
+            </form>
           )}
         </div>
       </div>

@@ -8,18 +8,18 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "1.5rem",
+      padding: "1.25rem",
       screens: {
         "2xl": "1280px",
       },
     },
     extend: {
       fontFamily: {
-        heading: ['Instrument Sans', 'sans-serif'],
-        display: ['Instrument Sans', 'sans-serif'],
-        serif: ['Instrument Serif', 'Georgia', 'serif'],
-        body: ['Instrument Sans', 'sans-serif'],
-        mono: ['Spline Sans Mono', 'monospace'],
+        heading: ["var(--font-display)"],
+        display: ["var(--font-display)"],
+        serif: ["var(--font-display)"],
+        body: ["var(--font-body)"],
+        mono: ["var(--font-body)"],
       },
       colors: {
         carbon: {
@@ -36,6 +36,9 @@ export default {
           bright: "hsl(var(--ember-bright))",
         },
         leaf: "hsl(var(--leaf))",
+        fg: "hsl(var(--fg))",
+        dim: "hsl(var(--dim))",
+        hot: "hsl(var(--hot))",
         ice: {
           DEFAULT: "hsl(var(--ice))",
           deep: "hsl(var(--ice-deep))",

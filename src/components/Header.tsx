@@ -1,122 +1,75 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone, ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { PHONE_DISPLAY, TEL } from "@/config/business";
 
 const navLinks = [
   { label: "Services", href: "/#services" },
-  { label: "Results", href: "/#results" },
-  { label: "Rates", href: "/#pricing" },
-  { label: "Our Work", href: "/our-work" },
+  { label: "Our work", href: "/our-work" },
+  { label: "Prices", href: "/#pricing" },
   { label: "Commercial", href: "/commercial" },
   { label: "About", href: "/about" },
-  { label: "FAQ", href: "/#faq" },
 ];
 
-const Header = () => {
+const Header = ({ quoteHref = "/#contact" }: { quoteHref?: string }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return (
-    <header
-      className={`w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-carbon/85 backdrop-blur-xl border-b border-bone/10"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      <div className="container flex items-center justify-between h-16 md:h-[76px]">
-        <a href="/" className="flex items-center gap-3 select-none" aria-label="OJ Exterior Care home">
-          <img src={logo} alt="OJ Exterior Care logo" width={256} height={256} className="h-10 md:h-12 w-auto" />
-          <span className="hidden sm:flex flex-col leading-none">
-            <span className="font-display font-semibold text-[15px] tracking-tight text-bone">
-              OJ Exterior Care
-            </span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-bone-dim mt-1">
-              Southeast WI · Est. 2025
-            </span>
-          </span>
-        </a>
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="font-mono text-[11px] uppercase tracking-[0.16em] text-bone-dim hover:text-bone transition-colors duration-200 link-grow pb-0.5"
-            >
-              {link.label}
+  return (
+    <header className={`w-full tone-dark transition-colors duration-200 ${scrolled || open ? "!bg-carbon shadow-[0_1px_0_hsl(var(--line))]" : "!bg-transparent"}`}>
+      <div className="container flex items-center justify-between gap-4 h-[68px] md:h-20">
+        <a href="/" className="flex items-center gap-3 shrink-0" aria-label="OJ Exterior Care home">
+          <img src={logo} alt="" width={256} height={256} className="h-12 md:h-14 w-auto" />
+          <span className="font-display font-extrabold uppercase text-[1.3rem] md:text-[1.45rem] leading-none text-fg">OJ Exterior Care</span>
+        </a>
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href} className="font-semibold text-fg hover:text-ember transition-colors py-2">
+              {l.label}
             </a>
           ))}
         </nav>
-
-        <div className="hidden lg:flex items-center gap-5">
-          <a
-            href="tel:+12625153083"
-            className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-bone hover:text-ember transition-colors duration-200"
-          >
-            <Phone className="w-3.5 h-3.5 text-ember" />
-            (262) 515-3083
+        <div className="flex items-center gap-2 lg:gap-5">
+          <a href={TEL} className="hidden lg:flex items-center gap-2 font-semibold text-fg hover:text-ember transition-colors">
+            <Phone className="w-4 h-4 text-ember" aria-hidden /> {PHONE_DISPLAY}
           </a>
-          <a
-            href="/#contact"
-            className="group btn-shine bg-ember text-carbon px-5 py-3 rounded-full font-display font-semibold text-sm flex items-center gap-1.5 hover:bg-ember-bright transition-colors duration-200 glow-ember-sm"
-          >
-            Free Quote
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+          <a href={quoteHref} className="btn btn-hot !min-h-[46px] !px-5 !text-[1.1rem] hidden sm:inline-flex">
+            Free quote
           </a>
+          <a href={TEL} aria-label="Call OJ Exterior Care" className="lg:hidden w-12 h-12 grid place-items-center text-fg">
+            <Phone className="w-6 h-6 text-ember" />
+          </a>
+          <button type="button" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} className="lg:hidden w-12 h-12 -mr-2.5 grid place-items-center text-fg">
+            {open ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+          </button>
         </div>
-
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden text-bone p-2.5 -mr-2.5"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
       </div>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="lg:hidden bg-carbon/95 backdrop-blur-xl border-b border-bone/10 overflow-hidden"
-          >
-            <div className="container py-5 flex flex-col">
-              {navLinks.map((link, i) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-baseline justify-between py-3.5 border-b border-bone/10 group"
-                >
-                  <span className="font-display font-medium text-xl text-bone group-hover:text-ember transition-colors">
-                    {link.label}
-                  </span>
-                  <span className="font-mono text-[10px] text-bone-dim">0{i + 1}</span>
-                </a>
-              ))}
-              <a
-                href="/#contact"
-                onClick={() => setMobileOpen(false)}
-                className="bg-ember text-carbon px-5 py-4 rounded-full font-display font-semibold text-sm text-center mt-5"
-              >
-                Get a Free Quote
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <nav className="lg:hidden container pb-6 max-h-[calc(100dvh-68px)] overflow-y-auto" aria-label="Main">
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-t rule py-3.5 font-display font-extrabold uppercase text-[1.9rem] leading-none text-fg">
+              {l.label}
+            </a>
+          ))}
+          <a href={quoteHref} onClick={() => setOpen(false)} className="btn btn-hot w-full mt-4">
+            Get my free quote
+          </a>
+        </nav>
+      )}
     </header>
   );
 };

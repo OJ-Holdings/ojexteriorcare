@@ -1,49 +1,33 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import TrustBar from "@/components/TrustBar";
-import BeforeAfter from "@/components/BeforeAfter";
-import Services from "@/components/Services";
-import FoundersStrip from "@/components/FoundersStrip";
-import Testimonials from "@/components/Testimonials";
-import Pricing from "@/components/Pricing";
-import Process from "@/components/Process";
-import ServiceArea from "@/components/ServiceArea";
-import FAQ from "@/components/FAQ";
 import ContactForm from "@/components/ContactForm";
-import Footer from "@/components/Footer";
-import FloatingCTA from "@/components/FloatingCTA";
 import PromoBanner from "@/components/PromoBanner";
-import SpringLockIn from "@/components/winter/SpringLockIn";
+import Faqs from "@/components/site/Faqs";
+import { ClipRow, Founders, HomeHero, Prices, Results, ServiceArea, ServiceCards } from "@/components/site/HomeSections";
+import Page from "@/components/site/Page";
+import { ReviewWall } from "@/components/site/Reviews";
 import Snowfall from "@/components/winter/Snowfall";
-import { isWinterPhase, sectionNum } from "@/config/season";
+import SpringLockIn from "@/components/winter/SpringLockIn";
+import { isWinterPhase, winterFaqs } from "@/config/season";
+import { HOME_FAQS } from "@/content/services";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
 
 const Index = () => {
   const phase = useSeasonPhase();
   const winter = isWinterPhase(phase);
-
   return (
-    <div className="min-h-screen bg-background">
-      <div className="fixed top-0 inset-x-0 z-50">
-        <PromoBanner />
-        <Header />
-      </div>
-      <Hero />
-      <TrustBar />
-      <BeforeAfter />
-      <Services />
-      <FoundersStrip />
-      <Testimonials />
-      <Pricing />
+    <Page banner={<PromoBanner />}>
+      <HomeHero />
+      <Results />
+      <ServiceCards />
+      <ClipRow clips={["house-rinse", "driveway-cleaner", "window-high", "steps"]} title="This is how it goes" text="No stock video. That's us, on jobs around here." />
+      <ReviewWall />
+      <Prices />
       {winter && <SpringLockIn />}
-      <Process />
+      <Founders />
       <ServiceArea />
-      <FAQ />
-      <ContactForm sectionNumber={sectionNum(8, phase)} />
-      <Footer />
-      <FloatingCTA />
+      <Faqs items={[...winterFaqs(phase), ...HOME_FAQS]} />
+      <ContactForm />
       {winter && <Snowfall />}
-    </div>
+    </Page>
   );
 };
 

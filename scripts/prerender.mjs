@@ -18,6 +18,24 @@ if (!HEAD.test(template) || !template.includes(ROOT)) {
   throw new Error("index.html is missing its <!--seo--> block or empty #root");
 }
 
+// Everything a page needs is named up front, so the browser fetches it at once instead of in a chain
+const manifest = JSON.parse(fs.readFileSync(path.join(dist, ".vite", "manifest.json"), "utf8"));
+const chunks = (key, seen = new Set()) => {
+  if (seen.has(key)) return seen;
+  if (!manifest[key]) throw new Error(`No built file for ${key}`);
+  seen.add(key);
+  for (const dep of manifest[key].imports ?? []) chunks(dep, seen);
+  return seen;
+};
+const entry = chunks("index.html");
+const fonts = fs.readdirSync(path.join(dist, "assets")).filter((f) => /^barlow-(condensed-800|400)-.*\.woff2$/.test(f));
+if (fonts.length !== 2) throw new Error(`Expected 2 fonts to preload, found ${fonts.length}`);
+const preloads = (page) =>
+  [
+    ...fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`),
+    ...[...chunks(page.module)].filter((k) => !entry.has(k)).map((k) => `<link rel="modulepreload" crossorigin href="/${manifest[k].file}" />`),
+  ].join("\n    ");
+
 const pages = buildPages();
 for (const page of pages) {
   const isPublic = page.head.includes('rel="canonical"');
@@ -27,7 +45,7 @@ for (const page of pages) {
   }
   // Function replacements, so a "$" in the copy is never read as a replacement pattern
   const html = template
-    .replace(HEAD, () => page.head)
+    .replace(HEAD, () => `${page.head}\n    ${preloads(page)}`)
     .replace(ROOT, () => `<div id="root">${page.html}</div>`);
   const file = path.join(dist, page.file);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -35,4 +53,5 @@ for (const page of pages) {
 }
 fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap());
 fs.rmSync(ssr, { recursive: true, force: true });
+fs.rmSync(path.join(dist, ".vite"), { recursive: true, force: true });
 console.log(`Prerendered ${pages.length} pages and sitemap.xml`);
