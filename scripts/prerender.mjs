@@ -28,7 +28,7 @@ const chunks = (key, seen = new Set()) => {
   return seen;
 };
 const entry = chunks("index.html");
-const fonts = fs.readdirSync(path.join(dist, "assets")).filter((f) => /^barlow-(condensed-800|400)-.*\.woff2$/.test(f));
+const fonts = fs.readdirSync(path.join(dist, "assets")).filter((f) => /^(gabarito|figtree)-.*\.woff2$/.test(f));
 if (fonts.length !== 2) throw new Error(`Expected 2 fonts to preload, found ${fonts.length}`);
 const preloads = (page) =>
   [

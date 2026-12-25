@@ -1,116 +1,156 @@
 import { Check } from "lucide-react";
-import CommercialContactForm from "@/components/CommercialContactForm";
-import Clip from "@/components/site/Clip";
-import Cta from "@/components/site/Cta";
+import Acts, { Stars } from "@/components/site/Acts";
 import Faqs from "@/components/site/Faqs";
+import Film from "@/components/site/Film";
 import Page from "@/components/site/Page";
 import Photo from "@/components/site/Photo";
-import { Rating } from "@/components/site/Stars";
+import Quote from "@/components/site/Quote";
+import Reviews from "@/components/site/Reviews";
+import Sash, { Time } from "@/components/site/Sash";
 import { COMMERCIAL_FAQS } from "@/content/services";
-import { CLIPS, pair } from "@/content/work";
+import { pair } from "@/content/work";
 
-const services = [
+const SERVICES = [
   { t: "Window cleaning", d: "Storefront and office glass, inside and out. Once, monthly or quarterly." },
   { t: "Entryways and awnings", d: "The spot every customer walks through. We need an outdoor spigot on site." },
   { t: "Sidewalks and walkways", d: "Dirt, algae and stains off the approach, done around your open hours." },
 ];
-const facts = [
-  "$1M general liability. Certificate of insurance on request.",
-  "Early morning, evening or closed hours. You pick.",
-  "Monthly or quarterly service with no long-term contract.",
-  "You deal with the owners, not a call center.",
+const FACTS = ["$1M general liability. We send the certificate when you ask.", "Early morning, evening or a day you're closed. You pick.", "One time, monthly or quarterly, with no long-term contract.", "You deal with Oscar and Jacob, not a call center."];
+const MORNING = [
+  { at: "7:43 AM", photo: "office-building", ratio: 4 / 3, alt: "Two-story office building in Union Grove with long rows of windows", text: "The whole row, first thing." },
+  { at: "10:12 AM", photo: "office-half-clean", ratio: 4 / 3, alt: "Cleaning an office window: the left pane is clear, the right one still has a hazy film", text: "Left pane done, right pane next." },
+  { at: "11:32 AM", photo: "glass-after", ratio: 4 / 5, alt: "A clear office window with yellow chairs inside and trees reflected in it", text: "You can see the chairs again." },
 ];
-const office = pair("glass");
 
 const Commercial = () => (
-  <Page quoteHref="#commercial-contact">
-    <section className="tone-dark pt-28 md:pt-40 pb-14 md:pb-24">
-      <div className="container grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-9 lg:gap-16 items-center">
+  <Page current="/commercial">
+    <section className="intro">
+      <div className="wrap intro-grid">
         <div>
-          <h1 className="h-lg !text-[clamp(2.7rem,1.7rem+4vw,5.2rem)] !leading-[0.92]">Commercial window and storefront cleaning</h1>
-          <p className="lede mt-5 max-w-[48ch]">For shops, offices and small buildings in southeast Wisconsin and northern Illinois. We work around your hours, so your customers only see the result.</p>
-          <Cta href="#commercial-contact" label="Get a commercial quote" className="mt-7" />
-          <div className="mt-3">
-            <Rating />
-          </div>
+          <h1>Commercial window and storefront cleaning</h1>
+          <p className="lede">For shops, offices and small buildings in southeast Wisconsin and northern Illinois. Insured, and in and out before your first customer if you want.</p>
+          <Stars />
+          <Acts label="Get a price" />
         </div>
-        <figure>
-          <Photo name="office-half-clean" alt="Cleaning an office window: the left side is clear, the right side still has a hazy film" ratio={4 / 3} priority sizes="(min-width: 1024px) 560px, 62vw" className="w-full rounded-xl aspect-[4/3] object-cover" />
-          <figcaption className="small mt-3">Halfway through an office window in Union Grove. Left side done, right side not yet.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section className="tone-paper band">
-      <div className="container">
-        <h2 className="h-lg max-w-[16ch]">What we do for businesses</h2>
-        <div className="mt-9 grid md:grid-cols-3 gap-x-10 gap-y-2">
-          {services.map((s) => (
-            <div key={s.t} className="border-t-2 border-fg pt-5 pb-7">
-              <h3 className="h-md">{s.t}</h3>
-              <p className="txt mt-3">{s.d}</p>
+        <div>
+          <div className="win">
+            <div className="pane square">
+              <Film name="office-glass" priority />
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section className="tone-white band">
-      <div className="container">
-        <h2 className="h-lg max-w-[18ch]">Office glass in Union Grove</h2>
-        <p className="lede mt-4 max-w-[52ch]">Before, after, and one of us partway through.</p>
-        <div className="mt-8 md:mt-11 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
-          {(["before", "after"] as const).map((w) => (
-            <div key={w} className="relative rounded-xl overflow-hidden aspect-[4/5]">
-              <Photo name={`glass-${w}`} alt={`${w === "before" ? "Before" : "After"}: ${office[w]}`} ratio={4 / 5} sizes="(min-width: 768px) 400px, 46vw" className="w-full h-full object-cover" />
-              <span className={`tag tag-${w} absolute left-3 top-3`}>{w === "before" ? "Before" : "After"}</span>
-            </div>
-          ))}
-          <Clip clip={CLIPS["office-glass"]} className="col-span-2 md:col-span-1" />
-        </div>
-      </div>
-    </section>
-
-    <section className="tone-dark band">
-      <div className="container grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-20 items-center">
-        <div className="grid grid-cols-2 gap-3 md:gap-5">
-          <figure>
-            <Photo name="storefront-pole" alt="One of us washing tall storefront windows with a pole" ratio={4 / 5} sizes="(min-width: 1024px) 280px, 46vw" className="w-full rounded-xl aspect-[4/5] object-cover" />
-            <figcaption className="small mt-2.5">Storefront, Kenosha</figcaption>
-          </figure>
-          <div>
-            <Clip clip={CLIPS["window-high"]} />
-            <p className="small mt-2.5">Second story, from the ground</p>
           </div>
-        </div>
-        <div>
-          <h2 className="h-lg">How high we go</h2>
-          <p className="lede mt-5 max-w-[50ch]">We reach second-story glass from the ground with a pole, so there's no lift parked in front of your door. House washing we do up to three stories.</p>
-          <p className="lede mt-4 max-w-[50ch]">We're not a high-rise company. If your building is taller, put the height in the form and we'll say straight out whether it's a job for us.</p>
+          <div className="sill" aria-hidden />
+          <p className="cap">Office glass in Union Grove.</p>
         </div>
       </div>
     </section>
 
-    <section className="tone-paper band">
-      <div className="container grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-        <Photo name="office-building" alt="Two-story office building in Union Grove with long rows of windows" ratio={4 / 3} sizes="(min-width: 1024px) 600px, 62vw" className="w-full rounded-xl aspect-[4/3] object-cover" />
-        <div>
-          <h2 className="h-lg">Easy to deal with</h2>
-          <ul className="mt-6 border-t-2 border-fg">
-            {facts.map((f) => (
-              <li key={f} className="border-b rule py-4 flex gap-3 text-[1.1rem]">
-                <Check className="w-6 h-6 shrink-0 text-[hsl(95_52%_32%)]" strokeWidth={3} aria-hidden />
-                {f}
-              </li>
-            ))}
-          </ul>
-          <p className="txt mt-6">Tell us about the property, we'll look at it or talk it through, and you'll get a price for that building, not a rate card.</p>
-        </div>
+    <section className="part duo wrap">
+      <div>
+        <h2>What we do for businesses</h2>
+        <ul className="lines">
+          {SERVICES.map((s) => (
+            <li key={s.t}>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Easy to deal with</h2>
+        <ul className="facts day-facts">
+          {FACTS.map((f) => (
+            <li key={f}>
+              <Check size={20} strokeWidth={3} aria-hidden /> {f}
+            </li>
+          ))}
+        </ul>
+        <p className="say">Tell us about the property and we'll look at it or talk it through. You get a price for that building, not a rate card.</p>
       </div>
     </section>
 
-    <Faqs items={COMMERCIAL_FAQS} tone="tone-white" title="Before you ask" />
-    <CommercialContactForm />
+    <section className="night" aria-labelledby="day-h">
+      <div className="wrap">
+        <h2 id="day-h">One Saturday morning in Union Grove</h2>
+        <p className="say">We were at this office by 7:43. The times are from our camera, Nov 21.</p>
+        <ol className="day" tabIndex={0} aria-label="One morning at an office, in photos">
+          {MORNING.map((m) => (
+            <li key={m.at}>
+              <p className="clock">
+                <Time at={m.at} />
+              </p>
+              <div className="win">
+                <div className="pane">
+                  <Photo name={m.photo} alt={m.alt} ratio={m.ratio} sizes="(min-width: 1024px) 400px, 70vw" />
+                </div>
+              </div>
+              <p>{m.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section className="part duo wrap">
+      <Sash pair={pair("glass")} />
+      <div>
+        <h2>Same office, six minutes apart</h2>
+        <p className="say">The left pane is done. The right one hadn't been touched yet, so you can see exactly what came off.</p>
+      </div>
+    </section>
+
+    <section className="part wrap" aria-labelledby="high-h">
+      <h2 id="high-h">How high we go</h2>
+      <p className="say">We reach second-story glass from the ground with a pole, so there's no lift parked in front of your door. House washing we do up to three stories. We're not a high-rise company. If your building is taller, put the height in the form and we'll tell you straight whether it's a job for us.</p>
+      <ul className="strip" style={{ "--n": 4 } as React.CSSProperties} tabIndex={0} aria-label="Photos and clips from commercial jobs">
+        <li>
+          <div className="win">
+            <div className="pane">
+              <Photo name="storefront-pole" alt="Oscar washing tall storefront windows with a pole" ratio={4 / 5} sizes="(min-width: 1024px) 290px, 60vw" />
+            </div>
+          </div>
+          <p className="cap">
+            <b>Storefront</b>Kenosha
+          </p>
+        </li>
+        <li>
+          <div className="win">
+            <div className="pane">
+              <Film name="storefront" />
+            </div>
+          </div>
+          <p className="cap">
+            <b>Same place, on video</b>Kenosha
+          </p>
+        </li>
+        <li>
+          <div className="win">
+            <div className="pane">
+              <Photo name="jacob-scrub" alt="Jacob scrubbing a storefront window" ratio={4 / 5} sizes="(min-width: 1024px) 290px, 60vw" />
+            </div>
+          </div>
+          <p className="cap">
+            <b>Scrubbing a storefront</b>
+          </p>
+        </li>
+        <li>
+          <div className="win">
+            <div className="pane">
+              <Film name="window-high" />
+            </div>
+          </div>
+          <p className="cap">
+            <b>Second story, from the ground</b>Pleasant Prairie
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <Quote business />
+    <Reviews kind="any" />
+    <section className="part ends one wrap">
+      <Faqs items={COMMERCIAL_FAQS} />
+    </section>
   </Page>
 );
 

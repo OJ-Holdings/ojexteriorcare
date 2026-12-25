@@ -28,6 +28,9 @@ export type ServiceContent = {
   h1: string;
   lede: string;
   priceRow: string;
+  /** What the quote form starts with on this page, and its headline */
+  pick: string;
+  ask: string;
   hero: { pair: string } | { clip: ClipName };
   problem: { title: string; text: string[] };
   includes: string[];
@@ -48,6 +51,8 @@ export const SERVICES: ServiceContent[] = [
     h1: "House washing that gets the green off",
     lede: "Algae and mildew grow on the side of the house that never gets sun. We soft wash siding, trim and soffits, so it comes clean without high pressure.",
     priceRow: "House washing",
+    pick: "House Washing",
+    ask: "Get a price for your house.",
     hero: { pair: "siding-meter" },
     problem: {
       title: "Why siding turns green",
@@ -57,7 +62,7 @@ export const SERVICES: ServiceContent[] = [
       ],
     },
     includes: ["Siding, trim and soffits", "Cleaner that lifts algae, dirt and mildew", "Low pressure rinse, top to bottom", "A walk around the house with you when we're done"],
-    pairs: ["siding-corner", "siding-roofline", "front", "shed-kenosha"],
+    pairs: ["caledonia", "siding-corner", "front", "townhome"],
     clips: ["house-rinse", "oak-creek"],
     review: "house",
     faqs: [
@@ -65,7 +70,7 @@ export const SERVICES: ServiceContent[] = [
       { q: "Will it damage my siding?", a: "We soft wash siding, which means low pressure and cleaner instead of a hard blast. If something looks loose or cracked before we start, we'll show you first." },
       { q: "How long does it take?", a: "Most homes take 2 to 4 hours. We'll give you a time estimate with your quote." },
       { q: "Do I need to provide water?", a: "We typically use your outdoor water spigot. If access is limited, tell us and we'll work it out when we quote." },
-      { q: "Can you do the windows on the same visit?", a: "Yes. Plenty of people have us do both. Pick Multiple Services in the quote form." },
+      { q: "Can you do the windows on the same visit?", a: "Yes. Plenty of people have us do both. Tap both in the quote form." },
     ],
   },
   {
@@ -78,17 +83,19 @@ export const SERVICES: ServiceContent[] = [
     h1: "Driveway pressure washing",
     lede: "Years of dirt, algae, tire marks and oil drips, off your concrete in one visit. $50 per car width, $150 minimum per visit.",
     priceRow: "Driveway",
-    hero: { pair: "driveway-oil" },
+    pick: "Driveway Cleaning",
+    ask: "Get a price for your driveway.",
+    hero: { pair: "driveway-moss" },
     problem: {
       title: "What a garden hose leaves behind",
       text: [
         "Concrete is full of tiny holes. Dirt, algae and oil settle into them, and a hose only wets the top.",
-        "We run a surface cleaner across the slab. It's the round machine in the clip. It keeps the pressure even, so you don't get the zebra stripes you see from a wand.",
+        "We run a surface cleaner across the slab. It's the round machine below. It keeps the pressure even, so you don't get the zebra stripes you see from a wand.",
       ],
     },
     includes: ["Heavy stains and oil spots treated first", "The whole surface washed, not just the bad spots", "Detail work on edges and cracks", "Rinse and a final look with you", "Oil stain treatment available as an add-on, $50 to $100"],
-    pairs: ["driveway-moss", "walk-side", "walk-ac"],
-    clips: ["driveway-cleaner", "steps"],
+    pairs: ["driveway-oil", "walk-side", "walk-ac"],
+    clips: ["driveway-cleaner", "stripe", "steps"],
     review: "concrete",
     faqs: [
       { q: "How much does driveway cleaning cost?", a: "We charge $50 per car width, with a $150 minimum per visit. Size, condition and access can change the final price. Every quote is free." },
@@ -107,6 +114,8 @@ export const SERVICES: ServiceContent[] = [
     h1: "Window cleaning, inside and out",
     lede: "Streak-free glass for homes and storefronts. Up to 10 windows is $75 to $125, and a full home is $150 to $250.",
     priceRow: "Windows",
+    pick: "Window Cleaning",
+    ask: "Get a price for your windows.",
     hero: { clip: "window-high" },
     problem: {
       title: "The part you can't see until it's gone",
@@ -116,8 +125,8 @@ export const SERVICES: ServiceContent[] = [
       ],
     },
     includes: ["Every outside pane we can safely reach", "Sills and frames wiped down", "Second-story windows, washed from the ground with a pole", "Inside glass, if you want it", "Screens, if you ask"],
-    pairs: ["glass"],
-    clips: ["storefront", "office-glass"],
+    pairs: ["sill", "glass"],
+    clips: ["brush", "window-high", "storefront", "office-glass"],
     review: "windows",
     faqs: [
       { q: "How much does window cleaning cost?", a: "Up to 10 windows is $75 to $125. A full home is $150 to $250. Inside and outside is available, so tell us which you want and we'll quote it." },
@@ -137,6 +146,8 @@ export const SERVICES: ServiceContent[] = [
     h1: "Patio cleaning",
     lede: "Algae makes a patio dark and slick. We take it off concrete, pavers, stone and aggregate, with the pressure set for what you have.",
     priceRow: "Patio",
+    pick: "Patio Cleaning",
+    ask: "Get a price for your patio.",
     hero: { pair: "patio-pergola" },
     problem: {
       title: "It's not old, it's dirty",
@@ -147,7 +158,7 @@ export const SERVICES: ServiceContent[] = [
     },
     includes: ["A look at the surface before we start", "Algae treatment where it needs it", "Pressure set for your patio, not one setting for all", "Edges and borders", "Rinse and a walk-through with you"],
     pairs: ["patio-aggregate", "patio-antioch", "patio-round"],
-    clips: ["steps", "driveway-cleaner"],
+    clips: ["grafton", "steps"],
     review: "concrete",
     faqs: [
       { q: "How much does patio cleaning cost?", a: "Small patios are $99 to $150 and large ones are $150 to $250. Heavy algae adds $50. There's a $150 minimum per visit, so a small patio pairs well with a walkway." },
@@ -166,6 +177,8 @@ export const SERVICES: ServiceContent[] = [
     h1: "Deck cleaning for wood and composite",
     lede: "Green boards are slippery and look ten years older than they are. We clean decks, railings and steps gently enough for wood.",
     priceRow: "Deck",
+    pick: "Deck Cleaning",
+    ask: "Get a price for your deck.",
     hero: { pair: "deck-il" },
     problem: {
       title: "Too much pressure ruins a deck",

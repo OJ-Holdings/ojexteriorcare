@@ -8,7 +8,7 @@ import { usePrerenderedForm } from "@/hooks/use-prerendered-form";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
 import { EMPTY_HOME, homeLead, MULTIPLE, phoneLooksRight, sendLead } from "@/lib/quote";
 import { useClientPreload } from "@/lib/quote-client";
-import { useServicePicks } from "@/lib/quote-picks";
+import { notePicks, useServicePicks } from "@/lib/quote-picks";
 import { Area, BackButton, Choices, Failed, Field, NextButton, Progress, SendButton, Sent, Step, TextTerms } from "./parts";
 
 const list = (picks: string[]) => picks.map((p, i) => (i ? SERVICE_LABEL[p].toLowerCase() : SERVICE_LABEL[p])).join(", ");
@@ -36,7 +36,7 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
     const known = Object.fromEntries(Object.entries(typed).filter(([k]) => k in EMPTY_HOME));
     if (Object.keys(known).length) setFields((f) => ({ ...f, ...known }));
     const already = ORDER.filter((v) => ticked[`pick:${v}`]);
-    if (already.length) setPicks(already);
+    if (already.length && already.join() !== preset.join()) choose(already);
     if (ticked.sms_consent) setSmsConsent(true);
   });
 
@@ -47,6 +47,7 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
   const choose = (next: string[]) => {
     const sorted = ORDER.filter((v) => next.includes(v));
     setPicks(sorted);
+    notePicks(sorted);
     const note = sorted.length > 1 ? list(sorted) : "";
     setFields((f) => {
       if (f.description && f.description !== autoNote.current) return f;
@@ -54,9 +55,10 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
       return { ...f, description: note };
     });
   };
+  // Added from somewhere else on the page: they've answered step one already
   useServicePicks((services) => {
     choose(services);
-    setStep(1);
+    setStep(services.length ? 1 : 0);
   });
 
   useEffect(() => {

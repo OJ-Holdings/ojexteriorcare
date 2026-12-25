@@ -1,23 +1,32 @@
-import Cta from "@/components/site/Cta";
+import Acts from "@/components/site/Acts";
 import Page from "@/components/site/Page";
+import Photo from "@/components/site/Photo";
 import { SERVICE_PAGES } from "@/config/business";
 
 const NotFound = () => (
-  <Page quoteHref="/#contact" floating={false}>
-    <section className="tone-dark min-h-[80svh] pt-40 pb-20 flex items-center">
-      <div className="container">
-        <h1 className="h-xl max-w-[11ch]">This page got washed away</h1>
-        <p className="lede mt-5 max-w-[44ch]">There's nothing at this address. Try one of these, or just call us.</p>
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          {[{ label: "Home", href: "/" }, { label: "Our work", href: "/our-work" }, ...SERVICE_PAGES].map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="a inline-block py-2">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <Cta href="/#contact" className="mt-7" />
+  <Page quoteHref="/#quote" promo={false}>
+    <section className="intro">
+      <div className="wrap intro-grid">
+        <div>
+          <h1>Nothing here but clean glass</h1>
+          <p className="lede">There's no page at this address. Try one of these, or just call us.</p>
+          <ul className="links">
+            {[{ label: "Home", href: "/" }, { label: "Our work", href: "/our-work" }, { label: "Commercial", href: "/commercial" }, ...SERVICE_PAGES].map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+          <Acts href="/#quote" />
+        </div>
+        <div>
+          <div className="win">
+            <div className="pane square">
+              <Photo name="casement-row" alt="Three clean windows reflecting a flower garden" ratio={1} priority sizes="(min-width: 1024px) 540px, 75vw" />
+            </div>
+          </div>
+          <div className="sill" aria-hidden />
+        </div>
       </div>
     </section>
   </Page>

@@ -1,23 +1,23 @@
 import type { ReactNode } from "react";
-import FloatingCTA from "@/components/FloatingCTA";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { useReveal } from "@/hooks/use-reveal";
+import PhoneBar from "@/components/PhoneBar";
+import PromoBanner from "@/components/PromoBanner";
 
-/** Shell for every public page. quoteHref is where the "free quote" buttons go. */
-const Page = ({ children, quoteHref = "#contact", banner, floating = true }: { children: ReactNode; quoteHref?: string; banner?: ReactNode; floating?: boolean }) => {
-  useReveal();
-  return (
-    <div className="min-h-screen tone-dark">
-      <div className="fixed top-0 inset-x-0 z-50">
-        {banner}
-        <Header quoteHref={quoteHref} />
-      </div>
-      <main>{children}</main>
-      <Footer />
-      {floating && <FloatingCTA href={quoteHref} />}
+/** Shell for every public page. quoteHref is where the quote buttons go. */
+const Page = ({ children, quoteHref = "#quote", promo = true, current }: { children: ReactNode; quoteHref?: string; promo?: boolean; current?: string }) => (
+  <div className="page">
+    <a className="skip" href="#main">
+      Skip to the page
+    </a>
+    {promo && <PromoBanner />}
+    <div className="stick">
+      <Header quoteHref={quoteHref} current={current} />
     </div>
-  );
-};
+    <main id="main">{children}</main>
+    <Footer />
+    <PhoneBar href={quoteHref} />
+  </div>
+);
 
 export default Page;

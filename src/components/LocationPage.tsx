@@ -1,16 +1,37 @@
-import { ArrowRight } from "lucide-react";
-import ContactForm from "@/components/ContactForm";
-import { city } from "@/content/cities";
-import { service } from "@/content/services";
+import { city, type Nearby } from "@/content/cities";
+import { SERVICES } from "@/content/services";
 import { CLIPS, pair } from "@/content/work";
-import Clip from "./site/Clip";
-import Compare from "./site/Compare";
-import Cta from "./site/Cta";
+import Acts, { Stars } from "./site/Acts";
 import Faqs from "./site/Faqs";
-import { ClipRow } from "./site/HomeSections";
+import Film from "./site/Film";
 import Page from "./site/Page";
-import PairFigure from "./site/PairFigure";
-import { Rating } from "./site/Stars";
+import Photo from "./site/Photo";
+import Quote from "./site/Quote";
+import Reviews from "./site/Reviews";
+import Sash from "./site/Sash";
+
+/** One job from this area: a before and after, a clip or a photo, always with its town */
+const Job = ({ job }: { job: Nearby }) => {
+  const town = "pair" in job ? pair(job.pair).town : "clip" in job ? CLIPS[job.clip].town : job.town;
+  return (
+    <li>
+      {"pair" in job ? (
+        <Sash pair={pair(job.pair)} shape={1} sizes="(min-width: 1024px) 400px, 75vw" />
+      ) : (
+        <>
+          <div className="win">
+            <div className="pane square">{"clip" in job ? <Film name={job.clip} /> : <Photo name={job.photo} alt={job.alt} ratio={job.ratio} sizes="(min-width: 1024px) 400px, 75vw" />}</div>
+          </div>
+          <div className="sill" aria-hidden />
+        </>
+      )}
+      <p className="cap">
+        <b>{town}</b>
+        {job.text}
+      </p>
+    </li>
+  );
+};
 
 const LocationPage = ({ path }: { path: string }) => {
   const c = city(path);
@@ -18,102 +39,98 @@ const LocationPage = ({ path }: { path: string }) => {
   const heroClip = "clip" in c.hero ? CLIPS[c.hero.clip] : null;
   return (
     <Page>
-      <section className="tone-dark pt-28 md:pt-40 pb-14 md:pb-24">
-        <div className="container grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-9 lg:gap-16 items-center">
+      <section className="intro">
+        <div className="wrap intro-grid">
           <div>
-            <h1 className="h-lg !text-[clamp(2.7rem,1.7rem+4vw,5.2rem)] !leading-[0.92]">{c.h1}</h1>
-            <p className="lede mt-5 max-w-[48ch]">{c.lede}</p>
-            <Cta className="mt-7" />
-            <div className="mt-3 flex flex-wrap items-center gap-x-6">
-              <Rating />
-              <span className="small">Fully insured</span>
-            </div>
-          </div>
-          {heroPair && (
-            <div>
-              <Compare pair={heroPair} priority ratio={1} sizes="(min-width: 1024px) 560px, 62vw" />
-              <p className="small mt-3">
-                {heroPair.title}, {heroPair.town}. Drag the handle.
-              </p>
-            </div>
-          )}
-          {heroClip && (
-            <div className="w-full max-w-[440px] lg:justify-self-end">
-              <Clip clip={heroClip} priority />
-              <p className="small mt-3">
-                {heroClip.title}, {heroClip.town}
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="tone-paper band">
-        <div className="container">
-          <h2 className="h-lg max-w-[18ch]">{c.homesTitle}</h2>
-          <p className="lede mt-4 max-w-[54ch]">{c.homesIntro}</p>
-          <div className="mt-9 md:mt-12 grid md:grid-cols-2 gap-x-16">
-            {c.homes.map((h) => (
-              <div key={h.title} className="border-t-2 border-fg pt-5 pb-9" data-rv>
-                <h3 className="h-md">{h.title}</h3>
-                <p className="txt mt-3 max-w-[54ch]">{h.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="tone-white band">
-        <div className="container">
-          <h2 className="h-lg max-w-[18ch]">{c.workTitle}</h2>
-          <p className="lede mt-4 max-w-[54ch]">{c.workIntro}</p>
-          <div className={`mt-8 md:mt-11 grid gap-8 md:gap-6 ${c.pairs.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-            {c.pairs.map((slug) => (
-              <PairFigure key={slug} pair={pair(slug)} ratio={c.pairs.length === 3 ? 1 : 1.15} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="tone-paper band">
-        <div className="container grid lg:grid-cols-2 gap-14 lg:gap-20">
-          <div>
-            <h2 className="h-lg">Services and prices</h2>
-            <ul className="mt-7 border-t-2 border-fg">
-              {c.services.map((row) => {
-                const s = service(row.path);
-                return (
-                  <li key={row.path} className="border-b rule">
-                    <a href={row.path} className="group flex items-center justify-between gap-5 py-4">
-                      <span>
-                        <span className="h-sm block group-hover:text-hot transition-colors">{s.name}</span>
-                        <span className="txt !text-base">{row.note}</span>
-                      </span>
-                      <ArrowRight className="w-5 h-5 shrink-0 hot" aria-hidden />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="small mt-4">$150 minimum per visit. We never charge more than we quote.</p>
+            <h1>{c.h1}</h1>
+            <p className="lede">{c.lede}</p>
+            <Stars />
+            <Acts />
           </div>
           <div>
-            <h2 className="h-lg">{c.areasTitle}</h2>
-            <dl className="mt-7 border-t-2 border-fg">
-              {c.areas.map((a) => (
-                <div key={a.name} className="border-b rule py-4">
-                  <dt className="h-sm">{a.name}</dt>
-                  <dd className="txt !text-base mt-1">{a.places}</dd>
+            {heroPair && <Sash pair={heroPair} shape={1} sizes="(min-width: 1024px) 540px, 75vw" priority />}
+            {heroClip && (
+              <>
+                <div className="win">
+                  <div className="pane square">
+                    <Film name={(c.hero as { clip: keyof typeof CLIPS }).clip} priority />
+                  </div>
                 </div>
-              ))}
-            </dl>
+                <div className="sill" aria-hidden />
+              </>
+            )}
+            <p className="cap">{heroPair ? `${heroPair.title}, ${heroPair.town}` : `${heroClip!.title}, ${heroClip!.town}`}</p>
           </div>
         </div>
       </section>
 
-      <ClipRow clips={c.clips} title="How we work" />
-      <Faqs items={c.faqs} title={`${c.city} questions`} tone="tone-white" />
-      <ContactForm />
+      <section className="part duo wrap">
+        <div>
+          <h2>{c.homesTitle}</h2>
+          <p className="say">{c.homesIntro}</p>
+        </div>
+        <ul className="lines">
+          {c.homes.map((h) => (
+            <li key={h.title}>
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="part wrap" aria-labelledby="jobs-h">
+        <h2 id="jobs-h">{c.workTitle}</h2>
+        <p className="say">{c.workIntro}</p>
+        <ul className="cards">
+          {[...c.nearby, ...(c.elsewhere ?? [])].map((j) => (
+            <Job key={"pair" in j ? j.pair : "clip" in j ? j.clip : j.photo} job={j} />
+          ))}
+        </ul>
+        <a className="more" href="/our-work">
+          See every before and after
+        </a>
+      </section>
+
+      <section className="part duo wrap">
+        <div>
+          <h2>What people here ask for</h2>
+          <ul className="lines">
+            {c.services.map((s) => {
+              const info = SERVICES.find((x) => x.path === s.path)!;
+              return (
+                <li key={s.path}>
+                  <a href={s.path}>
+                    <span>
+                      <h3>{info.name}</h3>
+                      <p>{s.note}</p>
+                    </span>
+                    <span aria-hidden>&rsaquo;</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="note">$150 minimum per visit. The quote is free.</p>
+        </div>
+        <div>
+          <h2>{c.areasTitle}</h2>
+          <ul className="lines">
+            {c.areas.map((a) => (
+              <li key={a.name}>
+                <h3>{a.name}</h3>
+                <p>{a.places}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Reviews kind="house" />
+      <Quote />
+      <section className="part ends one wrap">
+        <Faqs items={c.faqs} title={`${c.city} questions`} />
+      </section>
     </Page>
   );
 };

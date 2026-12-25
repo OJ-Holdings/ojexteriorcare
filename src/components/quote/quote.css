@@ -7,7 +7,7 @@
 }
 .qf-progress { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 14px; color: var(--qf-soft); }
 .qf-bars { display: inline-flex; gap: 4px; }
-.qf-bars span { width: 26px; height: 5px; border-radius: 9px; background: var(--qf-line); transition: background .25s; }
+.qf-bars span { width: 26px; height: 5px; border-radius: var(--qf-round); background: var(--qf-line); transition: background .25s; }
 .qf-bars span[data-on="true"] { background: var(--qf-accent); }
 .qf-title { margin: 0; font-size: clamp(24px, 6.4vw, 32px); line-height: 1.1; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
 .qf-title:focus { outline: none; }
@@ -27,7 +27,7 @@
 .qf-chip:has(:checked) .qf-check { width: 17px; margin-right: 6px; opacity: 1; }
 .qf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .qf-chips > .qf-label { width: 100%; }
-.qf-chip { position: relative; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--qf-line); background: var(--qf-bg); }
+.qf-chip { position: relative; padding: 0 16px; border-radius: var(--qf-round); box-shadow: inset 0 0 0 1.5px var(--qf-line); background: var(--qf-bg); }
 .qf-chip:has(:checked) { box-shadow: none; }
 .qf-tile:has(:focus-visible), .qf-chip:has(:focus-visible) { outline: 3px solid var(--qf-ink); outline-offset: 3px; }
 .qf-field { margin-top: 14px; }
@@ -43,7 +43,7 @@
 .qf-picked button, .qf-back { min-height: 44px; padding: 0 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
 .qf-back { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 0 -12px; }
 .qf-more { margin-top: 14px; }
-.qf-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.qf-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 .qf-tick { display: flex; gap: 12px; margin-top: 18px; font-size: 15px; cursor: pointer; }
 .qf-tick input { width: 22px; height: 22px; flex: none; accent-color: var(--qf-accent); }
 .qf label:has([name="sms_consent"]) { margin-top: 18px; }
