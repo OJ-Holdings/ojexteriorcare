@@ -20,6 +20,8 @@ export type Pair = {
   commercial?: boolean;
   /** How far down the slider rests, in %, so the dirt in the before photo shows. 52 when not set. */
   rest?: number;
+  /** The two days, when they weren't the same one */
+  days?: { from: string; to: string };
   /** A line for the caption, in place of the date */
   note?: string;
   /** Camera times of the two photos, all in 2026. Only filled in when both originals were checked. */
@@ -32,7 +34,7 @@ const list: Pair[] = [
   { slug: "curve", kind: "walkway", title: "Curved front walk", town: "Kenosha, WI", ratio: 4 / 5, before: "front walk with years of dark stains", after: "the same walk, bright and even", when: { day: "Apr 17", from: "3:33 PM", to: "5:50 PM" } },
   { slug: "siding-meter", kind: "house", title: "Algae on vinyl siding", town: "Salem Lakes, WI", ratio: 1, rest: 70, before: "gray siding with green algae next to the electric meter", after: "the same siding, clean", when: { day: "Sep 16", from: "1:09 PM", to: "3:52 PM" } },
   { slug: "glass", kind: "windows", title: "Office window, one pane done", town: "Union Grove, WI", ratio: 4 / 5, commercial: true, before: "two office window panes covered in white water spots", after: "the left pane clear with trees reflected in it, the right pane still spotted", when: { day: "Nov 21", from: "11:26 AM", to: "11:32 AM" } },
-  { slug: "sill", kind: "windows", title: "Window, frame and sill", town: "Round Lake Park, IL", ratio: 4 / 5, before: "home window with green growth on the sill and dirt in the frame", after: "the same window with a clean white sill and frame", when: { day: "Oct 23", from: "4:29 PM", to: "4:35 PM" } },
+  { slug: "sill", kind: "windows", title: "Window, frame and sill", town: "Round Lake Park, IL", ratio: 1, rest: 90, before: "home window with green growth on the sill and dirt in the frame", after: "the same window with a clean white sill and frame", when: { day: "Oct 23", from: "4:29 PM", to: "4:35 PM" } },
   { slug: "caledonia", kind: "house", title: "Speckled siding above a roofline", town: "Caledonia, WI", ratio: 1, before: "blue siding and a white downspout speckled with dark algae", after: "the same siding and downspout, clean", when: { day: "Jul 28", from: "12:36 PM", to: "3:01 PM" } },
   { slug: "patio-pergola", kind: "patio", title: "Patio under a pergola", town: "Kenosha, WI", ratio: 4 / 3, rest: 72, before: "patio dark with dirt and algae", after: "the same patio, bright again" },
   { slug: "deck-il", kind: "deck", title: "Gray, green deck boards", town: "Northern Illinois", ratio: 4 / 3, rest: 58, before: "deck boards covered in green and gray buildup", after: "the same boards, clean", when: { day: "Oct 6", from: "4:23 PM", to: "6:07 PM" } },
@@ -44,7 +46,7 @@ const list: Pair[] = [
   { slug: "patio-round", kind: "patio", title: "Round patio", town: "Kenosha, WI", ratio: 4 / 3, rest: 76, before: "round patio dark with buildup", after: "the same patio, clean", when: { day: "Jul 16", from: "2:01 PM", to: "2:41 PM" } },
   { slug: "siding-corner", kind: "house", title: "Shaded corner of the house", town: "Salem Lakes, WI", ratio: 1, before: "corner of a house with green siding", after: "the same corner, clean", when: { day: "Sep 16", from: "1:09 PM", to: "3:52 PM" } },
   { slug: "siding-roofline", kind: "house", title: "Siding up to the roofline", town: "Salem Lakes, WI", ratio: 1, before: "algae on siding below the roofline", after: "the same siding, clean", when: { day: "Sep 16", from: "1:09 PM", to: "3:52 PM" } },
-  { slug: "driveway-oil", kind: "driveway", title: "Stained driveway", town: "Pleasant Prairie, WI", ratio: 1, rest: 82, before: "concrete driveway with dark spots and drips", after: "the same concrete with the dark spots gone and a little rust left", note: "Mar 29, then Apr 21. A little rust is still there." },
+  { slug: "driveway-oil", kind: "driveway", title: "Stained driveway", town: "Pleasant Prairie, WI", ratio: 1, rest: 82, before: "concrete driveway with dark spots and drips", after: "the same concrete with the dark spots gone and a little rust left", days: { from: "Mar 29", to: "Apr 21" }, note: "A little rust is still there." },
   { slug: "deck-kenosha", kind: "deck", title: "Deck boards", town: "Kenosha, WI", ratio: 1, before: "deck with dirt and algae", after: "the same deck, clean", when: { day: "Jul 7", from: "9:33 AM", to: "12:30 PM" } },
   { slug: "deck-steps", kind: "deck", title: "Deck steps", town: "Kenosha, WI", ratio: 4 / 5, rest: 62, before: "deck steps with green buildup", after: "the same steps, clean", when: { day: "Jul 7", from: "9:33 AM", to: "12:28 PM" } },
   { slug: "walk-ac", kind: "walkway", title: "Side yard walkway", town: "Kenosha, WI", ratio: 4 / 5, rest: 62, before: "concrete walk dark with algae", after: "the same walk, clean", when: { day: "Jul 8", from: "2:33 PM", to: "2:52 PM" } },
@@ -57,7 +59,7 @@ const list: Pair[] = [
 /** One morning at one office in Union Grove, Nov 21. The times are the camera's. */
 export const OFFICE_MORNING = [
   { at: "7:43 AM", photo: "office-building", ratio: 4 / 3, alt: "A long two-story office building in early light, with a full row of ground floor windows", text: "The whole row, first thing." },
-  { at: "10:12 AM", photo: "office-half-clean", ratio: 4 / 3, alt: "Cleaning an office window: the left pane is clear, the right one still has a hazy film", text: "Halfway through a window." },
+  { at: "10:12 AM", photo: "office-half-clean", ratio: 4 / 3, alt: "Cleaning an office window: the left pane is clear, the right one still has a hazy film", text: "Scrubbing one of the row." },
   { at: "11:32 AM", photo: "glass-after", ratio: 4 / 5, alt: "An office window with the left pane clear, yellow chairs inside and trees reflected in it", text: "Left pane done. The right one was next." },
 ];
 

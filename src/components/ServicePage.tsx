@@ -96,8 +96,7 @@ const ServicePage = ({ path }: { path: string }) => {
       </section>
 
       {driveway && (
-        <Push>
-          <h2>Scroll. That's one pass.</h2>
+        <Push title="That’s one pass.">
           <p className="say">The dark part is years of dirt. The pale part is the concrete that was under it.</p>
         </Push>
       )}
@@ -107,8 +106,8 @@ const ServicePage = ({ path }: { path: string }) => {
           <div className="wrap duo">
             <Sash pair={pair(s.pairs[0])} />
             <div>
-              <h2 id="more-h">Left pane done. Right pane next.</h2>
-              <p className="say">Same office window in Union Grove, six minutes apart. Slide it up and look at the chairs.</p>
+              <h2 id="more-h">Then look at the sill.</h2>
+              <p className="say">A house in Round Lake Park, Oct 23, with six minutes between the photos. We wipe down the sill and the frame along with the glass.</p>
               <a className="more" href="/our-work">
                 See every before and after
               </a>
@@ -117,7 +116,7 @@ const ServicePage = ({ path }: { path: string }) => {
         </section>
       ) : (
         <section className="see" aria-labelledby="more-h">
-          <div className="wrap">
+          <div className="wrap row-part">
           <h2 id="more-h">Slide these up</h2>
           <ul className={`cards ${{ 2: "two", 4: "four" }[s.pairs.length] ?? ""}`}>
             {s.pairs.map(pair).map((p) => (
@@ -139,8 +138,11 @@ const ServicePage = ({ path }: { path: string }) => {
         </section>
       )}
 
-      <section className="part wrap" aria-labelledby="watch-h">
-        <h2 id="watch-h">Watch us work</h2>
+      <section className={`part wrap ${s.clips.length < 3 ? "watch" : ""}`} aria-labelledby="watch-h">
+        <div>
+          <h2 id="watch-h">Watch us work</h2>
+          <p className="say">Short clips from our own jobs.</p>
+        </div>
         <Clips names={s.clips} />
       </section>
 
