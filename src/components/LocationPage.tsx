@@ -18,11 +18,11 @@ const Job = ({ job }: { job: Nearby }) => {
   return (
     <li>
       {"pair" in job ? (
-        <Sash pair={pair(job.pair)} shape={1} sizes="(min-width: 1024px) 400px, 75vw" />
+        <Sash pair={pair(job.pair)} shape={1} sizes="(min-width: 1024px) 400px, 66vw" />
       ) : (
         <>
           <div className="win">
-            <div className="pane square">{"clip" in job ? <Film name={job.clip} /> : <Photo name={job.photo} alt={job.alt} ratio={job.ratio} sizes="(min-width: 1024px) 400px, 75vw" />}</div>
+            <div className="pane square">{"clip" in job ? <Film name={job.clip} /> : <Photo name={job.photo} alt={job.alt} ratio={job.ratio} sizes="(min-width: 1024px) 400px, 66vw" />}</div>
           </div>
           <div className="sill" aria-hidden />
         </>
@@ -53,7 +53,7 @@ const LocationPage = ({ path }: { path: string }) => {
             <Acts />
           </div>
           <div>
-            {heroPair && <Sash pair={heroPair} shape={1} sizes="(min-width: 1024px) 540px, 75vw" priority />}
+            {heroPair && <Sash pair={heroPair} shape={1} sizes="(min-width: 1024px) 540px, 66vw" priority />}
             {heroClip && (
               <>
                 <div className="win">
@@ -90,7 +90,7 @@ const LocationPage = ({ path }: { path: string }) => {
       <section className="part wrap" aria-labelledby="jobs-h">
         <h2 id="jobs-h">{c.workTitle}</h2>
         <p className="say">{c.workIntro}</p>
-        <ul className={`cards ${jobs.length % 3 ? "two" : ""}`}>
+        <ul className={`cards ${jobs.length === 4 ? "four" : jobs.length % 3 ? "two" : ""}`}>
           {jobs.map((j) => (
             <Job key={media(j)} job={j} />
           ))}

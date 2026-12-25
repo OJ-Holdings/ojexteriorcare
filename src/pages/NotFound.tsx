@@ -22,7 +22,7 @@ const NotFound = () => (
         <div>
           <div className="win">
             <div className="pane square">
-              <Photo name="casement-row" alt="Three clean windows reflecting a flower garden" ratio={1} priority sizes="(min-width: 1024px) 540px, 75vw" />
+              <Photo name="casement-row" alt="Three clean windows reflecting a flower garden" ratio={1} priority sizes="(min-width: 1024px) 540px, 66vw" />
             </div>
           </div>
           <div className="sill" aria-hidden />

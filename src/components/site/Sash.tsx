@@ -21,7 +21,7 @@ type SashProps = { pair: Pair; sizes?: string; priority?: boolean; /** width / h
  * One before and after as a window you slide up. The two camera times are the buttons on the sill.
  * If the camera moved between the photos they can't share a frame, so they get a pane each.
  */
-const Sash = ({ pair: p, sizes = "(min-width: 1024px) 620px, 75vw", priority, shape = p.ratio, focus = "50% 50%" }: SashProps) => {
+const Sash = ({ pair: p, sizes = "(min-width: 1024px) 620px, 66vw", priority, shape = p.ratio, focus = "50% 50%" }: SashProps) => {
   const [rail, setRail] = useState(52); // how far down the rail sits, in %
   const glass = useRef<HTMLDivElement>(null);
   const holding = useRef(false);

@@ -33,7 +33,7 @@ if (fonts.length !== 2) throw new Error(`Expected 2 fonts to preload, found ${fo
 const preloads = (page) =>
   [
     ...fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`),
-    ...[...chunks(page.module)].filter((k) => !entry.has(k)).map((k) => `<link rel="modulepreload" crossorigin href="/${manifest[k].file}" />`),
+    ...[...chunks(page.module)].filter((k) => !entry.has(k)).map((k) => `<link rel="modulepreload" fetchpriority="low" crossorigin href="/${manifest[k].file}" />`),
   ].join("\n    ");
 
 const pages = buildPages();
@@ -45,6 +45,7 @@ for (const page of pages) {
   }
   // Function replacements, so a "$" in the copy is never read as a replacement pattern
   const html = template
+    .replace('<script type="module" crossorigin', '<script type="module" fetchpriority="low" crossorigin') // the words and photos are already in the page, so they go first
     .replace(HEAD, () => `${page.head}\n    ${preloads(page)}`)
     .replace(ROOT, () => `<div id="root">${page.html}</div>`);
   const file = path.join(dist, page.file);

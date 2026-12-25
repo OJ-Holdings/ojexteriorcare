@@ -45,7 +45,7 @@ const ServicePage = ({ path }: { path: string }) => {
             <Stars />
             <Acts />
           </div>
-          <div>{windows ? <Squeegee /> : "pair" in s.hero && <Sash pair={pair(s.hero.pair)} shape={1} sizes="(min-width: 1024px) 540px, 75vw" priority />}</div>
+          <div>{windows ? <Squeegee priority /> : "pair" in s.hero && <Sash pair={pair(s.hero.pair)} shape={1} sizes="(min-width: 1024px) 540px, 66vw" priority />}</div>
         </div>
       </section>
 
@@ -108,7 +108,7 @@ const ServicePage = ({ path }: { path: string }) => {
           <ul className={`cards ${s.pairs.length === 3 ? "" : "two"}`}>
             {s.pairs.map(pair).map((p) => (
               <li key={p.slug}>
-                <Sash pair={p} shape={1} sizes="(min-width: 1024px) 580px, 75vw" />
+                <Sash pair={p} shape={1} sizes="(min-width: 1024px) 580px, 66vw" />
                 <p className="cap">
                   <b>{p.title}</b>
                   {p.town}

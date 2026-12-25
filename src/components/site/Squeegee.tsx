@@ -9,8 +9,8 @@ const ENOUGH = 0.55; // cleaned this much by hand: we do the rest
 const STROKES = 5;
 const STROKE_MS = 300;
 const EDGE_MS = 500;
-const RATIO = 1 / 2;
-const SIZES = "(min-width: 1024px) 460px, 75vw";
+const RATIO = 0.7;
+const SIZES = "(min-width: 1024px) 460px, 66vw";
 
 type Edge = { x0: number; y0: number; x: number; y: number; len: number; dir: number; t: number };
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,7 +19,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
  * Our own before photo sits on a canvas on top of the after photo. Wherever the blade goes the canvas is
  * erased, so what shows through is the same window six minutes later.
  */
-const Squeegee = () => {
+const Squeegee = ({ priority }: { priority?: boolean }) => {
   const box = useRef<HTMLDivElement>(null);
   const dirty = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -243,10 +243,10 @@ const Squeegee = () => {
       <div className="win">
         <div className="pane wipe-pane" ref={box}>
           <div className="fill">
-            <Photo name="pane-after" alt={clear ? "The same pane, clear, with chairs inside and trees reflected in it" : ""} ratio={RATIO} sizes={SIZES} />
+            <Photo name="pane-after" alt={clear ? "The same pane, clear, with chairs inside and trees reflected in it" : ""} ratio={RATIO} sizes={SIZES} priority={priority} />
           </div>
           <div className="fill" ref={dirty} style={{ opacity: clear || ready ? 0 : 1 }}>
-            <Photo name="pane-before" alt={clear ? "" : "An office window pane covered in white water spots"} ratio={RATIO} sizes={SIZES} />
+            <Photo name="pane-before" alt={clear ? "" : "An office window pane covered in white water spots"} ratio={RATIO} sizes={SIZES} priority={priority} />
           </div>
           <canvas ref={canvas} className="wipe-canvas" aria-hidden onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
           <canvas ref={fx} className="wipe-fx" aria-hidden />

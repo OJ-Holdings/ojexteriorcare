@@ -5,7 +5,7 @@ type PhotoProps = {
   alt: string;
   /** width / height */
   ratio: number;
-  /** Full-width photos say 62vw on phones, not 92vw: 3x screens then take the 800px file, which is plenty sharp at half the size */
+  /** Full-width photos say 66vw on phones, not 92vw: 3x screens then take the 800px file and 2x screens the 480px one, sharp enough at half the size */
   sizes?: string;
   className?: string;
   /** First thing on screen: load it right away */

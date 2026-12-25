@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/logo-dark.png";
+import logo from "@/assets/logo-dark.webp";
 import { PHONE_DISPLAY, SERVICE_PAGES, SMS, TEL } from "@/config/business";
 
 const LINKS = [

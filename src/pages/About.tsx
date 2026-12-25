@@ -25,7 +25,7 @@ const About = () => (
         <div>
           <div className="win">
             <div className="pane square">
-              <Photo name="founders" alt="Oscar and Jacob, co-owners of OJ Exterior Care" ratio={3 / 4} priority sizes="(min-width: 1024px) 540px, 75vw" />
+              <Photo name="founders" alt="Oscar and Jacob, co-owners of OJ Exterior Care" ratio={3 / 4} priority sizes="(min-width: 1024px) 540px, 66vw" />
             </div>
           </div>
           <div className="sill" aria-hidden />

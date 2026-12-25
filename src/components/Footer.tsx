@@ -1,4 +1,4 @@
-import logo from "@/assets/logo-dark.png";
+import logo from "@/assets/logo-dark.webp";
 import { BUILD_YEAR } from "@/build-info";
 import { CITY_PAGES, EMAIL, PHONE_DISPLAY, SERVICE_PAGES, SOCIALS, TEL } from "@/config/business";
 import { useClientValue } from "@/hooks/use-client-value";

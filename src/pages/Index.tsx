@@ -107,7 +107,7 @@ const Index = () => {
         <div>
           <div className="win">
             <div className="pane">
-              <Photo name="founders" alt="Oscar and Jacob standing outside on a sunny evening" ratio={3 / 4} sizes="(min-width: 1024px) 560px, 75vw" />
+              <Photo name="founders" alt="Oscar and Jacob standing outside on a sunny evening" ratio={3 / 4} sizes="(min-width: 1024px) 560px, 66vw" />
             </div>
           </div>
           <div className="sill" aria-hidden />

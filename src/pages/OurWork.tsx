@@ -2,7 +2,7 @@ import { useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import Film from "@/components/site/Film";
 import Page from "@/components/site/Page";
-import Photo from "@/components/site/Photo";
+import { photoThumb } from "@/components/site/media";
 import Quote from "@/components/site/Quote";
 import Reviews from "@/components/site/Reviews";
 import Sash from "@/components/site/Sash";
@@ -11,11 +11,14 @@ import { CLIPS, KIND_LABEL, pair, PAIRS, type ClipName, type WorkKind } from "@/
 
 type Filter = "all" | WorkKind;
 const FILTERS: Filter[] = ["all", "house", "windows", "driveway", "patio", "deck", "walkway"];
+const FIRST = PAIRS[0].slug;
+/** The list and the big window share this, so the hidden one never downloads a second size */
+const SIZES = "(min-width: 1024px) 520px, 66vw";
 const REEL: ClipName[] = ["pole-house", "grafton", "brush", "deck-wash"];
 
 const OurWork = () => {
   const [filter, setFilter] = useState<Filter>("all");
-  const [open, setOpen] = useState(PAIRS[0].slug);
+  const [open, setOpen] = useState(FIRST);
   const [shut, setShut] = useState(false);
   const shown = filter === "all" ? PAIRS : PAIRS.filter((p) => p.kind === filter);
 
@@ -59,7 +62,7 @@ const OurWork = () => {
             {shown.map((p) => (
               <li key={p.slug}>
                 <button type="button" className="job" aria-expanded={open === p.slug && !shut} onClick={(e) => show(p.slug, e)}>
-                  <Photo name={`${p.slug}-after`} alt="" ratio={p.ratio} sizes="60px" />
+                  <img src={photoThumb(`${p.slug}-after`)} alt="" width={168} height={168} loading="lazy" decoding="async" />
                   <span>
                     <strong>{p.title}</strong>
                     <span>{p.town}</span>
@@ -73,7 +76,7 @@ const OurWork = () => {
                 </button>
                 {open === p.slug && !shut && (
                   <div className="job-open">
-                    <Sash pair={p} />
+                    <Sash pair={p} sizes={SIZES} priority={p.slug === FIRST} />
                     {p.when && <p className="note">{p.when.day}, 2026</p>}
                   </div>
                 )}
@@ -81,7 +84,7 @@ const OurWork = () => {
             ))}
           </ul>
           <div className="work-window">
-            <Sash key={open} pair={pair(open)} sizes="520px" />
+            <Sash key={open} pair={pair(open)} sizes={SIZES} priority={open === FIRST} />
             <p className="cap">
               <b>{pair(open).title}</b>
               {pair(open).town}
