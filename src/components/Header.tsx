@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/logo-dark.webp";
+import mark from "@/assets/logo-mark.webp";
 import { PHONE_DISPLAY, SERVICE_PAGES, SMS, TEL } from "@/config/business";
 
 const LINKS = [
@@ -14,6 +14,19 @@ const Header = ({ quoteHref = "/#quote", current }: { quoteHref?: string; curren
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLElement>(null);
+  const drop = useRef<HTMLDetailsElement>(null);
+
+  // The Services list on a computer closes on Escape, or on a click or a Tab to anywhere else
+  useEffect(() => {
+    const away = (e: Event) => {
+      const d = drop.current;
+      if (!d?.open || (e instanceof KeyboardEvent ? e.key !== "Escape" : d.contains(e.target as Node))) return;
+      d.open = false;
+    };
+    const kinds = ["pointerdown", "focusin", "keydown"];
+    kinds.forEach((k) => document.addEventListener(k, away));
+    return () => kinds.forEach((k) => document.removeEventListener(k, away));
+  }, []);
 
   /** The menu has its own step in the browser history, so the phone's Back button closes it instead of leaving */
   const show = () => {
@@ -34,16 +47,11 @@ const Header = ({ quoteHref = "/#quote", current }: { quoteHref?: string; curren
       hide();
       button.current?.focus();
     };
-    const outside = (e: PointerEvent) => {
-      if (!bar.current?.contains(e.target as Node)) hide();
-    };
     window.addEventListener("popstate", shut);
     window.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", outside);
     return () => {
       window.removeEventListener("popstate", shut);
       window.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", outside);
     };
   }, [open]);
 
@@ -55,13 +63,23 @@ const Header = ({ quoteHref = "/#quote", current }: { quoteHref?: string; curren
   };
 
   return (
-    <header className="page top" ref={bar}>
+    <header className="page top" ref={bar} onBlur={(e) => open && e.relatedTarget && !bar.current?.contains(e.relatedTarget) && hide()}>
       <div className="top-row">
         <a className="brand" href="/">
-          <img src={logo} alt="" width={243} height={285} />
+          <img src={mark} alt="" width={153} height={156} />
           OJ Exterior Care
         </a>
         <nav className="top-nav" aria-label="Main">
+          <details className="drop" ref={drop}>
+            <summary>Services</summary>
+            <div>
+              {SERVICE_PAGES.map((l) => (
+                <a key={l.href} href={l.href}>
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </details>
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} aria-current={current === l.href ? "page" : undefined}>
               {l.label}
@@ -86,6 +104,8 @@ const Header = ({ quoteHref = "/#quote", current }: { quoteHref?: string; curren
           </button>
         </div>
       </div>
+      {/* Catches a tap anywhere else, so it only closes the menu */}
+      {open && <div className="menu-back" aria-hidden onClick={() => hide()} />}
       {open && (
         <nav className="menu" aria-label="Menu" onClick={follow}>
           {[...SERVICE_PAGES, ...LINKS].map((l) => (
