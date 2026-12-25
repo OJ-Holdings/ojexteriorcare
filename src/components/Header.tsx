@@ -1,122 +1,123 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone, ArrowUpRight } from "lucide-react";
-import logo from "@/assets/logo.png";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import mark from "@/assets/logo-mark.webp";
+import { PHONE_DISPLAY, SERVICE_PAGES, TEL } from "@/config/business";
+import { useClientValue } from "@/hooks/use-client-value";
+import { pageKey } from "@/pages/table";
 
-const navLinks = [
-  { label: "Services", href: "/#services" },
-  { label: "Results", href: "/#results" },
-  { label: "Rates", href: "/#pricing" },
-  { label: "Our Work", href: "/our-work" },
+const LINKS = [
+  { label: "Prices", href: "/#prices" },
+  { label: "Our work", href: "/our-work" },
   { label: "Commercial", href: "/commercial" },
   { label: "About", href: "/about" },
-  { label: "FAQ", href: "/#faq" },
 ];
+/** Pages with no quote form of their own */
+const NO_FORM = ["/privacy-policy", "/terms-of-service", "/admin", "*"];
 
 const Header = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { pathname } = useLocation();
+  const quote = NO_FORM.includes(pageKey(pathname)) ? "/#quote" : "#quote";
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const bar = useRef<HTMLElement>(null);
+  const drop = useRef<HTMLDetailsElement>(null);
+  const ready = useClientValue(() => true, false);
 
+  // The Services list on a computer closes on Escape, or on a click or a Tab to anywhere else
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const away = (e: Event) => {
+      const d = drop.current;
+      if (!d?.open || (e instanceof KeyboardEvent ? e.key !== "Escape" : d.contains(e.target as Node))) return;
+      d.open = false;
+    };
+    const kinds = ["pointerdown", "focusin", "keydown"];
+    kinds.forEach((k) => document.addEventListener(k, away));
+    return () => kinds.forEach((k) => document.removeEventListener(k, away));
   }, []);
 
-  return (
-    <header
-      className={`w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-carbon/85 backdrop-blur-xl border-b border-bone/10"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      <div className="container flex items-center justify-between h-16 md:h-[76px]">
-        <a href="/" className="flex items-center gap-3 select-none" aria-label="OJ Exterior Care home">
-          <img src={logo} alt="OJ Exterior Care logo" width={256} height={256} className="h-10 md:h-12 w-auto" />
-          <span className="hidden sm:flex flex-col leading-none">
-            <span className="font-display font-semibold text-[15px] tracking-tight text-bone">
-              OJ Exterior Care
-            </span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-bone-dim mt-1">
-              Southeast WI · Est. 2025
-            </span>
-          </span>
-        </a>
+  /** The menu has its own step in the browser history, so the phone's Back button closes it instead of leaving */
+  const show = () => {
+    history.pushState({ menu: true }, "");
+    setOpen(true);
+  };
+  const hide = (goTo?: string) => {
+    // A moment after, or the browser puts the old scroll position back over the new one
+    if (goTo) window.addEventListener("popstate", () => setTimeout(() => window.location.assign(goTo), 40), { once: true });
+    history.back();
+  };
 
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="font-mono text-[11px] uppercase tracking-[0.16em] text-bone-dim hover:text-bone transition-colors duration-200 link-grow pb-0.5"
-            >
-              {link.label}
+  useEffect(() => {
+    if (!open) return;
+    const shut = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      hide();
+      button.current?.focus();
+    };
+    window.addEventListener("popstate", shut);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("popstate", shut);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const follow = (e: MouseEvent) => {
+    const link = (e.target as HTMLElement).closest("a");
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    hide(link.href);
+  };
+  const here = (href: string) => (pathname === href ? ("page" as const) : undefined);
+
+  return (
+    <header className="top" ref={bar} onBlur={(e) => open && e.relatedTarget && !bar.current?.contains(e.relatedTarget) && hide()}>
+      <div className="top-row">
+        <a className="brand" href="/">
+          <img src={mark} alt="" width={153} height={156} />
+          OJ Exterior Care
+        </a>
+        <nav className="top-nav" aria-label="Main">
+          <details className="drop" ref={drop}>
+            <summary>Services</summary>
+            <div>
+              {SERVICE_PAGES.map((l) => (
+                <a key={l.href} href={l.href} aria-current={here(l.href)}>
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </details>
+          {LINKS.map((l) => (
+            <a key={l.href} href={l.href} aria-current={here(l.href)}>
+              {l.label}
             </a>
           ))}
         </nav>
-
-        <div className="hidden lg:flex items-center gap-5">
-          <a
-            href="tel:+12625153083"
-            className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-bone hover:text-ember transition-colors duration-200"
-          >
-            <Phone className="w-3.5 h-3.5 text-ember" />
-            (262) 515-3083
+        <div className="top-acts">
+          <a className="top-num" href={TEL}>
+            {PHONE_DISPLAY}
           </a>
-          <a
-            href="/#contact"
-            className="group btn-shine bg-ember text-carbon px-5 py-3 rounded-full font-display font-semibold text-sm flex items-center gap-1.5 hover:bg-ember-bright transition-colors duration-200 glow-ember-sm"
-          >
-            Free Quote
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+          <a className="btn btn-go" href={quote}>
+            Get a free quote
           </a>
         </div>
-
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden text-bone p-2.5 -mr-2.5"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        <button className="top-menu" ref={button} type="button" disabled={!ready} onClick={() => (open ? hide() : show())} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+          {open ? <X size={28} aria-hidden /> : <Menu size={28} aria-hidden />}
         </button>
       </div>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="lg:hidden bg-carbon/95 backdrop-blur-xl border-b border-bone/10 overflow-hidden"
-          >
-            <div className="container py-5 flex flex-col">
-              {navLinks.map((link, i) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-baseline justify-between py-3.5 border-b border-bone/10 group"
-                >
-                  <span className="font-display font-medium text-xl text-bone group-hover:text-ember transition-colors">
-                    {link.label}
-                  </span>
-                  <span className="font-mono text-[10px] text-bone-dim">0{i + 1}</span>
-                </a>
-              ))}
-              <a
-                href="/#contact"
-                onClick={() => setMobileOpen(false)}
-                className="bg-ember text-carbon px-5 py-4 rounded-full font-display font-semibold text-sm text-center mt-5"
-              >
-                Get a Free Quote
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Catches a tap anywhere else, so it only closes the menu */}
+      {open && <div className="menu-back" aria-hidden onClick={() => hide()} />}
+      {open && (
+        <nav className="menu" aria-label="Menu" onClick={follow}>
+          {[...SERVICE_PAGES, ...LINKS].map((l) => (
+            <a key={l.href} href={l.href} aria-current={here(l.href)}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 };

@@ -1,115 +1,35 @@
 import type { Config } from "tailwindcss";
-import animate from "tailwindcss-animate";
+
+// The pages are styled in src/index.css. Tailwind is here for its reset and for the few pages that
+// still use its class names: Privacy, Terms and Admin.
+const color = (name: string) => `hsl(var(--${name}) / <alpha-value>)`;
 
 export default {
-  darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
-  prefix: "",
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
-    container: {
-      center: true,
-      padding: "1.5rem",
-      screens: {
-        "2xl": "1280px",
-      },
-    },
+    container: { center: true, padding: "1.25rem", screens: { "2xl": "1280px" } },
     extend: {
       fontFamily: {
-        heading: ['Instrument Sans', 'sans-serif'],
-        display: ['Instrument Sans', 'sans-serif'],
-        serif: ['Instrument Serif', 'Georgia', 'serif'],
-        body: ['Instrument Sans', 'sans-serif'],
-        mono: ['Spline Sans Mono', 'monospace'],
+        display: ["Archivo", "Arial", "sans-serif"],
+        body: ["Instrument Sans", "Arial", "sans-serif"],
+        mono: ["Instrument Sans", "Arial", "sans-serif"], // no monospace labels on this site
       },
       colors: {
-        carbon: {
-          DEFAULT: "hsl(var(--carbon))",
-          2: "hsl(var(--carbon-2))",
-          3: "hsl(var(--carbon-3))",
-        },
-        bone: {
-          DEFAULT: "hsl(var(--bone))",
-          dim: "hsl(var(--bone-dim))",
-        },
-        ember: {
-          DEFAULT: "hsl(var(--ember))",
-          bright: "hsl(var(--ember-bright))",
-        },
-        leaf: "hsl(var(--leaf))",
-        ice: {
-          DEFAULT: "hsl(var(--ice))",
-          deep: "hsl(var(--ice-deep))",
-        },
-        frost: "hsl(var(--frost))",
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
-        },
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-        "fade-in-up": {
-          from: { opacity: "0", transform: "translateY(30px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in-up": "fade-in-up 0.6s ease-out forwards",
+        carbon: { DEFAULT: color("carbon"), 2: color("carbon-2"), 3: color("carbon-3") },
+        bone: { DEFAULT: color("bone"), dim: color("bone-dim") },
+        ember: { DEFAULT: color("ember"), bright: color("ember-bright") },
+        leaf: color("leaf"),
+        // The names those three pages use
+        background: color("carbon"),
+        foreground: color("bone"),
+        card: color("carbon-2"),
+        border: "hsl(var(--bone) / 0.16)",
+        secondary: color("carbon-3"),
+        muted: { DEFAULT: color("carbon-3"), foreground: color("bone-dim") },
+        primary: { DEFAULT: color("ember"), foreground: color("carbon") },
+        "gradient-orange": color("ember"),
+        destructive: "hsl(0 84% 68% / <alpha-value>)",
       },
     },
   },
-  plugins: [animate],
 } satisfies Config;
