@@ -82,8 +82,8 @@ export const Area = ({ id, label, optional, error, ...input }: FieldProps & Text
   </Wrap>
 );
 
-export const NextButton = ({ children, ready }: { children: ReactNode; ready: boolean }) => (
-  <button type="submit" className="qf-go" disabled={!ready}>
+export const NextButton = ({ children, ready, quiet }: { children: ReactNode; ready: boolean; quiet?: boolean }) => (
+  <button type="submit" className={quiet ? "qf-go qf-quiet" : "qf-go"} disabled={!ready}>
     {children} <ArrowRight className="w-5 h-5" aria-hidden />
   </button>
 );

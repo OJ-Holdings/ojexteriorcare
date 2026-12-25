@@ -112,7 +112,7 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
       <Step on={step === 0} title="What needs cleaning?" hint="Tap everything that does.">
         <Choices legend="What needs cleaning?" hideLegend options={SERVICE_TILES} picked={picks} type="checkbox" name="pick" onPick={(v) => choose(picks.includes(v) ? picks.filter((p) => p !== v) : [...picks, v])} />
         <Choices legend="Something else" hideLegend options={MORE_SERVICES} picked={picks} type="checkbox" name="pick" onPick={(v) => choose(picks.includes(v) ? picks.filter((p) => p !== v) : [...picks, v])} />
-        {step === 0 && <NextButton ready={ready}>{picks.length ? "Next" : "Not sure yet? Skip"}</NextButton>}
+        {step === 0 && <NextButton ready={ready} quiet={!picks.length}>{picks.length ? "Next" : "Not sure yet? Skip"}</NextButton>}
       </Step>
 
       <Step on={step === 1} title="Where do we send your price?">
@@ -140,7 +140,7 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
             {washer && <p className="qf-hint">Pressure washing is done for 2026. We'll lock in a spring date, 10% off.</p>}
           </div>
         )}
-        <details className="qf-more" open={picks.length > 1 || undefined}>
+        <details className="qf-more">
           <summary>Add a note or email</summary>
           <Area id="cf-desc" label="Anything we should know?" optional name="description" value={fields.description} onChange={set} />
           <Field id="cf-email" label="Email" optional name="email" type="email" autoComplete="email" value={fields.email} onChange={set} />
