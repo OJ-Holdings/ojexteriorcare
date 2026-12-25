@@ -102,7 +102,7 @@ const LocationPage = ({ path }: { path: string }) => {
 
       <section className="part duo wrap">
         <div>
-          <h2>What people here ask for</h2>
+          <h2>Services and prices</h2>
           <ul className="lines">
             {c.services.map((s) => {
               const info = SERVICES.find((x) => x.path === s.path)!;
@@ -134,7 +134,7 @@ const LocationPage = ({ path }: { path: string }) => {
         </div>
       </section>
 
-      <Reviews kind="house" />
+      <Reviews kind={c.review} />
       <Quote />
       <section className="part ends one wrap">
         <Faqs items={c.faqs} title={`${c.city} questions`} />

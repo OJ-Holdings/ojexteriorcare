@@ -3,10 +3,10 @@ import { Snowflake } from "lucide-react";
 import SmsConsentCheckbox from "@/components/SmsConsentCheckbox";
 import { SMS } from "@/config/business";
 import { SPRING_LOCKIN_EVENT, WASHER_SERVICES, type Timing } from "@/config/season";
-import { MORE_SERVICES, SERVICE_LABEL, SERVICE_TILES } from "@/content/quote";
+import { MORE_SERVICES, priceHint, SERVICE_LABEL, SERVICE_TILES } from "@/content/quote";
 import { usePrerenderedForm } from "@/hooks/use-prerendered-form";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
-import { EMPTY_HOME, homeLead, MULTIPLE, phoneLooksRight, sendLead } from "@/lib/quote";
+import { emailLooksRight, EMPTY_HOME, homeLead, MULTIPLE, phoneLooksRight, sendLead } from "@/lib/quote";
 import { useClientPreload } from "@/lib/quote-client";
 import { notePicks, useServicePicks } from "@/lib/quote-picks";
 import { Area, BackButton, Choices, Failed, Field, NextButton, Progress, SendButton, Sent, Step, TextTerms } from "./parts";
@@ -25,7 +25,7 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
   const [fields, setFields] = useState(EMPTY_HOME);
   const [timing, setTiming] = useState<Timing>("");
   const [smsConsent, setSmsConsent] = useState(false);
-  const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; phone?: string; email?: string }>({});
   const [state, setState] = useState<"idle" | "busy" | "failed" | "sent">("idle");
   const [spring, setSpring] = useState(false);
   const autoNote = useRef(""); // the list we put in the notes box ourselves
@@ -44,10 +44,10 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
   const washer = WASHER_SERVICES.includes(service);
 
   /** With more than one thing picked, the lead says "Multiple Services", so the notes box says which. They can edit it. */
-  const choose = (next: string[]) => {
+  const choose = (next: string[], keep = true) => {
     const sorted = ORDER.filter((v) => next.includes(v));
     setPicks(sorted);
-    notePicks(sorted);
+    if (keep) notePicks(sorted);
     const note = sorted.length > 1 ? list(sorted) : "";
     setFields((f) => {
       if (f.description && f.description !== autoNote.current) return f;
@@ -55,9 +55,10 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
       return { ...f, description: note };
     });
   };
-  // Added from somewhere else on the page: they've answered step one already
-  useServicePicks((services) => {
-    choose(services);
+  // Added from somewhere else, on this page or the one before: they've answered step one already.
+  // A service page puts its own service in too, but only on its own form, not on the list they carry around.
+  useServicePicks((services, arriving) => {
+    choose(arriving ? [...services, ...preset] : services, !arriving);
     setStep(services.length ? 1 : 0);
   });
 
@@ -80,9 +81,14 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
     const wrong: typeof errors = {};
     if (!fields.name.trim()) wrong.name = "Add your name so we know who to ask for.";
     if (!phoneLooksRight(fields.phone)) wrong.phone = "Add a phone number with the area code.";
+    if (!emailLooksRight(fields.email)) wrong.email = "Check the email, or leave it blank.";
     setErrors(wrong);
-    if (wrong.name || wrong.phone) {
-      form.current?.querySelector<HTMLInputElement>(`[name="${wrong.name ? "name" : "phone"}"]`)?.focus();
+    const first = Object.keys(wrong)[0];
+    if (first) {
+      const box = form.current?.querySelector<HTMLInputElement>(`[name="${first}"]`);
+      const drawer = box?.closest("details");
+      if (drawer) drawer.open = true;
+      box?.focus();
       return;
     }
     setState("busy");
@@ -90,6 +96,7 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
       const lead = homeLead(crypto.randomUUID(), { ...fields, service_needed: service }, { phase, timing, smsConsent });
       await sendLead(lead);
       setSpring(lead.spring);
+      notePicks([]); // asked for, so the list starts over
       setState("sent");
     } catch (err) {
       console.error("Error submitting quote request:", err);
@@ -124,8 +131,9 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
             Change
           </button>
         </p>
+        {priceHint(picks) && <p className="qf-hint">Our prices: {priceHint(picks)}. $150 minimum per visit.</p>}
         <Field id="cf-name" label="Your name" name="name" autoComplete="name" required value={fields.name} onChange={set} error={errors.name} />
-        <Field id="cf-phone" label="Phone" name="phone" type="tel" autoComplete="tel" required value={fields.phone} onChange={set} error={errors.phone} />
+        <Field id="cf-phone" label="Phone" name="phone" type="tel" autoComplete="tel" required value={fields.phone} onChange={set} error={errors.phone} hint="This is how your price gets to you, usually within the hour." />
         <Field id="cf-address" label="Address" optional name="address" autoComplete="street-address" value={fields.address} onChange={set} />
         {phase === "lastcall" && (
           <div className="qf-field">
@@ -145,7 +153,7 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
         <details className="qf-more">
           <summary>Add a note or email</summary>
           <Area id="cf-desc" label="Anything we should know?" optional name="description" value={fields.description} onChange={set} />
-          <Field id="cf-email" label="Email" optional name="email" type="email" autoComplete="email" value={fields.email} onChange={set} />
+          <Field id="cf-email" label="Email" optional name="email" type="email" autoComplete="email" value={fields.email} onChange={set} error={errors.email} />
         </details>
         <SmsConsentCheckbox checked={smsConsent} onChange={setSmsConsent} />
         {phase === "winter" && (

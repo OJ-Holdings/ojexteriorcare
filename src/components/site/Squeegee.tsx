@@ -235,7 +235,7 @@ const Squeegee = ({ priority }: { priority?: boolean }) => {
 
   // Park the squeegee where a hand would pick it up
   useEffect(() => {
-    if (ready && !touched) place(size.current.w * 0.24, size.current.h * 0.34, 1);
+    if (ready && !touched) place(size.current.w * 0.24, size.current.h * 0.6, 1);
   }, [ready, touched, place]);
 
   return (

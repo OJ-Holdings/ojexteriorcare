@@ -1,4 +1,5 @@
 import type { Faq } from "./services";
+import type { ReviewKind } from "./reviews";
 import type { ClipName } from "./work";
 
 /** A job we can prove was in this area: the original photo or video carries the town. */
@@ -25,6 +26,8 @@ export type CityContent = {
   elsewhere?: Nearby[];
   /** Service page paths in the order people here ask for them, with a line about this area */
   services: { path: string; note: string }[];
+  /** Which review comes up first */
+  review: ReviewKind;
   areasTitle: string;
   areas: { name: string; places: string }[];
   faqs: Faq[];
@@ -48,7 +51,7 @@ export const CITIES: CityContent[] = [
     workTitle: "Our closest jobs so far",
     workIntro: "Just south of the city in Oak Creek, and just north in Grafton. Each one is marked with its town.",
     nearby: [
-      { clip: "oak-creek", text: "Algae coming off tan siding in Oak Creek, in August." },
+      { clip: "oak-creek", text: "Rinsing tan siding in Oak Creek, in August." },
       { photo: "oak-creek-front-window", ratio: 4 / 3, town: "Oak Creek", alt: "Large front window in Oak Creek reflecting trees and the street", text: "The front window at the same place. Those trees are a reflection." },
       { clip: "grafton", text: "A patio up in Grafton, in June. The pale strip is one pass." },
     ],
@@ -58,6 +61,7 @@ export const CITIES: CityContent[] = [
       { path: "/services/driveway-pressure-washing", note: "Garage slabs and alley aprons count by car width." },
       { path: "/services/patio-cleaning", note: "Small city patios start at $99." },
     ],
+    review: "house",
     areasTitle: "Neighborhoods and suburbs we serve",
     areas: [
       { name: "South side", places: "Bay View, Tippecanoe, Jackson Park, Morgan Park" },
@@ -92,7 +96,7 @@ export const CITIES: CityContent[] = [
     workIntro: "We don't have photos from Waukesha County yet, so these are from other towns. Each one says where.",
     nearby: [],
     elsewhere: [
-      { pair: "deck-il", text: "Gray, green boards under trees. Under two hours between photos." },
+      { pair: "deck-il", text: "Gray, green boards. Under two hours between photos." },
       { pair: "siding-meter", text: "The shaded side of a house, around the electric meter." },
       { pair: "driveway-moss", text: "Moss and dirt along the garage, gone the same day." },
     ],
@@ -102,6 +106,7 @@ export const CITIES: CityContent[] = [
       { path: "/services/deck-cleaning", note: "Large decks run $250 to $400." },
       { path: "/services/window-cleaning", note: "Full homes run $150 to $250. Ask about hard water spots." },
     ],
+    review: "house",
     areasTitle: "Where we go in Waukesha County",
     areas: [
       { name: "City of Waukesha", places: "The older homes around downtown and Carroll University, out to the subdivisions by Minooka Park and Pebble Valley" },
@@ -110,8 +115,8 @@ export const CITIES: CityContent[] = [
       { name: "South", places: "Muskego" },
     ],
     faqs: [
-      { q: "Do you charge extra to come to Waukesha?", a: "Your quote is the price, and we never charge more than we quote. The $150 visit minimum is the same one everybody has." },
-      { q: "What does a three-car driveway cost?", a: "Three car widths at $50 each is $150. Oil spots, heavy staining or a long approach can add to it, and we'll tell you before we start." },
+      { q: "Do you charge extra to come to Waukesha?", a: "There's no trip fee on top of your quote, and we never charge more than we quote. The $150 minimum per visit is the same one everybody has." },
+      { q: "What does a three-car driveway cost?", a: "Three car widths at $50 each is $150. Oil spots, heavy staining or a long approach can add to the quote, never to the bill." },
       { q: "Can you get sprinkler spots off my windows?", a: "Most of them. Those are minerals from hard water. If they've been baking on for years, they may need a specialty treatment at an extra cost, and etched glass can't be cleaned back." },
       { q: "Is soft washing safe for vinyl siding?", a: "Yes. It uses low pressure and cleaner. High pressure is what cracks vinyl and pushes water behind it." },
       { q: "Can you do the house and driveway in one day?", a: "Usually. Most jobs take 2 to 4 hours, and a driveway is 1 to 2 of that. We'll give you a time with your quote." },
@@ -122,12 +127,12 @@ export const CITIES: CityContent[] = [
     city: "Kenosha",
     h1: "Pressure washing and house washing in Kenosha",
     lede: "This is home for us. OJ started here, and more of the before and afters on this site come from Kenosha than anywhere else.",
-    hero: { pair: "patio-aggregate" },
+    hero: { pair: "curve" },
     homesTitle: "What we clean most in Kenosha",
     homesIntro: "We grew up around these houses. After a couple of seasons washing them, the same things keep coming up.",
     homes: [
       { title: "Lake air and north walls", text: "Damp air off Lake Michigan keeps shaded siding wet longer. The closer you are to the water, the faster the north side goes green." },
-      { title: "Aggregate and stamped patios", text: "There's a lot of pebbled concrete in Kenosha backyards. Dirt packs in between the stones until the whole thing looks black. The slider at the top is one we did here." },
+      { title: "Aggregate and stamped patios", text: "There's a lot of pebbled concrete in Kenosha backyards. Dirt packs in between the stones until the whole thing looks black. There's one we did below." },
       { title: "Side walks nobody looks at", text: "The strip between the house and the fence, by the AC unit, stays wet and gets slick. It's a quick add to a driveway or patio job." },
       { title: "Decks and steps", text: "Rails and steps hold algae in the corners. We clean those along with the boards, not just the flat part." },
     ],
@@ -135,9 +140,9 @@ export const CITIES: CityContent[] = [
     workIntro: "All in Kenosha, plus one next door in Somers. Slide them up.",
     nearby: [
       { pair: "patio-aggregate", text: "Pebbled patio, about half an hour between the two photos." },
-      { pair: "curve", text: "A front walk that had gone nearly black." },
+      { pair: "curve", text: "A front walk with years of dark stains." },
       { clip: "pole-house", text: "Oscar on second-story glass, feet on the ground." },
-      { pair: "deck-kenosha", text: "Deck boards, rails and steps in one morning." },
+      { pair: "deck-kenosha", text: "Deck boards, rails and steps in about three hours." },
       { photo: "somers-house", ratio: 4 / 5, town: "Somers", alt: "Green-sided house in Somers with white shutters and a planting bed", text: "A house we finished up in Somers, in May." },
     ],
     services: [
@@ -146,6 +151,7 @@ export const CITIES: CityContent[] = [
       { path: "/services/house-washing", note: "Ranches start at $300." },
       { path: "/services/window-cleaning", note: "Up to 10 windows is $75 to $125." },
     ],
+    review: "concrete",
     areasTitle: "Around Kenosha County",
     areas: [
       { name: "In the city", places: "Allendale, Southport, Library Park, Uptown, Forest Park, Strawberry Creek" },
@@ -155,7 +161,7 @@ export const CITIES: CityContent[] = [
     faqs: [
       { q: "Are you really from Kenosha?", a: "Yes. Oscar and Jacob both are, and the business is based here. Call or text and one of us answers." },
       { q: "How much does pressure washing cost in Kenosha?", a: "Driveways are $50 per car width, patios are $99 to $250, walkways are $75 to $175 and house washing starts at $300. There's a $150 minimum per visit." },
-      { q: "My aggregate patio is black. Can it be saved?", a: "Most likely. The one at the top of this page looked the same. We put cleaner down, let it work, then rinse at a pressure that won't pop the stones loose." },
+      { q: "My aggregate patio is black. Can it be saved?", a: "Most likely. The pebbled patio on this page was dull and dark before we washed it. We put cleaner down, let it work, then rinse at a pressure that won't pop the stones loose." },
       { q: "Do you go out to Salem Lakes and Twin Lakes?", a: "Yes, all of Kenosha County. The green siding on our home page is from Salem Lakes." },
       { q: "Do you clean storefronts here?", a: "Yes, we've done storefront glass in Kenosha. See our commercial page for what we offer and how scheduling works." },
     ],
@@ -178,7 +184,7 @@ export const CITIES: CityContent[] = [
     workIntro: "The city, Caledonia and Union Grove.",
     nearby: [
       { pair: "caledonia", text: "Look at the downspout. Same afternoon, in July." },
-      { clip: "racine", text: "White siding in the city of Racine, rinsed top to bottom." },
+      { clip: "racine", text: "Rinsing white siding above a garage in the city of Racine." },
       { pair: "glass", text: "Office glass in Union Grove, six minutes apart." },
       { photo: "caledonia-house", ratio: 4 / 5, town: "Caledonia", alt: "Blue house in Caledonia with a round window and an arched window", text: "The rest of that Caledonia house." },
     ],
@@ -188,6 +194,7 @@ export const CITIES: CityContent[] = [
       { path: "/services/driveway-pressure-washing", note: "Don't forget the garage apron." },
       { path: "/services/deck-cleaning", note: "Small decks start at $150." },
     ],
+    review: "windows",
     areasTitle: "Where we go in Racine County",
     areas: [
       { name: "In and near the city", places: "West Racine, the Southside Historic District, North Bay, Wind Point" },
@@ -220,7 +227,7 @@ export const CITIES: CityContent[] = [
     nearby: [
       { pair: "front", text: "Two-story front in Antioch, about an hour between photos." },
       { pair: "townhome", text: "A townhome entry, also in Antioch." },
-      { pair: "sill", text: "Glass, frame and sill in Round Lake Park." },
+      { clip: "brush", text: "Brushing a porch window in Round Lake Park." },
       { pair: "patio-antioch", text: "An Antioch patio, back in March." },
       { photo: "round-lake-sign", ratio: 4 / 5, town: "Round Lake Park", alt: "Jacob holding an OJ Exterior Care yard sign next to the loaded SUV", text: "Jacob at the end of a fall window job in Round Lake Park." },
     ],
@@ -230,6 +237,7 @@ export const CITIES: CityContent[] = [
       { path: "/services/deck-cleaning", note: "$150 to $400 by size." },
       { path: "/services/window-cleaning", note: "Inside and outside available." },
     ],
+    review: "house",
     areasTitle: "Where we go in northern Illinois",
     areas: [
       { name: "Near the state line", places: "Zion, Winthrop Harbor, Antioch" },

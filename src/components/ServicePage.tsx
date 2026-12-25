@@ -98,14 +98,28 @@ const ServicePage = ({ path }: { path: string }) => {
       {driveway && (
         <Push>
           <h2>Scroll. That's one pass.</h2>
-          <p className="say">The round machine keeps the pressure even, so you don't get stripes from a wand.</p>
+          <p className="say">The dark part is years of dirt. The pale part is the concrete that was under it.</p>
         </Push>
       )}
 
-      {s.pairs.length > 0 && (
-        <section className="part wrap" aria-labelledby="more-h">
-          <h2 id="more-h">{s.pairs.length > 1 ? "Slide these up too" : "Slide this one up too"}</h2>
-          <ul className={`cards ${s.pairs.length === 3 ? "" : "two"}`}>
+      {windows ? (
+        <section className="see" aria-labelledby="more-h">
+          <div className="wrap duo">
+            <Sash pair={pair(s.pairs[0])} />
+            <div>
+              <h2 id="more-h">Left pane done. Right pane next.</h2>
+              <p className="say">Same office window in Union Grove, six minutes apart. Slide it up and look at the chairs.</p>
+              <a className="more" href="/our-work">
+                See every before and after
+              </a>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="see" aria-labelledby="more-h">
+          <div className="wrap">
+          <h2 id="more-h">Slide these up</h2>
+          <ul className={`cards ${{ 2: "two", 4: "four" }[s.pairs.length] ?? ""}`}>
             {s.pairs.map(pair).map((p) => (
               <li key={p.slug}>
                 <Sash pair={p} shape={1} sizes="(min-width: 1024px) 580px, 66vw" />
@@ -113,6 +127,7 @@ const ServicePage = ({ path }: { path: string }) => {
                   <b>{p.title}</b>
                   {p.town}
                   {p.when && `, ${p.when.day}`}
+                  {p.note && `. ${p.note}`}
                 </p>
               </li>
             ))}
@@ -120,6 +135,7 @@ const ServicePage = ({ path }: { path: string }) => {
           <a className="more" href="/our-work">
             See every before and after
           </a>
+          </div>
         </section>
       )}
 

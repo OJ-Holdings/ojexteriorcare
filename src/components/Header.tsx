@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-dark.webp";
 import { PHONE_DISPLAY, SERVICE_PAGES, SMS, TEL } from "@/config/business";
@@ -13,20 +13,48 @@ const LINKS = [
 const Header = ({ quoteHref = "/#quote", current }: { quoteHref?: string; current?: string }) => {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const bar = useRef<HTMLElement>(null);
+
+  /** The menu has its own step in the browser history, so the phone's Back button closes it instead of leaving */
+  const show = () => {
+    history.pushState({ menu: true }, "");
+    setOpen(true);
+  };
+  const hide = (goTo?: string) => {
+    if (goTo) window.addEventListener("popstate", () => window.location.assign(goTo), { once: true });
+    history.back();
+  };
 
   useEffect(() => {
     if (!open) return;
+    const shut = () => setOpen(false);
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setOpen(false);
+      hide();
       button.current?.focus();
     };
+    const outside = (e: PointerEvent) => {
+      if (!bar.current?.contains(e.target as Node)) hide();
+    };
+    window.addEventListener("popstate", shut);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      window.removeEventListener("popstate", shut);
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", outside);
+    };
   }, [open]);
 
+  const follow = (e: MouseEvent) => {
+    const link = (e.target as HTMLElement).closest("a");
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    hide(link.href);
+  };
+
   return (
-    <header className="page top">
+    <header className="page top" ref={bar}>
       <div className="top-row">
         <a className="brand" href="/">
           <img src={logo} alt="" width={243} height={285} />
@@ -52,13 +80,13 @@ const Header = ({ quoteHref = "/#quote", current }: { quoteHref?: string; curren
         </div>
         <div className="top-phone">
           <a href="/commercial">Commercial</a>
-          <button ref={button} type="button" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+          <button ref={button} type="button" onClick={() => (open ? hide() : show())} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
             {open ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="menu" aria-label="Menu" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
+        <nav className="menu" aria-label="Menu" onClick={follow}>
           {[...SERVICE_PAGES, ...LINKS].map((l) => (
             <a key={l.href} href={l.href}>
               {l.label}

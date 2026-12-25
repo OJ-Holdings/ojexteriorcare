@@ -1,7 +1,6 @@
 import { Check } from "lucide-react";
 import CommercialQuoteForm from "@/components/quote/CommercialQuoteForm";
 import QuoteForm from "@/components/quote/QuoteForm";
-import "@/components/quote/quote.css";
 import { PHONE_DISPLAY, SMS, TEL } from "@/config/business";
 import { SPRING_LOCKIN_EVENT } from "@/config/season";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
@@ -12,6 +11,11 @@ const springPlease = () => window.dispatchEvent(new Event(SPRING_LOCKIN_EVENT));
 /** The quote form in a window. The ids "contact" and "commercial-contact" are old links that are still out there. */
 const Quote = ({ business = false, preset, title }: { business?: boolean; preset?: string[]; title?: string }) => {
   const phase = useSeasonPhase();
+  const lines = (business ? ["We never charge more than we quote", "Certificate of insurance when you ask", "No long-term contract", "Before you open, or after you close"] : ["We never charge more than we quote", "If something isn't right, we fix it", "Insured, $1M general liability", "Oscar or Jacob answers you"]).map((t) => (
+    <li key={t}>
+      <Check size={18} strokeWidth={3} aria-hidden /> {t}
+    </li>
+  ));
   return (
     <section className="part book wrap" id="quote" aria-labelledby="quote-h">
       <div className="book-words">
@@ -34,19 +38,19 @@ const Quote = ({ business = false, preset, title }: { business?: boolean; preset
             )}
           </p>
         )}
-        <ul className="tight">
-          {(business ? ["Certificate of insurance when you ask", "No long-term contract", "Before you open, or after you close"] : ["We never charge more than we quote", "Insured, $1M general liability", "Oscar or Jacob answers you"]).map((t) => (
-            <li key={t}>
-              <Check size={18} strokeWidth={3} aria-hidden /> {t}
-            </li>
-          ))}
-        </ul>
+        <ul className="tight beside">{lines}</ul>
       </div>
       <div className="book-window">
+        <noscript>
+          <p className="qf-hint">
+            This form needs JavaScript. Call or text <a href={TEL}>{PHONE_DISPLAY}</a> instead.
+          </p>
+        </noscript>
         <div className="win">
           <div className="pane">{business ? <CommercialQuoteForm /> : <QuoteForm preset={preset} />}</div>
         </div>
         <div className="sill" aria-hidden />
+        <ul className="tight below">{lines}</ul>
         <p className="other">{business ? <>For your own house, <a href="/#quote">use the home form</a>.</> : <>Shop, office or building? <a href="/commercial#quote">Use the business form</a>.</>}</p>
       </div>
     </section>

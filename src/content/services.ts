@@ -8,7 +8,7 @@ export type PriceRow = { name: string; price: string; lines: string[]; href?: st
 /** Our rates. Change a price here and it changes on every page. */
 export const PRICES: PriceRow[] = [
   { name: "House washing", price: "From $300", lines: ["1 story from $300", "2 story from $400", "3 story from $500"], href: "/services/house-washing" },
-  { name: "Driveway", price: "$50 per car", lines: ["$50 per car width", "$150 minimum per visit"], href: "/services/driveway-pressure-washing" },
+  { name: "Driveway", price: "$50 per car", lines: ["$50 per car width", "$150 minimum per visit, so one, two or three cars wide is $150"], href: "/services/driveway-pressure-washing" },
   { name: "Windows", price: "$75 to $250", lines: ["Up to 10 windows: $75 to $125", "Full home: $150 to $250", "Inside and outside available"], href: "/services/window-cleaning" },
   { name: "Patio", price: "$99 to $250", lines: ["Small: $99 to $150", "Large: $150 to $250", "Heavy algae: add $50"], href: "/services/patio-cleaning" },
   { name: "Deck", price: "$150 to $400", lines: ["Small: $150 to $225", "Large: $250 to $400", "Wood and composite are priced differently"], href: "/services/deck-cleaning" },
@@ -66,7 +66,7 @@ export const SERVICES: ServiceContent[] = [
     clips: ["house-rinse", "oak-creek"],
     review: "house",
     faqs: [
-      { q: "How much does it cost to wash a house?", a: "House washing starts at $300 for one story, $400 for two stories and $500 for three. Size, buildup and access can change the price. The quote is free, and we never charge more than we quote." },
+      { q: "How much does it cost to wash a house?", a: "House washing starts at $300 for one story, $400 for two stories and $500 for three. Size, buildup and access set your quote. Once we quote it, that's the most you'll pay." },
       { q: "Will it damage my siding?", a: "We soft wash siding, which means low pressure and cleaner instead of a hard blast. If something looks loose or cracked before we start, we'll show you first." },
       { q: "How long does it take?", a: "Most homes take 2 to 4 hours. We'll give you a time estimate with your quote." },
       { q: "Do I need to provide water?", a: "We typically use your outdoor water spigot. If access is limited, tell us and we'll work it out when we quote." },
@@ -81,7 +81,7 @@ export const SERVICES: ServiceContent[] = [
     from: "$50 per car",
     photo: { name: "driveway-work", alt: "A surface cleaner leaving a clean path across a dirty driveway", ratio: 4 / 3 },
     h1: "Driveway pressure washing",
-    lede: "Years of dirt, algae, tire marks and oil drips, off your concrete in one visit. $50 per car width, $150 minimum per visit.",
+    lede: "Years of dirt, algae, tire marks and oil drips, off your concrete. $50 per car width, $150 minimum per visit.",
     priceRow: "Driveway",
     pick: "Driveway Cleaning",
     ask: "Get a price for your driveway.",
@@ -90,15 +90,15 @@ export const SERVICES: ServiceContent[] = [
       title: "What a garden hose leaves behind",
       text: [
         "Concrete is full of tiny holes. Dirt, algae and oil settle into them, and a hose only wets the top.",
-        "We run a surface cleaner across the slab. It's the round machine below. It keeps the pressure even, so you don't get the zebra stripes you see from a wand.",
+        "We run a surface cleaner across the slab. It's the round machine below. It keeps the pressure even, so you don't get the zebra stripes a wand leaves.",
       ],
     },
     includes: ["Heavy stains and oil spots treated first", "The whole surface washed, not just the bad spots", "Detail work on edges and cracks", "Rinse and a final look with you", "Oil stain treatment available as an add-on, $50 to $100"],
     pairs: ["driveway-oil", "walk-side", "walk-ac"],
-    clips: ["driveway-cleaner", "stripe", "steps"],
+    clips: ["driveway-cleaner", "steps"],
     review: "concrete",
     faqs: [
-      { q: "How much does driveway cleaning cost?", a: "We charge $50 per car width, with a $150 minimum per visit. Size, condition and access can change the final price. Every quote is free." },
+      { q: "How much does driveway cleaning cost?", a: "We charge $50 per car width, with a $150 minimum per visit. Size, condition and access set your quote. Once we quote it, that's the most you'll pay." },
       { q: "Can you remove oil stains?", a: "We can remove most of them. Severe or very old stains may need a second pass, and some leave a faint shadow. We'll tell you what to expect when we see it." },
       { q: "How long does it take?", a: "Most driveways take 1 to 2 hours. Big ones, or ones with heavy staining, can take 2 to 3." },
       { q: "What do I need to do first?", a: "Move the cars and make sure we can get to an outdoor water spigot. That's it." },
@@ -125,7 +125,7 @@ export const SERVICES: ServiceContent[] = [
       ],
     },
     includes: ["Every outside pane we can safely reach", "Sills and frames wiped down", "Second-story windows, washed from the ground with a pole", "Inside glass, if you want it", "Screens, if you ask"],
-    pairs: ["sill", "glass"],
+    pairs: ["glass"],
     clips: ["brush", "window-high", "storefront", "office-glass"],
     review: "windows",
     faqs: [
@@ -148,7 +148,7 @@ export const SERVICES: ServiceContent[] = [
     priceRow: "Patio",
     pick: "Patio Cleaning",
     ask: "Get a price for your patio.",
-    hero: { pair: "patio-pergola" },
+    hero: { pair: "patio-antioch" },
     problem: {
       title: "It's not old, it's dirty",
       text: [
@@ -157,7 +157,7 @@ export const SERVICES: ServiceContent[] = [
       ],
     },
     includes: ["A look at the surface before we start", "Algae treatment where it needs it", "Pressure set for your patio, not one setting for all", "Edges and borders", "Rinse and a walk-through with you"],
-    pairs: ["patio-aggregate", "patio-antioch", "patio-round"],
+    pairs: ["patio-aggregate", "patio-round", "patio-pergola"],
     clips: ["grafton", "steps"],
     review: "concrete",
     faqs: [
@@ -190,7 +190,7 @@ export const SERVICES: ServiceContent[] = [
     includes: ["Boards, railings and steps", "Gentle pressure matched to wood or composite", "Green and gray buildup lifted", "Rinse and a final look with you"],
     pairs: ["deck-kenosha", "deck-steps"],
     clips: ["deck-wash", "house-rinse"],
-    review: "any",
+    review: "concrete",
     faqs: [
       { q: "How much does deck cleaning cost?", a: "Small decks are $150 to $225 and large ones are $250 to $400. Wood and composite are priced differently, so tell us which you have." },
       { q: "Will pressure washing hurt the wood?", a: "Not at the pressure we use. Damage comes from too much pressure held too close." },
@@ -203,7 +203,7 @@ export const SERVICES: ServiceContent[] = [
 export const service = (path: string) => SERVICES.find((s) => s.path === path)!;
 
 export const HOME_FAQS: Faq[] = [
-  { q: "How much does driveway cleaning cost?", a: "Driveway cleaning is $50 per car width, with a $150 minimum per visit. Final price can change based on size, condition, and access. Contact us for a free, exact quote." },
+  { q: "How much does driveway cleaning cost?", a: "Driveway cleaning is $50 per car width, with a $150 minimum per visit. Size, condition and access set your quote. Once we quote it, that's the most you'll pay." },
   { q: "Can you remove oil stains?", a: "Yes. We can remove most oil stains from concrete and asphalt surfaces." },
   { q: "Can you remove rust stains?", a: "Yes. We use treatments made for rust on concrete, pavers and stone. It's $75 to $175 depending on the area." },
   { q: "Do I need to provide water?", a: "We typically use your outdoor water spigot. If access is limited, we can discuss alternatives during the quoting process." },
@@ -212,9 +212,9 @@ export const HOME_FAQS: Faq[] = [
 ];
 
 export const COMMERCIAL_FAQS: Faq[] = [
-  { q: "How tall a building can you clean?", a: "We reach second-story glass from the ground with a pole, and we wash houses up to three stories. We're not a high-rise company. If your building is taller, tell us the height in the form and we'll say straight out whether it's a job for us." },
+  { q: "What does it cost?", a: "It depends on how much glass or concrete there is, how high it goes and how often you want it done. Tell us about the building and you'll get a price for that building. We never charge more than we quote." },
+  { q: "Can you clean third-floor windows?", a: "We'd look first, then tell you yes or no. Second-story glass we reach from the ground with a pole, and we wash siding up to three stories. We're not a high-rise company." },
   { q: "Are you insured?", a: "Yes. We carry $1M in general liability and can send a certificate of insurance when you ask." },
-  { q: "Can you come before we open?", a: "Yes. Early morning, evening or a day you're closed all work. Tell us your hours." },
-  { q: "Do we have to sign a contract?", a: "No long-term contract. You can book one clean, or set up monthly or quarterly service." },
+  { q: "We have more than one building. Can you do them all?", a: "Tell us about every one. Put the first address in the form and the others in the notes." },
   { q: "Do you need water on site?", a: "For washing entryways and walks, yes, we need an outdoor spigot we can use." },
 ];

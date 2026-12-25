@@ -5,7 +5,7 @@ import { SERVICE_LABEL } from "@/content/quote";
 import { usePicks } from "@/lib/quote-picks";
 
 /** Call, text and quote, pinned to the bottom on phones. Steps aside while the page's own buttons or the form are on screen. */
-const PhoneBar = ({ href }: { href: string }) => {
+const PhoneBar = ({ href, list }: { href: string; /** Show what they've picked. The business form doesn't use it. */ list: boolean }) => {
   const [on, setOn] = useState(false);
   const picks = usePicks();
 
@@ -25,7 +25,7 @@ const PhoneBar = ({ href }: { href: string }) => {
 
   return (
     <nav className="bar" data-on={on} aria-label="Contact">
-      {picks.length > 0 && (
+      {list && picks.length > 0 && (
         <p className="bar-list">
           <b>Your list:</b> {picks.map((p, i) => (i ? SERVICE_LABEL[p].toLowerCase() : SERVICE_LABEL[p])).join(", ")}
         </p>

@@ -129,3 +129,5 @@ export async function sendLead(lead: Lead) {
 
 /** Ten digits or more. Catches a slipped finger without arguing about dashes and brackets. */
 export const phoneLooksRight = (phone: string) => phone.replace(/\D/g, "").length >= 10;
+/** Email is optional, so blank is fine. Something typed has to look like an address. */
+export const emailLooksRight = (email: string) => !email.trim() || /^\S+@\S+\.\S+$/.test(email.trim());

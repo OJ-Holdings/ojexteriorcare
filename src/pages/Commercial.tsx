@@ -8,7 +8,9 @@ import Quote from "@/components/site/Quote";
 import Reviews from "@/components/site/Reviews";
 import Sash, { Time } from "@/components/site/Sash";
 import { COMMERCIAL_FAQS } from "@/content/services";
-import { pair } from "@/content/work";
+import { OFFICE_MORNING, pair } from "@/content/work";
+import { winterFaqs } from "@/config/season";
+import { useSeasonPhase } from "@/hooks/use-season-phase";
 
 const SERVICES = [
   { t: "Window cleaning", d: "Storefront and office glass, inside and out. Once, monthly or quarterly." },
@@ -16,19 +18,16 @@ const SERVICES = [
   { t: "Sidewalks and walkways", d: "Dirt, algae and stains off the approach, done around your open hours." },
 ];
 const FACTS = ["$1M general liability. We send the certificate when you ask.", "Early morning, evening or a day you're closed. You pick.", "One time, monthly or quarterly, with no long-term contract.", "You deal with Oscar and Jacob, not a call center."];
-const MORNING = [
-  { at: "7:43 AM", photo: "office-building", ratio: 4 / 3, alt: "Two-story office building in Union Grove with long rows of windows", text: "The whole row, first thing." },
-  { at: "10:12 AM", photo: "office-half-clean", ratio: 4 / 3, alt: "Cleaning an office window: the left pane is clear, the right one still has a hazy film", text: "Left pane done, right pane next." },
-  { at: "11:32 AM", photo: "glass-after", ratio: 4 / 5, alt: "A clear office window with yellow chairs inside and trees reflected in it", text: "You can see the chairs again." },
-];
 
-const Commercial = () => (
+const Commercial = () => {
+  const phase = useSeasonPhase();
+  return (
   <Page current="/commercial">
     <section className="intro">
       <div className="wrap intro-grid">
         <div>
           <h1>Commercial window and storefront cleaning</h1>
-          <p className="lede">For shops, offices and small buildings in southeast Wisconsin and northern Illinois. Insured, and in and out before your first customer if you want.</p>
+          <p className="lede">For shops, offices and small buildings in southeast Wisconsin and northern Illinois. Insured. We work around your hours, so your customers only see the result.</p>
           <Stars />
           <Acts label="Get a price" />
         </div>
@@ -71,10 +70,10 @@ const Commercial = () => (
 
     <section className="night" aria-labelledby="day-h">
       <div className="wrap">
-        <h2 id="day-h">One Saturday morning in Union Grove</h2>
+        <h2 id="day-h">One Saturday in Union Grove</h2>
         <p className="say">We were at this office by 7:43. The times are from our camera, Nov 21.</p>
-        <ol className="day" tabIndex={0} aria-label="One morning at an office, in photos">
-          {MORNING.map((m) => (
+        <ol className="day" tabIndex={0} aria-label="One Saturday at an office, in photos">
+          {OFFICE_MORNING.map((m) => (
             <li key={m.at}>
               <p className="clock">
                 <Time at={m.at} />
@@ -96,17 +95,18 @@ const Commercial = () => (
       <div>
         <h2>Same office, six minutes apart</h2>
         <p className="say">The left pane is done. The right one hadn't been touched yet, so you can see exactly what came off.</p>
+        <h3 className="gap">How high we go</h3>
+        <p className="say">We reach second-story glass from the ground with a pole, so there's no lift parked in front of your door. For a third floor we look first, then tell you yes or no. We're not a high-rise company.</p>
       </div>
     </section>
 
-    <section className="part wrap" aria-labelledby="high-h">
-      <h2 id="high-h">How high we go</h2>
-      <p className="say">We reach second-story glass from the ground with a pole, so there's no lift parked in front of your door. House washing we do up to three stories. We're not a high-rise company. If your building is taller, put the height in the form and we'll tell you straight whether it's a job for us.</p>
+    <section className="part wrap" aria-labelledby="more-h">
+      <h2 id="more-h">Storefronts and second stories</h2>
       <ul className="strip" style={{ "--n": 4 } as React.CSSProperties} tabIndex={0} aria-label="Photos and clips from commercial jobs">
         <li>
           <div className="win">
             <div className="pane">
-              <Photo name="storefront-pole" alt="Oscar washing tall storefront windows with a pole" ratio={4 / 5} sizes="(min-width: 1024px) 290px, 60vw" />
+              <Photo name="storefront-pole" alt="Oscar washing tall storefront windows with a pole" ratio={0.865} sizes="(min-width: 1024px) 290px, 60vw" />
             </div>
           </div>
           <p className="cap">
@@ -147,11 +147,12 @@ const Commercial = () => (
     </section>
 
     <Quote business />
-    <Reviews kind="any" />
+    <Reviews kind="windows" />
     <section className="part ends one wrap">
-      <Faqs items={COMMERCIAL_FAQS} />
+      <Faqs items={[...COMMERCIAL_FAQS, ...winterFaqs(phase).slice(0, 1)]} />
     </section>
   </Page>
-);
+  );
+};
 
 export default Commercial;

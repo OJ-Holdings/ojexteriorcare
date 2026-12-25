@@ -3,13 +3,14 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GOOGLE_REVIEWS_URL, REVIEWS, type ReviewKind } from "@/content/reviews";
 import { Stars } from "./Acts";
 
-const FIRST: Record<ReviewKind, string> = { windows: "Katherine Smith", house: "Chris Statema", concrete: "Andrew Capobianco", any: "Chris Honey" };
+const FIRST: Record<ReviewKind, string[]> = { windows: ["Katherine Smith"], house: ["Karla Piehl", "Richard Green"], concrete: ["Andrew Capobianco"], any: ["Chris Honey"] };
 
 /** One review at a time, big and whole. Starts with one about this kind of job. */
 const Reviews = ({ kind = "windows" }: { kind?: ReviewKind }) => {
   const [n, setN] = useState(0);
-  const first = REVIEWS.find((r) => r.name === FIRST[kind])!;
-  const list = [first, ...REVIEWS.filter((r) => r !== first && r.kind === kind), ...REVIEWS.filter((r) => r !== first && r.kind !== kind)];
+  const first = FIRST[kind].map((name) => REVIEWS.find((r) => r.name === name)!);
+  const rest = REVIEWS.filter((r) => !first.includes(r));
+  const list = [...first, ...rest.filter((r) => r.kind === kind), ...rest.filter((r) => r.kind !== kind)];
   const go = (by: number) => setN((n + by + list.length) % list.length);
   return (
     <section className="part said wrap" aria-labelledby="said-h">

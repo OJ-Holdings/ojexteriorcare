@@ -13,14 +13,9 @@ import Towns from "@/components/site/Towns";
 import Viewer from "@/components/site/Viewer";
 import { winterFaqs } from "@/config/season";
 import { HOME_FAQS } from "@/content/services";
+import { OFFICE_MORNING } from "@/content/work";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
 
-/** One morning at one office in Union Grove, Nov 21. The times are the camera's. */
-const MORNING = [
-  { at: "7:43 AM", photo: "office-building", ratio: 4 / 3, alt: "A long office building in early light, with a full row of ground floor windows", text: "The whole row, first thing." },
-  { at: "10:12 AM", photo: "office-half-clean", ratio: 4 / 3, alt: "Oscar brushing an office window, one pane clear and the next still spotted", text: "Left pane done, right pane next." },
-  { at: "11:32 AM", photo: "glass-after", ratio: 4 / 5, alt: "A clear office window with yellow chairs inside and trees reflected in it", text: "You can see the chairs again." },
-];
 const BUSINESS_FACTS = ["Before you open, in the evening, or on a day you're closed", "One time, monthly or quarterly, with no long-term contract", "$1M general liability, and we'll send the certificate", "Second-story glass from the ground, with a pole"];
 
 const Index = () => {
@@ -42,7 +37,7 @@ const Index = () => {
             <span className="shout">
               See out <i>again.</i>
             </span>{" "}
-            <span className="lede">Window cleaning and pressure washing around Kenosha, from Oscar and Jacob.</span>
+            <span className="lede">Window cleaning, house washing and pressure washing around Kenosha, by Oscar and Jacob.</span>
           </h1>
           <Stars />
           <p className="biz-line">
@@ -70,6 +65,7 @@ const Index = () => {
           <li>
             Minimum per visit <b>$150</b>
           </li>
+          <li className="under">Only a few windows? The visit is $150, so add a walkway or the front steps.</li>
         </ul>
       </section>
 
@@ -127,8 +123,8 @@ const Index = () => {
         <div className="wrap">
           <h2 id="night-h">Run a building? We were at this one by 7:43.</h2>
           <p className="say">An office in Union Grove, on a Saturday in November. The times are from our camera.</p>
-          <ol className="day" tabIndex={0} aria-label="One morning at an office, in photos">
-            {MORNING.map((m) => (
+          <ol className="day" tabIndex={0} aria-label="One Saturday at an office, in photos">
+            {OFFICE_MORNING.map((m) => (
               <li key={m.at}>
                 <p className="clock">
                   <Time at={m.at} />

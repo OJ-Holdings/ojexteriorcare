@@ -8,13 +8,12 @@ import Sash from "./Sash";
 const VIEWS = [
   { slug: "siding-meter", tab: "Siding", title: "House washing", price: "House washing", service: "House Washing", focus: "50% 50%" },
   { slug: "driveway-moss", tab: "Driveway", title: "Driveways", price: "Driveway", service: "Driveway Cleaning", focus: "50% 50%" },
-  { slug: "sill", tab: "Windows", title: "Windows", price: "Windows", service: "Window Cleaning", focus: "50% 60%" },
-  { slug: "patio-pergola", tab: "Patio", title: "Patios", price: "Patio", service: "Patio Cleaning", focus: "45% 50%" },
+  { slug: "patio-antioch", tab: "Patio", title: "Patios", price: "Patio", service: "Patio Cleaning", focus: "50% 60%" },
   { slug: "deck-il", tab: "Deck", title: "Decks", price: "Deck", service: "Deck Cleaning", focus: "50% 50%" },
   { slug: "curve", tab: "Walk", title: "Walks", price: "Sidewalk and walkway", service: "Sidewalk Cleaning", focus: "50% 60%" },
 ];
 
-/** One window, six jobs. Pick what yours looks like and it goes on the quote. */
+/** One window, five jobs (glass has its own two sections above). Pick what yours looks like and it goes on the quote. */
 const Viewer = () => {
   const [n, setN] = useState(0);
   const picks = usePicks();

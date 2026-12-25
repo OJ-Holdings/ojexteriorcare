@@ -15,7 +15,7 @@
 .qf-set { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; }
 .qf-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .qf-tile { position: relative; display: block; cursor: pointer; border-radius: var(--qf-round); background: var(--qf-pick); box-shadow: 0 0 0 1px var(--qf-line); overflow: hidden; }
-.qf-tile picture, .qf-tile img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.qf .qf-tile picture, .qf .qf-tile picture > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .qf-tile > span, .qf-chip > span { display: flex; align-items: center; justify-content: center; min-height: 46px; font-weight: 700; font-size: 16px; }
 .qf-tile input, .qf-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .qf-check { width: 0; height: 17px; flex: none; opacity: 0; }
@@ -26,7 +26,7 @@
 .qf-tile:has(:checked) .qf-check { opacity: 1; }
 .qf-chip:has(:checked) .qf-check { width: 17px; margin-right: 6px; opacity: 1; }
 .qf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.qf-chips > .qf-label { width: 100%; }
+.qf-chips > .qf-label, .qf-chips > p { width: 100%; margin-top: 0; }
 .qf-chip { position: relative; padding: 0 16px; border-radius: var(--qf-round); box-shadow: inset 0 0 0 1.5px var(--qf-line); background: var(--qf-bg); }
 .qf-chip:has(:checked) { box-shadow: none; }
 .qf-tile:has(:focus-visible), .qf-chip:has(:focus-visible) { outline: 3px solid var(--qf-ink); outline-offset: 3px; }
@@ -48,6 +48,7 @@
 .qf-tick input { width: 22px; height: 22px; flex: none; accent-color: var(--qf-accent); }
 .qf label:has([name="sms_consent"]) { margin-top: 18px; }
 .qf [name="sms_consent"] { width: 22px; height: 22px; }
+.qf [name="sms_consent"]:focus-visible { outline: 3px solid var(--qf-ink) !important; outline-offset: 2px; }
 .qf-season { display: flex; gap: 8px; margin: 16px 0 0; font-size: 15px; font-weight: 600; }
 .qf-season svg { flex: none; margin-top: 3px; }
 .qf-go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; margin-top: 18px; padding: 12px 22px; font: inherit; font-size: 19px; font-weight: 800; color: var(--qf-on-accent); background: var(--qf-accent); border: 0; border-radius: var(--qf-round); cursor: pointer; transition: transform .15s, filter .15s; }

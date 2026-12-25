@@ -40,7 +40,7 @@ export const Progress = ({ step, of }: { step: number; of: number }) => (
 );
 
 /** Photo tiles or plain buttons. Real checkboxes and radios underneath, so keyboards and screen readers just work. */
-export const Choices = ({ legend, hideLegend, options, picked, onPick, type, name }: { legend: string; hideLegend?: boolean; options: Option[]; picked: string[]; onPick: (value: string) => void; type: "checkbox" | "radio"; name: string }) => (
+export const Choices = ({ legend, hideLegend, options, picked, onPick, type, name, error, hint }: { error?: string; hint?: string; legend: string; hideLegend?: boolean; options: Option[]; picked: string[]; onPick: (value: string) => void; type: "checkbox" | "radio"; name: string }) => (
   <fieldset className={`qf-set ${options[0].photo ? "qf-tiles" : "qf-chips"}`}>
     <legend className={hideLegend ? "sr-only" : "qf-label"}>{legend}</legend>
     {options.map((o) => (
@@ -53,17 +53,32 @@ export const Choices = ({ legend, hideLegend, options, picked, onPick, type, nam
         </span>
       </label>
     ))}
+    {error && (
+      <p className="qf-error" role="alert">
+        {error}
+      </p>
+    )}
+    {hint && (
+      <p className="qf-hint" role="status">
+        {hint}
+      </p>
+    )}
   </fieldset>
 );
 
-type FieldProps = { id: string; label: string; optional?: boolean; error?: string };
-const wire = (id: string, error?: string) => ({ id, "aria-invalid": error ? true : undefined, "aria-describedby": error ? `${id}-error` : undefined, className: "qf-input" });
-const Wrap = ({ id, label, optional, error, children }: FieldProps & { children: ReactNode }) => (
+type FieldProps = { id: string; label: string; optional?: boolean; error?: string; hint?: string };
+const wire = (id: string, error?: string, hint?: string) => ({ id, "aria-invalid": error ? true : undefined, "aria-describedby": error ? `${id}-error` : hint ? `${id}-hint` : undefined, className: "qf-input" });
+const Wrap = ({ id, label, optional, error, hint, children }: FieldProps & { children: ReactNode }) => (
   <div className="qf-field">
     <label htmlFor={id} className="qf-label">
       {label} {optional && <span className="qf-optional">(optional)</span>}
     </label>
     {children}
+    {hint && !error && (
+      <p id={`${id}-hint`} className="qf-hint">
+        {hint}
+      </p>
+    )}
     {error && (
       <p id={`${id}-error`} className="qf-error" role="alert">
         {error}
@@ -71,9 +86,9 @@ const Wrap = ({ id, label, optional, error, children }: FieldProps & { children:
     )}
   </div>
 );
-export const Field = ({ id, label, optional, error, ...input }: FieldProps & InputHTMLAttributes<HTMLInputElement>) => (
-  <Wrap {...{ id, label, optional, error }}>
-    <input {...wire(id, error)} {...input} />
+export const Field = ({ id, label, optional, error, hint, ...input }: FieldProps & InputHTMLAttributes<HTMLInputElement>) => (
+  <Wrap {...{ id, label, optional, error, hint }}>
+    <input {...wire(id, error, hint)} {...input} />
   </Wrap>
 );
 export const Area = ({ id, label, optional, error, ...input }: FieldProps & TextareaHTMLAttributes<HTMLTextAreaElement>) => (

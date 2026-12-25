@@ -56,6 +56,7 @@ const OurWork = () => {
               {f === "all" ? "Everything" : f === "house" ? "Houses" : KIND_LABEL[f]}
             </button>
           ))}
+          <a href="/commercial">Offices and shops &rsaquo;</a>
         </div>
         <div className="work">
           <ul className="jobs">
@@ -77,7 +78,7 @@ const OurWork = () => {
                 {open === p.slug && !shut && (
                   <div className="job-open">
                     <Sash pair={p} sizes={SIZES} priority={p.slug === FIRST} />
-                    {p.when && <p className="note">{p.when.day}, 2026</p>}
+                    {(p.when || p.note) && <p className="note">{p.when ? `${p.when.day}, 2026` : p.note}</p>}
                   </div>
                 )}
               </li>
@@ -89,6 +90,7 @@ const OurWork = () => {
               <b>{pair(open).title}</b>
               {pair(open).town}
               {pair(open).when && `, ${pair(open).when!.day}, 2026`}
+              {pair(open).note && `. ${pair(open).note}`}
             </p>
           </div>
         </div>

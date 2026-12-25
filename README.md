@@ -1,6 +1,18 @@
-# Welcome to your Lovable project
+# ojexteriorcare.com
 
-TODO: Document your project here
+The website for OJ Exterior Care: window cleaning and pressure washing around Kenosha, Wisconsin.
+
+- `npm run dev` starts it for editing at http://localhost:8080.
+- `npm run build`, then `npm run preview` shows the finished site at http://localhost:4173. The forms on it are real: sending one makes a real lead.
+- `npm test` and `npm run lint` before you push.
+
+## How it's put together
+
+- `src/index.css` is the whole look: white window frames, colors, type and spacing.
+- `src/components/site/` has the parts pages are made of. `Squeegee` is the window you wash, `Sash` the slide-up before and after, `Film` the silent clips, `Viewer` the tabs on the home page, `Quote` the form and what's beside it.
+- `src/lib/quote-picks.ts` is the list of what a visitor picked. It follows them down the page and fills in the form.
+- `src/lib/quote.ts` is what a form sends. `src/lib/quote.test.ts` locks its shape.
+- Leave these alone unless the texting approval changes: `SmsConsentCheckbox.tsx`, the wording in `TextTerms`, and the Privacy and Terms pages.
 
 ## Deploying
 
@@ -27,4 +39,6 @@ To ship such changes: open a pull request and have Oscar merge it with a merge c
 
 City and service links in the footer come from `src/config/business.ts`.
 
-Photos go in `src/assets/photos` as `name-480.avif`, `name-800.avif`, `name-1280.avif` and `name-800.webp`. Clips go in `src/assets/clips` as a silent `.mp4` with an `.avif` and `.webp` still. Strip location data first: this repo is public.
+Before-and-after pairs also carry the two camera times (`when`). Take them from the photo files, never guess. Leave them out if a photo has none.
+
+Photos go in `src/assets/photos` as `name-480.avif`, `name-800.avif`, `name-1280.avif` and `name-800.webp`, plus `name-after-168.webp` (a small square) for a pair. Check them for house numbers, license plates and faces first. Clips go in `src/assets/clips` as a silent `.mp4` with an `.avif` and `.webp` still. Strip location data first: this repo is public.

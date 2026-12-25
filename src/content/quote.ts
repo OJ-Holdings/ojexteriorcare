@@ -1,3 +1,5 @@
+import { PRICES } from "./services";
+
 // The choices in the quote forms. `value` is what lands in the lead, so don't reword a value: the CRM reads it.
 
 /** Step one of the home form: photo tiles */
@@ -19,6 +21,14 @@ export const MORE_SERVICES = [
 ];
 
 export const SERVICE_LABEL: Record<string, string> = Object.fromEntries([...SERVICE_TILES, ...MORE_SERVICES].map((s) => [s.value, s.label]));
+
+const PRICE_ROW: Record<string, string> = { "House Washing": "House washing", "Window Cleaning": "Windows", "Driveway Cleaning": "Driveway", "Patio Cleaning": "Patio", "Deck Cleaning": "Deck", "Sidewalk Cleaning": "Sidewalk and walkway", "Oil Stain Treatment": "Oil stains", "Rust Stain Treatment": "Rust stains" };
+/** "Siding from $300, windows $75 to $250", from the published prices */
+export const priceHint = (picks: string[]) =>
+  picks
+    .filter((p) => PRICE_ROW[p])
+    .map((p, i) => `${i ? SERVICE_LABEL[p].toLowerCase() : SERVICE_LABEL[p]} ${PRICES.find((r) => r.name === PRICE_ROW[p])!.price.replace("From", "from")}`)
+    .join(", ");
 
 export const COMMERCIAL_SERVICES = [
   { value: "Storefront Window Cleaning", label: "Windows" },

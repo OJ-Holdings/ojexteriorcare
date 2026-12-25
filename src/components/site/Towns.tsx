@@ -11,13 +11,14 @@ const Towns = () => (
       ))}
     </ul>
     <details>
-      <summary>Every town we go to</summary>
+      <summary>Towns we go to</summary>
       <div>
         {AREAS.map((a) => (
           <p key={a.name}>
             <b>{a.name}.</b> {a.towns.join(", ")}.
           </p>
         ))}
+        <p>Don't see yours? Ask anyway.</p>
       </div>
     </details>
   </div>

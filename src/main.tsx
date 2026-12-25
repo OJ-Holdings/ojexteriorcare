@@ -3,6 +3,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
 import { loaded, loadPage, pageKey } from "./pages/table";
 import "./index.css";
+import "./components/quote/quote.css"; // here, not in the form, so the page is its full height before any script runs
 
 const root = document.getElementById("root")!;
 const app = (

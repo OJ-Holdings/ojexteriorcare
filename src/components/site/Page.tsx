@@ -16,7 +16,7 @@ const Page = ({ children, quoteHref = "#quote", promo = true, current }: { child
     </div>
     <main id="main">{children}</main>
     <Footer />
-    <PhoneBar href={quoteHref} />
+    <PhoneBar href={quoteHref} list={current !== "/commercial"} />
   </div>
 );
 
