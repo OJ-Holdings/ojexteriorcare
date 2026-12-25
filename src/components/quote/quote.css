@@ -1,0 +1,70 @@
+/* The quote forms. Set the --qf-* colors on a parent to restyle them. */
+.qf {
+  --qf-bg: #fff; --qf-ink: #14201a; --qf-soft: #55625b; --qf-line: #cfd8d2; --qf-pick: #f2f7ef; --qf-accent: #d9480f; --qf-on-accent: #fff; --qf-round: 14px;
+  /* What SmsConsentCheckbox reads, so its file never has to change */
+  --bone-dim: 150 7% 30%; --bone: 150 20% 15%; --ember: 17 88% 40%; --ember-bright: 17 88% 34%; --carbon: 0 0% 100%;
+  background: var(--qf-bg); color: var(--qf-ink); border-radius: calc(var(--qf-round) * 1.6); padding: clamp(18px, 5vw, 32px); scroll-margin-top: 84px; text-align: left;
+}
+.qf-progress { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 14px; color: var(--qf-soft); }
+.qf-bars { display: inline-flex; gap: 4px; }
+.qf-bars span { width: 26px; height: 5px; border-radius: var(--qf-round); background: var(--qf-line); transition: background .25s; }
+.qf-bars span[data-on="true"] { background: var(--qf-accent); }
+.qf-title { margin: 0; font-size: clamp(24px, 6.4vw, 32px); line-height: 1.1; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.qf-title:focus { outline: none; }
+.qf-hint { margin: 6px 0 0; font-size: 15px; color: var(--qf-soft); }
+.qf-set { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; }
+.qf-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.qf-tile { position: relative; display: block; cursor: pointer; border-radius: var(--qf-round); background: var(--qf-pick); box-shadow: 0 0 0 1px var(--qf-line); overflow: hidden; }
+.qf .qf-tile picture, .qf .qf-tile picture > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.qf-tile > span { overflow-wrap: anywhere; text-align: center; }
+.qf-tile > span, .qf-chip > span { display: flex; align-items: center; justify-content: center; min-height: 46px; font-weight: 700; font-size: 16px; }
+.qf-tile input, .qf-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.qf-check { width: 0; height: 17px; flex: none; opacity: 0; }
+/* On a photo the check sits in the corner, so the word under it never moves */
+.qf-tile .qf-check { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: var(--qf-accent); color: var(--qf-on-accent); }
+.qf-tile:has(:checked) { box-shadow: 0 0 0 3px var(--qf-accent); }
+.qf-tile:has(:checked) > span, .qf-chip:has(:checked) { background: var(--qf-accent); color: var(--qf-on-accent); }
+.qf-tile:has(:checked) .qf-check { opacity: 1; }
+.qf-chip:has(:checked) .qf-check { width: 17px; margin-right: 6px; opacity: 1; }
+.qf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.qf-chips > .qf-label, .qf-chips > p { width: 100%; margin-top: 0; }
+.qf-chip { position: relative; padding: 0 16px; border-radius: var(--qf-round); box-shadow: inset 0 0 0 1.5px var(--qf-line); background: var(--qf-bg); }
+.qf-chip:has(:checked) { box-shadow: none; }
+.qf-tile:has(:focus-visible), .qf-chip:has(:focus-visible) { outline: 3px solid var(--qf-ink); outline-offset: 3px; }
+.qf-field { margin-top: 14px; }
+.qf-label { display: block; margin: 0 0 6px; padding: 0; font-size: 15px; font-weight: 700; }
+.qf-optional { font-weight: 400; color: var(--qf-soft); }
+.qf-input { width: 100%; min-height: 52px; padding: 12px 14px; font: inherit; font-size: 17px; color: var(--qf-ink); background: var(--qf-bg); border: 1.5px solid #849189; border-radius: var(--qf-round); }
+.qf-input:focus-visible { outline: 3px solid var(--qf-accent); outline-offset: 1px; border-color: transparent; }
+.qf-input[aria-invalid] { border-color: #b42318; border-width: 2px; }
+.qf-error { margin: 6px 0 0; font-size: 15px; font-weight: 600; color: #b42318; }
+.qf-failed { padding: 12px 14px; border-radius: var(--qf-round); background: #fef1ef; }
+.qf-failed a, .qf-sent a { text-decoration: underline; }
+.qf-picked { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 0; padding: 6px 6px 6px 14px; border-radius: var(--qf-round); background: var(--qf-pick); font-weight: 700; }
+.qf-picked button, .qf-back { min-height: 44px; padding: 0 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
+.qf-back { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 0 -12px; }
+.qf-more { margin-top: 14px; }
+.qf-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.qf-tick { display: flex; gap: 12px; margin-top: 18px; font-size: 15px; cursor: pointer; }
+.qf-tick input { width: 22px; height: 22px; flex: none; accent-color: var(--qf-accent); }
+.qf label:has([name="sms_consent"]) { margin-top: 18px; }
+.qf [name="sms_consent"] { width: 22px; height: 22px; }
+.qf [name="sms_consent"]:focus-visible { outline: 3px solid var(--qf-ink) !important; outline-offset: 2px; }
+.qf-season { display: flex; gap: 8px; margin: 16px 0 0; font-size: 15px; font-weight: 600; }
+.qf-season svg { flex: none; margin-top: 3px; }
+.qf-go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; margin-top: 18px; padding: 12px 22px; font: inherit; font-size: 19px; font-weight: 800; color: var(--qf-on-accent); background: var(--qf-accent); border: 0; border-radius: var(--qf-round); cursor: pointer; transition: transform .15s, filter .15s; }
+/* Nothing picked yet: skipping is allowed, but it isn't what we want people to press */
+.qf-go.qf-quiet { min-height: 48px; font-size: 17px; font-weight: 700; color: var(--qf-ink); background: none; text-decoration: underline; text-underline-offset: 4px; box-shadow: none; }
+/* On a short phone Next stays in view while they pick */
+.qf-float { position: sticky; bottom: 10px; z-index: 3; box-shadow: 0 0 0 6px var(--qf-bg), 0 10px 20px rgba(20, 32, 26, .25); }
+.qf-go:hover { filter: brightness(.93); }
+.qf-go:active { transform: scale(.985); }
+.qf-go:disabled { opacity: .55; cursor: default; }
+.qf-go:focus-visible { outline: 3px solid var(--qf-ink); outline-offset: 3px; }
+.qf-terms { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--qf-soft); }
+.qf-terms a { text-decoration: underline; }
+.qf-sent { text-align: center; }
+.qf-sent:focus { outline: none; }
+.qf-sent-mark { display: inline-grid; place-items: center; width: 64px; height: 64px; margin-bottom: 14px; border-radius: 50%; background: var(--qf-accent); color: var(--qf-on-accent); }
+.qf-sent p { margin: 10px 0 0; }
+@media (prefers-reduced-motion: reduce) { .qf * { transition: none !important; } }

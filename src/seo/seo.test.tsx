@@ -1,6 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 import { buildPages, sitemap } from "@/entry-server";
+import { CITIES } from "@/content/cities";
+import { PAIRS } from "@/content/work";
+import { FILES } from "@/pages/table";
 import { CITY_PAGES, SERVICE_PAGES, SITE_URL } from "@/config/business";
 import { PAGES, pageUrl } from "@/seo/routes";
 import appSource from "@/App.tsx?raw";
@@ -27,6 +30,7 @@ describe("page tags", () => {
   it("has a real page behind every route, and a listing for every public route", () => {
     const routes = [...appSource.matchAll(/<Route path="([^"*]+)"/g)].map((m) => m[1]);
     expect(routes.filter((r) => r !== "/admin").sort()).toEqual(PAGES.map((p) => p.path).sort());
+    expect(Object.keys(FILES).filter((r) => r !== "/admin" && r !== "*").sort()).toEqual(PAGES.map((p) => p.path).sort());
   });
 });
 
@@ -69,5 +73,32 @@ describe("what search engines may see", () => {
     for (const file of ["404.html", "admin.html"]) {
       expect(pages.find((p) => p.file === file)!.head).toContain("noindex");
     }
+  });
+});
+
+describe("city pages", () => {
+  const sentences = (c: (typeof CITIES)[number]) =>
+    [c.lede, c.homesIntro, ...c.homes.map((h) => h.text), ...c.faqs.map((f) => f.a)].map((t) => t.split(c.city).join("CITY"));
+
+  it("says something different about every city", () => {
+    const all = CITIES.flatMap(sentences);
+    expect(new Set(all).size).toBe(all.length);
+  });
+
+  it("never claims to be local outside Kenosha", () => {
+    for (const c of CITIES.filter((c) => c.city !== "Kenosha")) {
+      const html = pages.find((p) => p.file === `${c.path.slice(1)}.html`)!.html;
+      expect(html).toContain(`serving ${c.city}`);
+      expect(html.toLowerCase()).not.toMatch(new RegExp(`local to ${c.city}|${c.city}'s own|our ${c.city} office|based in ${c.city}[^?]`, "i"));
+    }
+  });
+});
+
+describe("copy", () => {
+  it("has no em dashes, and shows every before and after in the gallery", () => {
+    const legal = ["privacy-policy.html", "terms-of-service.html"];
+    for (const p of publicPages.filter((p) => !legal.includes(p.file))) expect(p.html).not.toContain("\u2014");
+    const gallery = pages.find((p) => p.file === "our-work.html")!.html;
+    for (const p of PAIRS) expect(gallery).toContain(`${p.slug}-after`);
   });
 });

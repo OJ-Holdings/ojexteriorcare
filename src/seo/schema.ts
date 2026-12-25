@@ -1,6 +1,7 @@
-import { BUSINESS_NAME, EMAIL, LISTINGS, PHONE_E164, SITE_URL, SOCIALS } from "@/config/business";
+import { AREAS, BUSINESS_NAME, EMAIL, LISTINGS, PHONE_E164, SITE_URL, SOCIALS } from "@/config/business";
 import { pageUrl, type PageMeta } from "@/seo/routes";
 
+// No star ratings here, and no FAQ block: Google shows neither for a business posting them about itself.
 const BUSINESS_ID = `${SITE_URL}/#business`;
 
 const business = {
@@ -13,7 +14,7 @@ const business = {
   email: EMAIL,
   url: `${SITE_URL}/`,
   logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 500, height: 500 },
-  image: `${SITE_URL}/og-image.jpg`,
+  image: `${SITE_URL}/og/home.jpg`,
   // Service-area business: the city only, no street address
   address: {
     "@type": "PostalAddress",
@@ -28,7 +29,7 @@ const business = {
     { "@type": "AdministrativeArea", name: "Waukesha County, WI" },
     { "@type": "AdministrativeArea", name: "Walworth County, WI" },
     { "@type": "AdministrativeArea", name: "Lake County, IL" },
-    { "@type": "City", name: "Glencoe, IL" },
+    ...AREAS.flatMap((a) => a.towns.map((t) => ({ "@type": "City", name: `${t}, ${a.name === "Northern Illinois" ? "IL" : "WI"}` }))),
   ],
   knowsAbout: [
     "House Washing",

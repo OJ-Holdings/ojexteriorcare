@@ -2,7 +2,8 @@ import { SITE_URL } from "@/config/business";
 import { pageUrl, type PageMeta } from "@/seo/routes";
 import { pageSchema } from "@/seo/schema";
 
-const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+/** The home page's preview, and the one for any page without its own */
+const HOME_OG = { file: "home.jpg", alt: "A gray, dirty deck on the left, the same deck washed clean on the right" };
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -12,6 +13,8 @@ export function pageHead(page: PageMeta): string {
   const title = esc(page.title);
   const description = esc(page.description);
   const url = pageUrl(page.path);
+  const og = page.og ?? HOME_OG;
+  const image = `${SITE_URL}/og/${og.file}`;
   // "<" is escaped so the JSON can never close the script tag
   const schema = JSON.stringify(pageSchema(page)).replace(/</g, "\\u003c");
   return [
@@ -23,13 +26,14 @@ export function pageHead(page: PageMeta): string {
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
-    `<meta property="og:image" content="${OG_IMAGE}" />`,
+    `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(og.alt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
-    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
     `<script type="application/ld+json">${schema}</script>`,
   ].join("\n    ");
 }
