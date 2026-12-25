@@ -83,10 +83,10 @@ body { margin: 0; background: var(--wall); color: var(--ink); font: 400 17px/1.5
 .promo button { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: #fff; cursor: pointer; }
 .page .promo :focus-visible { outline-color: #fff; outline-offset: -4px; }
 .top { position: relative; z-index: 45; background: var(--white); }
-.top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 4px 6px 4px 14px; }
+.top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 4px 6px 4px 14px; }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 48px; font: 800 20px/1 var(--head); letter-spacing: -.01em; text-decoration: none; min-width: 0; }
 .brand img { width: auto; height: 44px; flex: none; }
-.top-phone { display: flex; align-items: center; }
+.top-phone { display: flex; align-items: center; margin-left: auto; }
 .top-phone a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; font-weight: 600; font-size: 16px; text-decoration: none; }
 .top-phone button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; }
 .top-nav, .top-acts { display: none; }
@@ -128,7 +128,7 @@ body { margin: 0; background: var(--wall); color: var(--ink); font: 400 17px/1.5
 .tool[data-off="true"] { opacity: 0; }
 .tool svg { position: absolute; overflow: visible; width: calc(var(--len) * .5); height: calc(var(--len) * 1.25); left: calc(var(--len) * -.06); top: calc(var(--len) * -.5);
   transform-origin: calc(var(--len) * .06) 50%; transform: scaleX(var(--dir)); filter: drop-shadow(3px 6px 5px rgba(0, 0, 0, .38)); }
-.wipe-sill { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wipe-sill { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .clock { font: 800 clamp(44px, 13.5vw, 60px)/.9 var(--head); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--go); white-space: nowrap; }
 .clock small { font-size: .34em; letter-spacing: 0; margin-left: 4px; }
 .clock[data-done="true"] { color: var(--leaf); }
@@ -162,8 +162,8 @@ body { margin: 0; background: var(--wall); color: var(--ink); font: 400 17px/1.5
 .pull { pointer-events: auto; touch-action: none; cursor: ns-resize; flex: none; width: 150px; height: 56px; display: grid; place-items: center; transform: translateY(clamp(-18px, calc((95 - var(--rail)) * 4px), 0px)) translateY(clamp(0px, calc((5 - var(--rail)) * 4px), 18px)); }
 .pull > span { display: flex; align-items: center; justify-content: center; gap: 6px; width: 96px; height: 32px; border-radius: 99px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px #aebdb4, 0 3px 7px rgba(30, 48, 60, .38); }
 .sash:has(.sash-range:focus-visible) .pull > span { outline: 3px solid var(--ink); outline-offset: 2px; }
-.times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 10px 16px !important; }
-.times button, .times p { display: flex; align-items: baseline; justify-content: center; gap: 8px; min-height: 48px; padding: 6px; background: none; border: 0; border-radius: 2px; font: 700 17px/1.1 var(--head); color: var(--soft); align-items: center; }
+.times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px 10px 16px !important; }
+.times button, .times p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 8px; min-height: 48px; padding: 6px; background: none; border: 0; border-radius: 2px; font: 700 17px/1.1 var(--head); color: var(--soft); align-items: center; }
 .times button { cursor: pointer; }
 .times b { font-size: 26px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
 .times b small { font-size: 14px; letter-spacing: 0; margin-left: 2px; }
@@ -242,7 +242,7 @@ body { margin: 0; background: var(--wall); color: var(--ink); font: 400 17px/1.5
 .links { display: flex; flex-wrap: wrap; column-gap: 22px; margin: 8px 0; }
 .links a { display: inline-flex; align-items: center; min-height: 46px; font-weight: 700; text-underline-offset: 4px; }
 .foot { background: var(--white); padding: 40px 0 120px; box-shadow: 0 -1px 0 var(--line); }
-.foot-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 16px; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-wrap: anywhere; gap: 26px 16px; }
 .foot-brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; }
 .foot-brand img { width: auto; height: 88px; }
 .foot-brand a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -320,6 +320,9 @@ body { margin: 0; background: var(--wall); color: var(--ink); font: 400 17px/1.5
 .grain .max-w-3xl .glass span { font-size: 14px; letter-spacing: 0; text-transform: none; }
 .grain .max-w-3xl a { text-decoration: underline; }
 .bg-gradient-orange { background: var(--go); }
+
+/* One column that can get narrower than its longest word, for people with large text */
+.turn, .room, .us, .book, .ends, .intro-grid, .duo, .cards { grid-template-columns: minmax(0, 1fr); }
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .turn, .room, .book, .us { width: min(600px, 100%); margin-inline: auto; }
@@ -447,6 +450,19 @@ body { margin: 0; background: var(--wall); color: var(--ink); font: 400 17px/1.5
   .job-when { font-size: 20px; }
   .push-hold { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 90px; align-items: center; top: 90px; min-height: calc(100svh - 90px); }
   .push .pane { max-height: 76svh; }
+}
+
+/* The name, Commercial and the menu on one line */
+@media (max-width: 385px) {
+  .top-row { gap: 6px; padding-left: 12px; }
+  .brand { font-size: 18px; gap: 8px; }
+  .top-phone a { padding: 0 4px; font-size: 15px; }
+}
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .top-nav { gap: 16px; margin-left: 18px; }
+  .top-acts { gap: 8px; }
+  .top-acts .btn { padding-inline: 13px; }
+  .num { font-size: 18px; }
 }
 
 @media (max-width: 359px) {

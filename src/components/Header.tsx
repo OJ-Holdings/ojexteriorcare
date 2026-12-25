@@ -21,7 +21,8 @@ const Header = ({ quoteHref = "/#quote", current }: { quoteHref?: string; curren
     setOpen(true);
   };
   const hide = (goTo?: string) => {
-    if (goTo) window.addEventListener("popstate", () => window.location.assign(goTo), { once: true });
+    // A moment after, or the browser puts the old scroll position back over the new one
+    if (goTo) window.addEventListener("popstate", () => setTimeout(() => window.location.assign(goTo), 40), { once: true });
     history.back();
   };
 
