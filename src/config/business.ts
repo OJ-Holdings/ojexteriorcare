@@ -17,11 +17,13 @@ export const SOCIALS = [
 ];
 
 /**
- * Business listings for the schema's sameAs. Each one was opened on Dec 22, 2026 and shows our
- * name, phone and website. Yelp is left out: it blocked the check, so it isn't confirmed.
+ * Business listings for the schema's sameAs. Google, Nextdoor and BBB were opened on Dec 22, 2026
+ * and show our name, phone and website. Yelp blocks automated checks, so its link comes from a
+ * search result, which still showed an old phone number.
  */
 export const LISTINGS = [
   { label: "Google", href: "https://www.google.com/maps?cid=12482320190004739793" },
+  { label: "Yelp", href: "https://www.yelp.com/biz/oj-exterior-care-kenosha" },
   { label: "Nextdoor", href: "https://nextdoor.com/pages/oj-exterior-care-kenosha-wi/" },
   {
     label: "BBB",

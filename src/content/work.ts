@@ -1,5 +1,6 @@
-// Every before and after and every clip on the site. All are untouched photos and video from our own
-// jobs. The town is only filled in where the photo itself confirms it, so keep it that way when adding more.
+// Every before and after and every clip on the site. All are photos and video from our own
+// jobs. They're cropped, lined up and have house numbers blurred, but nothing is recolored or painted
+// out. The town is only filled in where the photo itself confirms it, so keep it that way.
 
 export type WorkKind = "house" | "driveway" | "patio" | "deck" | "walkway" | "windows";
 
@@ -26,6 +27,8 @@ export type ClipInfo = { slug: string; title: string; town?: string; alt: string
 const list: Pair[] = [
   { slug: "front", kind: "house", title: "Front of a two-story home", town: "Antioch, IL", ratio: 2 / 3, before: "cream siding between two white windows, streaked with green algae", after: "the same wall, clean", when: { day: "Oct 6", from: "1:50 PM", to: "2:52 PM" } },
   { slug: "glass", kind: "windows", title: "Office window, one pane done", town: "Union Grove, WI", ratio: 4 / 5, commercial: true, before: "two office window panes covered in white water spots", after: "the left pane clear with trees reflected in it, the right pane still spotted", when: { day: "Nov 21", from: "11:26 AM", to: "11:32 AM" } },
+  { slug: "sill", kind: "windows", title: "Window, frame and sill", town: "Round Lake Park, IL", ratio: 4 / 5, before: "home window with green growth on the sill and dirt in the frame", after: "the same window with a clean white sill and frame", when: { day: "Oct 23", from: "4:29 PM", to: "4:35 PM" } },
+  { slug: "caledonia", kind: "house", title: "Speckled siding above a roofline", town: "Caledonia, WI", ratio: 1, before: "blue siding and a white downspout speckled with dark algae", after: "the same siding and downspout, clean", when: { day: "Jul 28", from: "12:36 PM", to: "3:01 PM" } },
   { slug: "curve", kind: "walkway", title: "Curved front walk", town: "Kenosha, WI", ratio: 4 / 5, before: "front walk stained nearly black", after: "the same walk, bright and even", when: { day: "Apr 17", from: "3:33 PM", to: "5:50 PM" } },
   { slug: "townhome", kind: "house", title: "Townhome entry", town: "Antioch, IL", ratio: 1, before: "gray siding with dark streaks around the front door", after: "the same entry, clean", when: { day: "Jun 3", from: "4:34 PM", to: "6:51 PM" } },
   { slug: "siding-meter", kind: "house", title: "Algae on vinyl siding", town: "Salem Lakes, WI", ratio: 1, before: "gray siding covered in green algae around the electric meter", after: "the same siding, clean", when: { day: "Sep 16", from: "1:09 PM", to: "3:52 PM" } },
@@ -63,7 +66,7 @@ export const KIND_LABEL: Record<WorkKind, string> = {
   windows: "Windows",
 };
 
-export type ClipName = "house-rinse" | "window-high" | "office-glass" | "driveway-cleaner" | "deck-wash" | "storefront" | "steps" | "oak-creek" | "racine" | "inside" | "pole-house" | "brush" | "stripe" | "stripe-scrub";
+export type ClipName = "house-rinse" | "window-high" | "office-glass" | "driveway-cleaner" | "deck-wash" | "storefront" | "steps" | "oak-creek" | "racine" | "inside" | "pole-house" | "brush" | "stripe" | "stripe-scrub" | "grafton";
 export const CLIPS: Record<ClipName, ClipInfo> = {
   "house-rinse": { slug: "house-rinse", title: "Rinsing siding", town: "Kenosha", alt: "One of us rinsing gray siding from the ground" },
   "window-high": { slug: "window-high", title: "Second-story windows, from the ground", town: "Pleasant Prairie", alt: "A long pole brushing a second-story window" },
@@ -78,5 +81,6 @@ export const CLIPS: Record<ClipName, ClipInfo> = {
   "pole-house": { slug: "pole-house", title: "Second-story windows, no ladder", town: "Kenosha", alt: "Oscar in an orange shirt reaching a second-story window with a long pole on a sunny day" },
   brush: { slug: "brush", title: "Brushing a porch window", town: "Round Lake Park", alt: "A green brush sweeping across a window with water running down the glass" },
   stripe: { slug: "stripe", title: "Clean stripe in a driveway", alt: "A round surface cleaner leaving a pale clean stripe through dark concrete" },
+  grafton: { slug: "grafton", title: "One pass across a patio", town: "Grafton", alt: "A round surface cleaner leaving a pale clean strip across a dark, wet patio" },
   "stripe-scrub": { slug: "stripe-scrub", title: "Clean stripe, frame by frame", alt: "A round surface cleaner leaving a pale clean stripe through dark concrete" },
 };

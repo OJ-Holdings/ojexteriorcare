@@ -1,6 +1,12 @@
 import type { Faq } from "./services";
 import type { ClipName } from "./work";
 
+/** A job we can prove was in this area: the original photo or video carries the town. */
+export type Nearby =
+  | { pair: string; text: string }
+  | { clip: ClipName; text: string }
+  | { photo: string; ratio: number; alt: string; town: string; text: string };
+
 export type CityContent = {
   path: string;
   city: string;
@@ -13,6 +19,8 @@ export type CityContent = {
   homes: { title: string; text: string }[];
   workTitle: string;
   workIntro: string;
+  /** Only jobs from this area. Leave it empty rather than stretch it. */
+  nearby: Nearby[];
   pairs: string[];
   clips: ClipName[];
   /** Service page paths in the order people here ask for them, with a line about this area */
@@ -39,6 +47,11 @@ export const CITIES: CityContent[] = [
     ],
     workTitle: "Jobs like yours",
     workIntro: "The siding clip at the top is from Oak Creek. These are from our other jobs, each marked with its town.",
+    nearby: [
+      { clip: "oak-creek", text: "Algae coming off tan siding in Oak Creek, in August." },
+      { photo: "oak-creek-front-window", ratio: 4 / 3, town: "Oak Creek", alt: "Large front window in Oak Creek reflecting trees and the street", text: "The front window at the same place. Those trees are a reflection." },
+      { clip: "grafton", text: "A patio up in Grafton, in June. The pale strip is one pass." },
+    ],
     pairs: ["front", "walk-brick", "siding-roofline"],
     clips: ["steps", "storefront"],
     services: [
@@ -79,6 +92,7 @@ export const CITIES: CityContent[] = [
     ],
     workTitle: "Same kind of houses, same kind of dirt",
     workIntro: "All ours, all real, each one marked with the town it's in.",
+    nearby: [],
     pairs: ["deck-il", "driveway-oil", "siding-meter"],
     clips: ["window-high", "driveway-cleaner"],
     services: [
@@ -118,6 +132,13 @@ export const CITIES: CityContent[] = [
     ],
     workTitle: "Kenosha before and afters",
     workIntro: "Every one of these is in Kenosha. Drag the handle.",
+    nearby: [
+      { pair: "patio-aggregate", text: "Pebbled patio, about half an hour between the two photos." },
+      { pair: "curve", text: "A front walk that had gone nearly black." },
+      { clip: "pole-house", text: "Oscar on second-story glass, feet on the ground." },
+      { pair: "deck-kenosha", text: "Deck boards, rails and steps in one morning." },
+      { photo: "somers-house", ratio: 4 / 5, town: "Somers", alt: "Green-sided house in Somers with white shutters and a planting bed", text: "A house we finished up in Somers, in May." },
+    ],
     pairs: ["walk-ac", "deck-kenosha", "deck-steps"],
     clips: ["house-rinse", "driveway-cleaner"],
     services: [
@@ -156,6 +177,12 @@ export const CITIES: CityContent[] = [
     ],
     workTitle: "Work in Racine County and next door",
     workIntro: "The office glass is in Union Grove. The rest are from Kenosha County, one town over.",
+    nearby: [
+      { pair: "caledonia", text: "Look at the downspout. Same afternoon, in July." },
+      { clip: "racine", text: "White siding in the city of Racine, rinsed top to bottom." },
+      { pair: "glass", text: "Office glass in Union Grove, six minutes apart." },
+      { photo: "caledonia-house", ratio: 4 / 5, town: "Caledonia", alt: "Blue house in Caledonia with a round window and an arched window", text: "The rest of that Caledonia house." },
+    ],
     pairs: ["glass", "shed-prairie", "walk-side"],
     clips: ["office-glass", "house-rinse"],
     services: [
@@ -188,11 +215,18 @@ export const CITIES: CityContent[] = [
     homesIntro: "Same lake, same weather, a few differences.",
     homes: [
       { title: "Shady lots", text: "Big trees keep roofs, siding and decks damp. Algae shows up on the shaded side and spreads from there." },
-      { title: "White two-story homes", text: "On white siding the green stands out from the street. We cleaned the one below in Antioch." },
+      { title: "Light two-story siding", text: "On cream or white siding the green shows from the street. The two photos below, from Antioch, were taken about an hour apart." },
       { title: "Older concrete", text: "Walks and patios that look gray for good usually aren't. Let the cleaner soak in and the color comes back." },
     ],
     workTitle: "Northern Illinois before and afters",
     workIntro: "Both of these are in northern Illinois.",
+    nearby: [
+      { pair: "front", text: "Two-story front in Antioch, about an hour between photos." },
+      { pair: "townhome", text: "A townhome entry, also in Antioch." },
+      { pair: "sill", text: "Glass, frame and sill in Round Lake Park." },
+      { pair: "patio-antioch", text: "An Antioch patio, back in March." },
+      { photo: "round-lake-sign", ratio: 4 / 5, town: "Round Lake Park", alt: "Jacob holding an OJ Exterior Care yard sign next to the loaded SUV", text: "Jacob at the end of a fall window job in Round Lake Park." },
+    ],
     pairs: ["front", "deck-il"],
     clips: ["window-high", "deck-wash"],
     services: [
