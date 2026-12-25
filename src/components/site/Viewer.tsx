@@ -10,7 +10,7 @@ const VIEWS = [
   { slug: "driveway-moss", tab: "Driveway", title: "Driveways", price: "Driveway", service: "Driveway Cleaning", focus: "50% 50%" },
   { slug: "patio-antioch", tab: "Patio", title: "Patios", price: "Patio", service: "Patio Cleaning", focus: "50% 60%" },
   { slug: "deck-il", tab: "Deck", title: "Decks", price: "Deck", service: "Deck Cleaning", focus: "50% 50%" },
-  { slug: "curve", tab: "Walk", title: "Walks", price: "Sidewalk and walkway", service: "Sidewalk Cleaning", focus: "50% 60%" },
+  { slug: "curve", tab: "Walkway", title: "Walkways", price: "Sidewalk and walkway", service: "Sidewalk Cleaning", focus: "50% 60%" },
 ];
 
 /** One window, five jobs (glass has its own two sections above). Pick what yours looks like and it goes on the quote. */
@@ -66,6 +66,11 @@ const Viewer = () => {
               "Mine looks like that"
             )}
           </button>
+          {price.href && (
+            <a className="more" href={price.href}>
+              More about {view.title.toLowerCase()}
+            </a>
+          )}
         </div>
       </div>
     </>

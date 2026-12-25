@@ -15,7 +15,7 @@ export const Time = ({ at }: { at: string }) => {
   );
 };
 
-type SashProps = { pair: Pair; sizes?: string; priority?: boolean; /** width / height of the glass, when it shouldn't follow the photo */ shape?: number; focus?: string };
+type SashProps = { pair: Pair; sizes?: string; priority?: boolean; /** width / height of the glass, when it shouldn’t follow the photo */ shape?: number; focus?: string };
 
 /**
  * One before and after as a window you slide up. The two camera times are the buttons on the sill.
@@ -25,6 +25,7 @@ const Sash = ({ pair: p, sizes = "(min-width: 1024px) 620px, 66vw", priority, sh
   const [rail, setRail] = useState(p.rest ?? 52); // how far down the rail sits, in %
   const glass = useRef<HTMLDivElement>(null);
   const holding = useRef(false);
+  const times = p.when ?? p.days;
 
   if (p.sideBySide) {
     return (
@@ -95,13 +96,13 @@ const Sash = ({ pair: p, sizes = "(min-width: 1024px) 620px, 66vw", priority, sh
           </div>
         </div>
       </div>
-      {p.when ? (
+      {times ? (
         <div className="sill deep times">
           <button type="button" aria-pressed={rail > 95} onClick={() => setRail(100)}>
-            Before <Time at={p.when.from} />
+            {p.beforeLabel ? "Soaking" : "Before"} {p.when ? <Time at={times.from} /> : <b>{times.from}</b>}
           </button>
           <button type="button" aria-pressed={rail < 5} onClick={() => setRail(0)}>
-            After <Time at={p.when.to} />
+            After {p.when ? <Time at={times.to} /> : <b>{times.to}</b>}
           </button>
         </div>
       ) : (

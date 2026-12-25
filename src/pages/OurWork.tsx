@@ -41,7 +41,7 @@ const OurWork = () => {
 
   return (
     <Page current="/our-work">
-      <section className="intro">
+      <section className="intro slim">
         <div className="wrap">
           <h1>Before and after, on real jobs</h1>
           <p className="lede">Our photos, from our jobs in Wisconsin and northern Illinois. The times are from the camera. Pick a job, then slide the window up.</p>
@@ -56,7 +56,6 @@ const OurWork = () => {
               {f === "all" ? "Everything" : f === "house" ? "Houses" : KIND_LABEL[f]}
             </button>
           ))}
-          <a href="/commercial">Offices and shops &rsaquo;</a>
         </div>
         <div className="work">
           <ul className="jobs">
@@ -68,10 +67,10 @@ const OurWork = () => {
                     <strong>{p.title}</strong>
                     <span>{p.town}</span>
                   </span>
-                  {p.when && (
+                  {(p.when ?? p.days) && (
                     <span className="job-when">
-                      {p.when.from}
-                      <em>{p.when.to}</em>
+                      {(p.when ?? p.days)!.from}
+                      <em>{(p.when ?? p.days)!.to}</em>
                     </span>
                   )}
                 </button>
@@ -83,6 +82,11 @@ const OurWork = () => {
                 )}
               </li>
             ))}
+            <li>
+              <a className="more" href="/commercial">
+                Offices and shops are on the commercial page
+              </a>
+            </li>
           </ul>
           <div className="work-window">
             <Sash key={open} pair={pair(open)} sizes={SIZES} priority={open === FIRST} />

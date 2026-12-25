@@ -9,7 +9,7 @@ const NotFound = () => (
       <div className="wrap intro-grid">
         <div>
           <h1>Nothing here but clean glass</h1>
-          <p className="lede">There's no page at this address. Try one of these, or just call us.</p>
+          <p className="lede">There’s no page at this address. Try one of these, or just call us.</p>
           <ul className="links">
             {[{ label: "Home", href: "/" }, { label: "Our work", href: "/our-work" }, { label: "Commercial", href: "/commercial" }, ...SERVICE_PAGES].map((l) => (
               <li key={l.href}>

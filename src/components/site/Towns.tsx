@@ -1,6 +1,9 @@
 import { AREAS, CITY_PAGES } from "@/config/business";
+import { useClientValue } from "@/hooks/use-client-value";
 
-const Towns = () => (
+const Towns = () => {
+  const wide = useClientValue(() => window.matchMedia("(min-width: 1024px)").matches, false); // there’s room to show the list
+  return (
   <div>
     <h2>Where we wash</h2>
     <ul className="links">
@@ -10,7 +13,7 @@ const Towns = () => (
         </li>
       ))}
     </ul>
-    <details>
+    <details open={wide}>
       <summary>Towns we go to</summary>
       <div>
         {AREAS.map((a) => (
@@ -18,10 +21,11 @@ const Towns = () => (
             <b>{a.name}.</b> {a.towns.join(", ")}.
           </p>
         ))}
-        <p>Don't see yours? Ask anyway.</p>
+        <p>Don’t see yours? Ask anyway.</p>
       </div>
     </details>
   </div>
-);
+  );
+};
 
 export default Towns;

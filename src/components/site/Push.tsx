@@ -3,7 +3,7 @@ import { CLIPS } from "@/content/work";
 import { allowsVideo, clipUrl } from "./media";
 
 /** The surface cleaner moves as you scroll: the page holds still for a moment and lets go when the pass is done. */
-const Push = ({ children }: { children: ReactNode }) => {
+const Push = ({ title, children }: { title: string; children: ReactNode }) => {
   const section = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [pin, setPin] = useState(false);
@@ -60,7 +60,13 @@ const Push = ({ children }: { children: ReactNode }) => {
   return (
     <section className="push" ref={section} data-pin={pin}>
       <div className="push-hold wrap">
-        <div>{children}</div>
+        <div>
+          <h2>
+            {pin && "Scroll. "}
+            {title}
+          </h2>
+          {children}
+        </div>
         <div>
           <div className="win">
             <div className="pane">

@@ -6,10 +6,10 @@ import Quote from "@/components/site/Quote";
 import Reviews from "@/components/site/Reviews";
 
 const PROMISES = [
-  { t: "We show up", d: "When we give you a day and a time, that's when we're there." },
-  { t: "We make it right", d: "If something isn't right, tell us and we fix it. No runaround and no excuses." },
+  { t: "We show up", d: "When we give you a day and a time, that’s when we’re there." },
+  { t: "We make it right", d: "If something isn’t right, tell us and we fix it. No runaround and no excuses." },
   { t: "We quote it once", d: "Quotes are free, and we never charge more than we quote." },
-  { t: "We're insured", d: "$1M in general liability. Ask and we'll send the certificate." },
+  { t: "We’re insured", d: "$1M in general liability. Ask and we’ll send the certificate." },
 ];
 
 const About = () => (
@@ -18,7 +18,7 @@ const About = () => (
       <div className="wrap intro-grid">
         <div>
           <h1>Two guys from Kenosha with a pressure washer</h1>
-          <p className="lede">We're Oscar and Jacob. We own OJ Exterior Care, and we're the ones who answer when you call.</p>
+          <p className="lede">We’re Oscar and Jacob. We own OJ Exterior Care, and we’re the ones who answer when you call.</p>
           <Stars />
           <Acts />
         </div>

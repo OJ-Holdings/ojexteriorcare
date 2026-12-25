@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GOOGLE_REVIEWS_URL, REVIEWS, type ReviewKind } from "@/content/reviews";
 import { Stars } from "./Acts";
 
-const FIRST: Record<ReviewKind, string[]> = { windows: ["Katherine Smith"], house: ["Karla Piehl", "Richard Green"], concrete: ["Andrew Capobianco"], any: ["Chris Honey"] };
+const FIRST: Record<ReviewKind, string[]> = { windows: ["Katherine Smith", "Richard Green"], house: ["Karla Piehl", "Richard Green"], concrete: ["Andrew Capobianco"], any: ["Dave", "Richard Green"] };
 
 /** One review at a time, big and whole. Starts with one about this kind of job. */
 const Reviews = ({ kind = "windows" }: { kind?: ReviewKind }) => {
@@ -29,11 +29,11 @@ const Reviews = ({ kind = "windows" }: { kind?: ReviewKind }) => {
       <div aria-live="polite">
         {list.map((r, i) => (
           <figure key={r.name} hidden={i !== n}>
-            <blockquote data-long={r.text.length > 210}>&ldquo;{r.text}&rdquo;</blockquote>
+            <blockquote data-long={r.text.length > 200}>&ldquo;{r.text}&rdquo;</blockquote>
             <figcaption>
               <b>{r.name}</b>
               <span>
-                {n + 1} of {list.length} here. <a href={GOOGLE_REVIEWS_URL}>All of them on Google</a>
+                {n + 1} of {list.length} here. <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer">All of them on Google</a>
               </span>
             </figcaption>
           </figure>

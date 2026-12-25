@@ -16,7 +16,7 @@ import { HOME_FAQS } from "@/content/services";
 import { OFFICE_MORNING } from "@/content/work";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
 
-const BUSINESS_FACTS = ["Before you open, in the evening, or on a day you're closed", "One time, monthly or quarterly, with no long-term contract", "$1M general liability, and we'll send the certificate", "Second-story glass from the ground, with a pole"];
+const BUSINESS_FACTS = ["Before you open, in the evening, or on a day you’re closed", "One time, monthly or quarterly, with no long-term contract", "$1M general liability, and we’ll send the certificate", "Second-story glass from the ground, with a pole"];
 
 const Index = () => {
   const phase = useSeasonPhase();
@@ -27,7 +27,7 @@ const Index = () => {
           <div className="win">
             <div className="pane">
               <Film name="inside" priority hold={2500} />
-              <p className="tape">That's Jacob, washing this window.</p>
+              <p className="tape">That’s Jacob, washing this window.</p>
             </div>
           </div>
         </div>
@@ -50,7 +50,7 @@ const Index = () => {
       <section className="part turn wrap" aria-labelledby="turn-h">
         <div className="turn-head">
           <h2 id="turn-h">Your turn.</h2>
-          <p className="say">Drag across the glass. It's a squeegee.</p>
+          <p className="say">Drag across the glass. It’s a squeegee.</p>
         </div>
         <div className="turn-glass">
           <Squeegee />
@@ -79,7 +79,7 @@ const Index = () => {
           <div className="sill" aria-hidden />
         </div>
         <div className="film-words">
-          <h2 id="film-h">That was one pane. We'll get the rest.</h2>
+          <h2 id="film-h">That was one pane. We’ll get the rest.</h2>
           <p className="say">Second-story windows from the ground, with a pole. Insides and screens too, if you ask.</p>
           <a className="more" href="/services/window-cleaning">
             More about window cleaning
@@ -109,7 +109,7 @@ const Index = () => {
           <div className="sill" aria-hidden />
         </div>
         <div>
-          <h2 id="us-h">It's Oscar and Jacob.</h2>
+          <h2 id="us-h">It’s Oscar and Jacob.</h2>
           <p className="say">The O and the J. We both grew up around Kenosha, and we started this in 2025. When you call or text, one of us answers.</p>
           <a className="more" href="/about">
             More about us

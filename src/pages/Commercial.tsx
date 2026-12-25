@@ -17,7 +17,7 @@ const SERVICES = [
   { t: "Entryways and awnings", d: "The spot every customer walks through. We need an outdoor spigot on site." },
   { t: "Sidewalks and walkways", d: "Dirt, algae and stains off the approach, done around your open hours." },
 ];
-const FACTS = ["$1M general liability. We send the certificate when you ask.", "Early morning, evening or a day you're closed. You pick.", "One time, monthly or quarterly, with no long-term contract.", "You deal with Oscar and Jacob, not a call center."];
+const FACTS = ["$1M general liability. We send the certificate when you ask.", "Early morning, evening or a day you’re closed. You pick.", "One time, monthly or quarterly, with no long-term contract.", "You deal with Oscar and Jacob, not a call center."];
 
 const Commercial = () => {
   const phase = useSeasonPhase();
@@ -27,7 +27,7 @@ const Commercial = () => {
       <div className="wrap intro-grid">
         <div>
           <h1>Commercial window and storefront cleaning</h1>
-          <p className="lede">For shops, offices and small buildings in southeast Wisconsin and northern Illinois. Insured. We work around your hours, so your customers only see the result.</p>
+          <p className="lede">For shops, offices and small buildings in Kenosha, Racine, Milwaukee and Waukesha counties, and in northern Illinois. Insured. We work around your hours, so your customers only see the result.</p>
           <Stars />
           <Acts label="Get a price" />
         </div>
@@ -43,7 +43,7 @@ const Commercial = () => {
       </div>
     </section>
 
-    <section className="part duo wrap">
+    <section className="part duo even wrap">
       <div>
         <h2>What we do for businesses</h2>
         <ul className="lines">
@@ -58,13 +58,13 @@ const Commercial = () => {
       <div>
         <h2>Easy to deal with</h2>
         <ul className="facts day-facts">
-          {FACTS.map((f) => (
+          {[...FACTS, ...(phase === "winter" ? ["We’re off for the winter and start back up in spring 2027. You can book that now."] : [])].map((f) => (
             <li key={f}>
               <Check size={20} strokeWidth={3} aria-hidden /> {f}
             </li>
           ))}
         </ul>
-        <p className="say">Tell us about the property and we'll look at it or talk it through. You get a price for that building, not a rate card.</p>
+        <p className="say">Tell us about the property and we’ll look at it or talk it through. You get a price for that building, not a rate card.</p>
       </div>
     </section>
 
@@ -94,15 +94,15 @@ const Commercial = () => {
       <Sash pair={pair("glass")} />
       <div>
         <h2>Same office, six minutes apart</h2>
-        <p className="say">The left pane is done. The right one hadn't been touched yet, so you can see exactly what came off.</p>
+        <p className="say">The left pane is done. The right one hadn’t been touched yet, so you can see exactly what came off.</p>
         <h3 className="gap">How high we go</h3>
-        <p className="say">We reach second-story glass from the ground with a pole, so there's no lift parked in front of your door. For a third floor we look first, then tell you yes or no. We're not a high-rise company.</p>
+        <p className="say">We reach second-story glass from the ground with a pole, so there’s no lift parked in front of your door. For a third floor we look first, then tell you yes or no. We’re not a high-rise company.</p>
       </div>
     </section>
 
     <section className="part wrap" aria-labelledby="more-h">
       <h2 id="more-h">Storefronts and second stories</h2>
-      <ul className="strip" style={{ "--n": 4 } as React.CSSProperties} tabIndex={0} aria-label="Photos and clips from commercial jobs">
+      <ul className="strip" style={{ "--n": 4 } as React.CSSProperties} tabIndex={0} aria-label="Storefronts and second-story windows, photos and clips">
         <li>
           <div className="win">
             <div className="pane">
@@ -140,14 +140,14 @@ const Commercial = () => {
             </div>
           </div>
           <p className="cap">
-            <b>Second story, from the ground</b>Pleasant Prairie
+            <b>Second story on a house, from the ground</b>Pleasant Prairie
           </p>
         </li>
       </ul>
     </section>
 
     <Quote business />
-    <Reviews kind="windows" />
+    <Reviews kind="any" />
     <section className="part ends one wrap">
       <Faqs items={[...COMMERCIAL_FAQS, ...winterFaqs(phase).slice(0, 1)]} />
     </section>
