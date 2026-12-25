@@ -10,6 +10,8 @@ import Quote from "./site/Quote";
 import Reviews from "./site/Reviews";
 import Sash from "./site/Sash";
 
+const media = (j: Nearby | { pair: string } | { clip: string }) => ("pair" in j ? j.pair : "clip" in j ? j.clip : j.photo);
+
 /** One job from this area: a before and after, a clip or a photo, always with its town */
 const Job = ({ job }: { job: Nearby }) => {
   const town = "pair" in job ? pair(job.pair).town : "clip" in job ? CLIPS[job.clip].town : job.town;
@@ -37,6 +39,9 @@ const LocationPage = ({ path }: { path: string }) => {
   const c = city(path);
   const heroPair = "pair" in c.hero ? pair(c.hero.pair) : null;
   const heroClip = "clip" in c.hero ? CLIPS[c.hero.clip] : null;
+  const all = [...c.nearby, ...(c.elsewhere ?? [])];
+  const jobs = all.filter((j) => media(j) !== media(c.hero)); // the one at the top isn't shown twice
+  const heroText = all.find((j) => media(j) === media(c.hero))?.text;
   return (
     <Page>
       <section className="intro">
@@ -59,7 +64,10 @@ const LocationPage = ({ path }: { path: string }) => {
                 <div className="sill" aria-hidden />
               </>
             )}
-            <p className="cap">{heroPair ? `${heroPair.title}, ${heroPair.town}` : `${heroClip!.title}, ${heroClip!.town}`}</p>
+            <p className="cap">
+              <b>{(heroPair ?? heroClip)!.town}</b>
+              {heroText ?? (heroPair ?? heroClip)!.title}
+            </p>
           </div>
         </div>
       </section>
@@ -82,9 +90,9 @@ const LocationPage = ({ path }: { path: string }) => {
       <section className="part wrap" aria-labelledby="jobs-h">
         <h2 id="jobs-h">{c.workTitle}</h2>
         <p className="say">{c.workIntro}</p>
-        <ul className="cards">
-          {[...c.nearby, ...(c.elsewhere ?? [])].map((j) => (
-            <Job key={"pair" in j ? j.pair : "clip" in j ? j.clip : j.photo} job={j} />
+        <ul className={`cards ${jobs.length % 3 ? "two" : ""}`}>
+          {jobs.map((j) => (
+            <Job key={media(j)} job={j} />
           ))}
         </ul>
         <a className="more" href="/our-work">

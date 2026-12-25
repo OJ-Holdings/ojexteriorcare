@@ -225,7 +225,7 @@ body { margin: 0; background: var(--wall); color: var(--ink); font: 400 17px/1.5
 .book .pane::after { box-shadow: inset 0 2px 3px rgba(30, 48, 60, .3), inset 2px 0 3px rgba(30, 48, 60, .18), inset -1px -1px 2px rgba(30, 48, 60, .16); }
 .book .qf { --qf-accent: var(--go); --qf-ink: var(--ink); --qf-soft: var(--soft); --qf-round: 3px; --qf-pick: #f3f7f2; }
 .book .qf .qf-title { font-size: clamp(24px, 6.4vw, 30px); }
-.book-words p a { font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+.book-words p a { display: inline-block; margin: -10px -2px; padding: 10px 2px; font-weight: 700; color: var(--ink); text-underline-offset: 3px; white-space: nowrap; }
 .offer { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--ink); font-size: 18px; max-width: 46ch; }
 .offer b { display: block; font: 800 24px/1.2 var(--head); }
 .book-words .tight { display: none; }
@@ -371,7 +371,9 @@ body { margin: 0; background: var(--wall); color: var(--ink); font: 400 17px/1.5
   .film .pane { aspect-ratio: 16 / 9; max-height: none; }
   .film-words { padding: 0; }
   .film-words h2 { font-size: 50px; }
-  .film.solo { grid-template-columns: 1fr; }
+  .film.solo { grid-template-columns: minmax(0, 1000px); justify-content: center; }
+  .intro .squeegee { width: min(100%, (100svh - 340px) * .7 + 32px); min-width: 330px; margin-inline: auto; }
+  .cards.two { max-width: 980px; }
 
   .tabs { margin: 28px 0 34px; justify-content: flex-start; }
   .book-words .tight { display: block; margin-top: 16px; }
@@ -430,6 +432,9 @@ body { margin: 0; background: var(--wall); color: var(--ink); font: 400 17px/1.5
   .page .acts .btn { padding-inline: 9px; font-size: 16px; gap: 6px; }
   .top-phone a { display: none; }
   .wipe-sill { flex-wrap: wrap; }
+  .times button, .times p { flex-direction: column; gap: 2px; }
+  .page h2 { font-size: 30px; }
+  .page .intro h1 { font-size: 33px; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
