@@ -1,213 +1,157 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Phone, ShieldCheck, AppWindow, Droplets, Repeat, Quote, Clock } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import CommercialContactForm from "@/components/CommercialContactForm";
+import { Check } from "lucide-react";
+import Acts, { Stars } from "@/components/site/Acts";
+import Faqs from "@/components/site/Faqs";
+import Film from "@/components/site/Film";
+import Page from "@/components/site/Page";
+import Photo from "@/components/site/Photo";
+import Quote from "@/components/site/Quote";
+import Reviews from "@/components/site/Reviews";
+import Sash, { Time } from "@/components/site/Sash";
+import { COMMERCIAL_FAQS } from "@/content/services";
+import { OFFICE_MORNING, pair } from "@/content/work";
+import { winterFaqs } from "@/config/season";
+import { useSeasonPhase } from "@/hooks/use-season-phase";
 
-const services = [
-  {
-    icon: AppWindow,
-    title: "Storefront Window Cleaning",
-    description:
-      "Interior and exterior glass, streak-free. Our flagship commercial service, available as a one-time clean or a recurring plan.",
-    tag: "Recurring available",
-  },
-  {
-    icon: Droplets,
-    title: "Storefront & Entryway Washing",
-    description:
-      "Entryways, awnings, and small paved areas cleaned up front. Requires an accessible outdoor water spigot on site.",
-    tag: "Water access required",
-  },
-  {
-    icon: Repeat,
-    title: "Sidewalk & Walkway Cleaning",
-    description:
-      "Keep the approach to your business looking maintained year-round, scheduled around your open hours.",
-    tag: "One-time or recurring",
-  },
+const SERVICES = [
+  { t: "Window cleaning", d: "Storefront and office glass, inside and out. Once, monthly or quarterly." },
+  { t: "Entryways and awnings", d: "The spot every customer walks through. We need an outdoor spigot on site." },
+  { t: "Sidewalks and walkways", d: "Dirt, algae and stains off the approach, done around your open hours." },
 ];
-
-const trust = [
-  { icon: ShieldCheck, label: "Insured", detail: "$1M general liability. COI available on request." },
-  { icon: Clock, label: "Flexible scheduling", detail: "Early morning, evening, or closed hours. Your call." },
-  { icon: Repeat, label: "Recurring plans", detail: "Monthly or quarterly service, no long-term contract lock-in." },
-];
-
-const steps = [
-  { t: "Quick call or site visit", d: "Tell us about the property so we can scope the job accurately." },
-  { t: "Custom quote", d: "Priced on actual scope and access, not a generic rate card for commercial work." },
-  { t: "Scheduled around you", d: "We work around your business hours so cleaning never disrupts customers." },
-];
+const FACTS = ["$1M general liability. We send the certificate when you ask.", "Early morning, evening or a day you’re closed. You pick.", "One time, monthly or quarterly, with no long-term contract.", "You deal with Oscar and Jacob, not a call center."];
 
 const Commercial = () => {
+  const phase = useSeasonPhase();
   return (
-    <div className="min-h-screen bg-carbon">
-      <div className="fixed top-0 inset-x-0 z-50">
-        <Header />
+  <Page current="/commercial">
+    <section className="intro">
+      <div className="wrap intro-grid">
+        <div>
+          <h1>Commercial window and storefront cleaning</h1>
+          <p className="lede">For shops, offices and small buildings in Kenosha, Racine, Milwaukee and Waukesha counties, and in northern Illinois. Insured. We work around your hours, so your customers only see the result.</p>
+          <Stars />
+          <Acts label="Get a price" />
+        </div>
+        <div>
+          <div className="win">
+            <div className="pane square">
+              <Film name="office-glass" priority />
+            </div>
+          </div>
+          <div className="sill" aria-hidden />
+          <p className="cap">Office glass in Union Grove.</p>
+        </div>
       </div>
+    </section>
 
-      {/* Hero */}
-      <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 overflow-hidden grain">
-        <div
-          aria-hidden
-          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, hsl(var(--ember) / 0.10) 0%, transparent 65%)", filter: "blur(60px)" }}
-        />
-        <div className="container relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
-            <div className="glass rounded-full px-4 py-2 flex items-center gap-2.5 w-fit mb-8">
-              <ShieldCheck className="w-3.5 h-3.5 text-ember" strokeWidth={1.5} />
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone/90">
-                Commercial &middot; Southeast WI
-              </span>
-            </div>
-            <h1 className="font-display font-semibold text-5xl md:text-7xl leading-[1.0] tracking-[-0.04em] text-bone mb-6 max-w-4xl">
-              Storefronts that look{" "}
-              <span className="accent-serif text-ember-gradient">as sharp</span> as your business.
-            </h1>
-            <p className="text-bone-dim text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
-              Recurring window cleaning and storefront exterior care for small businesses,
-              retail, and offices, scheduled around your hours, never your customers.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="#commercial-contact"
-                className="group btn-shine bg-ember text-carbon px-8 py-4 rounded-full font-display font-semibold text-base flex items-center gap-2.5 hover:bg-ember-bright glow-ember-sm transition-colors duration-200"
-              >
-                Request a Commercial Quote
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
-              </a>
-              <a
-                href="tel:+12625153083"
-                className="glass text-bone px-8 py-4 rounded-full font-display font-medium text-base flex items-center gap-2.5 hover:border-bone/25 transition-colors duration-200"
-              >
-                <Phone className="w-4 h-4 text-ember" /> (262) 515-3083
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+    <section className="part duo even wrap">
+      <div>
+        <h2>What we do for businesses</h2>
+        <ul className="lines">
+          {SERVICES.map((s) => (
+            <li key={s.t}>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Easy to deal with</h2>
+        <ul className="facts day-facts">
+          {[...FACTS, ...(phase === "winter" ? ["We’re off for the winter and start back up in spring 2027. You can book that now."] : [])].map((f) => (
+            <li key={f}>
+              <Check size={20} strokeWidth={3} aria-hidden /> {f}
+            </li>
+          ))}
+        </ul>
+        <p className="say">Tell us about the property and we’ll look at it or talk it through. You get a price for that building, not a rate card.</p>
+      </div>
+    </section>
 
-      {/* Trust bar */}
-      <section className="py-14 md:py-20 bg-carbon-2/50">
-        <div className="container">
-          <div className="grid sm:grid-cols-3 gap-6">
-            {trust.map((t, i) => (
-              <motion.div
-                key={t.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.45 }}
-                className="surface rounded-2xl p-6 flex items-start gap-4"
-              >
-                <span className="w-10 h-10 rounded-full bg-ember/10 border border-ember/25 flex items-center justify-center shrink-0">
-                  <t.icon className="w-4.5 h-4.5 text-ember" strokeWidth={1.5} />
-                </span>
-                <div>
-                  <p className="font-display font-semibold text-base text-bone mb-1">{t.label}</p>
-                  <p className="text-sm text-bone-dim leading-relaxed">{t.detail}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="py-16 md:py-24">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12 md:mb-16 max-w-2xl"
-          >
-            <span className="eyebrow eyebrow-dim block mb-4">Commercial Services</span>
-            <h2 className="font-display font-semibold text-3xl md:text-5xl tracking-[-0.03em] text-bone">
-              Scoped to what we do{" "}
-              <span className="accent-serif text-ember-gradient">best.</span>
-            </h2>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {services.map((s, i) => (
-              <motion.div
-                key={s.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.45 }}
-                className="surface rounded-2xl p-7 lift"
-              >
-                <span className="w-11 h-11 rounded-full bg-ember/10 border border-ember/25 flex items-center justify-center mb-5">
-                  <s.icon className="w-5 h-5 text-ember" strokeWidth={1.5} />
-                </span>
-                <h3 className="font-display font-semibold text-xl text-bone mb-2.5 tracking-[-0.01em]">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-bone-dim leading-relaxed mb-4">{s.description}</p>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ember">
-                  {s.tag}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonial */}
-      <section className="py-16 md:py-24 bg-carbon-2/50">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="surface rounded-2xl max-w-3xl mx-auto p-10 md:p-14 text-center"
-          >
-            <Quote className="w-8 h-8 text-ember mx-auto mb-6" strokeWidth={1.5} />
-            <p className="font-serif text-xl md:text-2xl text-bone/90 leading-relaxed mb-6">
-              &ldquo;I haven&rsquo;t seen these windows this clean since I bought the place.&rdquo;
-            </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-bone-dim">
-              Recurring Commercial Client &middot; Kenosha, WI
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-16 md:py-24">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12 max-w-2xl"
-          >
-            <span className="eyebrow eyebrow-dim block mb-4">How It Works</span>
-            <h2 className="font-display font-semibold text-3xl md:text-5xl tracking-[-0.03em] text-bone">
-              No rate card.{" "}
-              <span className="accent-serif text-ember-gradient">A real quote.</span>
-            </h2>
-          </motion.div>
-          <div className="grid sm:grid-cols-3 gap-x-10 gap-y-8 max-w-4xl">
-            {steps.map((s, i) => (
-              <div key={s.t} className="flex gap-4">
-                <span className="font-mono text-[11px] text-ember mt-1 shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <p className="font-display font-semibold text-base text-bone mb-1.5">{s.t}</p>
-                  <p className="text-sm text-bone-dim leading-relaxed">{s.d}</p>
+    <section className="night" aria-labelledby="day-h">
+      <div className="wrap">
+        <h2 id="day-h">One Saturday in Union Grove</h2>
+        <p className="say">We were at this office by 7:43. The times are from our camera, Nov 21.</p>
+        <ol className="day" tabIndex={0} aria-label="One Saturday at an office, in photos">
+          {OFFICE_MORNING.map((m) => (
+            <li key={m.at}>
+              <p className="clock">
+                <Time at={m.at} />
+              </p>
+              <div className="win">
+                <div className="pane">
+                  <Photo name={m.photo} alt={m.alt} ratio={m.ratio} sizes="(min-width: 1024px) 400px, 70vw" />
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <p>{m.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
 
-      <CommercialContactForm />
-      <Footer />
-    </div>
+    <section className="part duo wrap">
+      <Sash pair={pair("glass")} />
+      <div>
+        <h2>Same office, six minutes apart</h2>
+        <p className="say">The left pane is done. The right one hadn’t been touched yet, so you can see exactly what came off.</p>
+        <h3 className="gap">How high we go</h3>
+        <p className="say">We reach second-story glass from the ground with a pole, so there’s no lift parked in front of your door. For a third floor we look first, then tell you yes or no. We’re not a high-rise company.</p>
+      </div>
+    </section>
+
+    <section className="part wrap" aria-labelledby="more-h">
+      <h2 id="more-h">Storefronts and second stories</h2>
+      <ul className="strip" style={{ "--n": 4 } as React.CSSProperties} tabIndex={0} aria-label="Storefronts and second-story windows, photos and clips">
+        <li>
+          <div className="win">
+            <div className="pane">
+              <Photo name="storefront-pole" alt="Oscar washing tall storefront windows with a pole" ratio={0.865} sizes="(min-width: 1024px) 290px, 60vw" />
+            </div>
+          </div>
+          <p className="cap">
+            <b>Storefront</b>Kenosha
+          </p>
+        </li>
+        <li>
+          <div className="win">
+            <div className="pane">
+              <Film name="storefront" />
+            </div>
+          </div>
+          <p className="cap">
+            <b>Same place, on video</b>Kenosha
+          </p>
+        </li>
+        <li>
+          <div className="win">
+            <div className="pane">
+              <Photo name="jacob-scrub" alt="Jacob scrubbing a storefront window" ratio={4 / 5} sizes="(min-width: 1024px) 290px, 60vw" />
+            </div>
+          </div>
+          <p className="cap">
+            <b>Scrubbing a storefront</b>
+          </p>
+        </li>
+        <li>
+          <div className="win">
+            <div className="pane">
+              <Film name="window-high" />
+            </div>
+          </div>
+          <p className="cap">
+            <b>Second story on a house, from the ground</b>Pleasant Prairie
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <Quote business />
+    <Reviews kind="any" />
+    <section className="part ends one wrap">
+      <Faqs items={[...COMMERCIAL_FAQS, ...winterFaqs(phase).slice(0, 1)]} />
+    </section>
+  </Page>
   );
 };
 

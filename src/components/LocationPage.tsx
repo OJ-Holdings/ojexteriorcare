@@ -1,163 +1,152 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Phone, MapPin, Star, Check } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import ContactForm from "@/components/ContactForm";
+import { city, type Nearby } from "@/content/cities";
+import { PRICES, SERVICES } from "@/content/services";
+import { CLIPS, pair } from "@/content/work";
+import Acts, { Stars } from "./site/Acts";
+import Faqs from "./site/Faqs";
+import Film from "./site/Film";
+import Page from "./site/Page";
+import Photo from "./site/Photo";
+import Quote from "./site/Quote";
+import Reviews from "./site/Reviews";
+import Sash from "./site/Sash";
 
-interface LocationPageProps {
-  city: string;
-  state: string;
-  headline: string;
-  subheadline: string;
-  intro: string;
-  services: string[];
-  neighborhoods?: string[];
-}
+const media = (j: Nearby | { pair: string } | { clip: string }) => ("pair" in j ? j.pair : "clip" in j ? j.clip : j.photo);
 
-const trustItems = (city: string) => [
-  "5.0 Google Rating",
-  "Fully Insured",
-  city === "Kenosha" ? "Local to Kenosha" : `Serving ${city}`,
-  "Free Quotes",
-];
-
-const LocationPage = ({
-  city,
-  state,
-  headline,
-  subheadline,
-  intro,
-  services,
-  neighborhoods = [],
-}: LocationPageProps) => {
+/** One job from this area: a before and after, a clip or a photo, always with its town */
+const Job = ({ job, deep }: { job: Nearby; /** Some windows in this row have times on the sill, so this one gets a sill as tall */ deep: boolean }) => {
+  const town = "pair" in job ? pair(job.pair).town : "clip" in job ? CLIPS[job.clip].town : job.town;
   return (
-    <div className="min-h-screen bg-carbon">
-      <div className="fixed top-0 inset-x-0 z-50">
-        <Header />
-      </div>
-
-      {/* Hero */}
-      <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 overflow-hidden grain">
-        <div
-          aria-hidden
-          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, hsl(var(--ember) / 0.10) 0%, transparent 65%)", filter: "blur(60px)" }}
-        />
-        <div className="container relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
-            <div className="glass rounded-full px-4 py-2 flex items-center gap-2.5 w-fit mb-8">
-              <MapPin className="w-3.5 h-3.5 text-ember" strokeWidth={1.5} />
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone/90">
-                {city}, {state}
-              </span>
+    <li>
+      {"pair" in job ? (
+        <Sash pair={pair(job.pair)} shape={1} sizes="(min-width: 1024px) 400px, 66vw" />
+      ) : (
+        <>
+          <div className="win">
+            <div className="pane square">{"clip" in job ? <Film name={job.clip} /> : <Photo name={job.photo} alt={job.alt} ratio={job.ratio} sizes="(min-width: 1024px) 400px, 66vw" />}</div>
+          </div>
+          {deep ? (
+            <div className="sill deep times">
+              <p>{"clip" in job ? "On video" : (job.sill ?? "After")}</p>
             </div>
-            <h1 className="font-display font-semibold text-5xl md:text-7xl leading-[1.0] tracking-[-0.04em] text-bone mb-6 max-w-4xl">
-              {headline}{" "}
-              <span className="accent-serif text-ember-gradient">{city}.</span>
-            </h1>
-            <p className="text-bone-dim text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">{subheadline}</p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="#contact"
-                className="group btn-shine bg-ember text-carbon px-8 py-4 rounded-full font-display font-semibold text-base flex items-center gap-2.5 hover:bg-ember-bright glow-ember-sm transition-colors duration-200"
-              >
-                Get a Free Quote
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
-              </a>
-              <a
-                href="tel:+12625153083"
-                className="glass text-bone px-8 py-4 rounded-full font-display font-medium text-base flex items-center gap-2.5 hover:border-bone/25 transition-colors duration-200"
-              >
-                <Phone className="w-4 h-4 text-ember" /> (262) 515-3083
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+          ) : (
+            <div className="sill" aria-hidden />
+          )}
+        </>
+      )}
+      <p className="cap">
+        <b>{town}</b>
+        {job.text}
+      </p>
+    </li>
+  );
+};
 
-      {/* Trust strip */}
-      <div className="bg-carbon-2 border-y border-bone/10">
-        <div className="container py-4 flex flex-wrap justify-center gap-x-10 gap-y-2">
-          {trustItems(city).map((t) => (
-            <span key={t} className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-bone/70">
-              <span className="text-ember" aria-hidden>✦</span> {t}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* About + services */}
-      <section className="py-16 md:py-24 bg-carbon-2/50">
-        <div className="container">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-              <span className="eyebrow block mb-5">
-                Professional Exterior Cleaning in {city}
-              </span>
-              <p className="font-serif text-xl md:text-2xl text-bone/85 leading-relaxed mb-8">{intro}</p>
-              {neighborhoods.length > 0 && (
-                <>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone-dim mb-4">
-                    Areas we serve in {city}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {neighborhoods.map((n) => (
-                      <span key={n} className="glass rounded-full px-3.5 py-1.5 font-mono text-[11px] text-bone/80">
-                        {n}
-                      </span>
-                    ))}
+const LocationPage = ({ path }: { path: string }) => {
+  const c = city(path);
+  const heroPair = "pair" in c.hero ? pair(c.hero.pair) : null;
+  const heroClip = "clip" in c.hero ? CLIPS[c.hero.clip] : null;
+  const all = [...c.nearby, ...(c.elsewhere ?? [])];
+  const jobs = all.filter((j) => media(j) !== media(c.hero)); // the one at the top isn’t shown twice
+  const heroText = all.find((j) => media(j) === media(c.hero))?.text;
+  return (
+    <Page>
+      <section className="intro">
+        <div className="wrap intro-grid">
+          <div>
+            <h1>{c.h1}</h1>
+            <p className="lede">{c.lede}</p>
+            <Stars />
+            <Acts />
+          </div>
+          <div>
+            {heroPair && <Sash pair={heroPair} shape={1} sizes="(min-width: 1024px) 540px, 66vw" priority />}
+            {heroClip && (
+              <>
+                <div className="win">
+                  <div className="pane square">
+                    <Film name={(c.hero as { clip: keyof typeof CLIPS }).clip} priority />
                   </div>
-                </>
-              )}
-            </motion.div>
-
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1, duration: 0.5 }}>
-              <span className="eyebrow block mb-5">Services Available in {city}</span>
-              <ul className="border-t border-bone/10">
-                {services.map((s, i) => (
-                  <li key={s} className="flex items-center gap-4 py-3.5 border-b border-bone/10">
-                    <span className="font-mono text-[10px] text-bone-dim tabular-nums shrink-0">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-display font-medium text-lg text-bone flex-1">{s}</span>
-                    <Check className="w-4 h-4 text-leaf shrink-0" />
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+                </div>
+                <div className="sill" aria-hidden />
+              </>
+            )}
+            <p className="cap">
+              <b>{(heroPair ?? heroClip)!.town}</b>
+              {heroText ?? (heroPair ?? heroClip)!.title}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Social proof */}
-      <section className="py-16 md:py-24">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <div className="flex justify-center gap-1 mb-6" aria-label="5 star review">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-ember text-ember" />
-              ))}
-            </div>
-            <blockquote className="font-serif text-2xl md:text-3xl text-bone/90 leading-relaxed mb-6">
-              &ldquo;I highly recommend OJ Exterior Care. They did an extraordinary job
-              on my back patio and my side walkway. These are hard working young men
-              and they deliver a quality product at a reasonable price.&rdquo;
-            </blockquote>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-bone-dim">
-              Andrew Capobianco, Google review
-            </p>
-          </motion.div>
+      <section className="part duo wrap">
+        <div>
+          <h2>{c.homesTitle}</h2>
+          <p className="say">{c.homesIntro}</p>
+        </div>
+        <ul className="lines">
+          {c.homes.map((h) => (
+            <li key={h.title}>
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="part wrap row-part" aria-labelledby="jobs-h">
+        <h2 id="jobs-h">{c.workTitle}</h2>
+        <p className="say">{c.workIntro}</p>
+        <ul className={`cards ${jobs.length === 4 ? "four" : jobs.length % 3 ? "two" : ""}`}>
+          {jobs.map((j) => (
+            <Job key={media(j)} job={j} deep={jobs.some((x) => "pair" in x)} />
+          ))}
+        </ul>
+        <a className="more" href="/our-work">
+          See every before and after
+        </a>
+      </section>
+
+      <section className="part duo even wrap">
+        <div>
+          <h2>Services and prices</h2>
+          <ul className="lines">
+            {c.services.map((s) => {
+              const info = SERVICES.find((x) => x.path === s.path)!;
+              return (
+                <li key={s.path}>
+                  <a href={s.path}>
+                    <span>
+                      <h3>{info.name}</h3>
+                      <p>{s.note}</p>
+                    </span>
+                    <b>{PRICES.find((p) => p.name === info.priceRow)!.price}</b>
+                    <span aria-hidden>&rsaquo;</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="note">$150 minimum per visit. The quote is free.</p>
+        </div>
+        <div>
+          <h2>{c.areasTitle}</h2>
+          <ul className="lines">
+            {c.areas.map((a) => (
+              <li key={a.name}>
+                <h3>{a.name}</h3>
+                <p>{a.places}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <ContactForm />
-      <Footer />
-    </div>
+      <Reviews kind={c.review} />
+      <Quote />
+      <section className="part ends one wrap">
+        <Faqs items={c.faqs} title={`${c.city} questions`} />
+      </section>
+    </Page>
   );
 };
 

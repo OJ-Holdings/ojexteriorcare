@@ -19,7 +19,9 @@ export function usePrerenderedForm(
     const ticked: Record<string, boolean> = {};
     for (const el of Array.from(form.current?.elements ?? [])) {
       if (el instanceof HTMLInputElement && el.type === "checkbox") ticked[el.name] = el.checked;
-      else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {
+      else if (el instanceof HTMLInputElement && el.type === "radio") {
+        if (el.checked) typed[el.name] = el.value;
+      } else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {
         if (el.value) typed[el.name] = el.value;
       }
     }

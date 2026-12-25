@@ -1,212 +1,128 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Phone, MessageCircle } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
+import Film from "@/components/site/Film";
+import Page from "@/components/site/Page";
+import { photoThumb } from "@/components/site/media";
+import Quote from "@/components/site/Quote";
+import Reviews from "@/components/site/Reviews";
+import Sash from "@/components/site/Sash";
+import Acts from "@/components/site/Acts";
+import { CLIPS, KIND_LABEL, pair, PAIRS, type ClipName, type WorkKind } from "@/content/work";
 
-import patioBefore from "@/assets/work/patio-before.webp";
-import patioAfter from "@/assets/work/patio-after.webp";
-import oilBefore from "@/assets/work/oil-before.webp";
-import oilAfter from "@/assets/work/oil-after.webp";
-import deckBefore from "@/assets/work/deck-before.webp";
-import deckAfter from "@/assets/work/deck-after.webp";
-import drivewayWalkway from "@/assets/work/driveway-walkway-before-after.webp";
-import exposedAggregate from "@/assets/work/exposed-aggregate-before-after.webp";
-import drivewaySpots from "@/assets/work/driveway-spots-before-after.webp";
-import windowCleaning from "@/assets/work/window-cleaning.webp";
-
-type Project = {
-  label: string;
-  before?: string;
-  after?: string;
-  full?: string;
-  location: string;
-};
-
-const projects: Project[] = [
-  {
-    label: "Driveway and Walkway Cleaning",
-    full: drivewayWalkway,
-    location: "Kenosha, WI",
-  },
-  {
-    label: "Exposed Aggregate Patio Cleaning",
-    full: exposedAggregate,
-    location: "Kenosha Area",
-  },
-  {
-    label: "Driveway Spot Removal",
-    full: drivewaySpots,
-    location: "Southeast Wisconsin",
-  },
-  { label: "Patio Restoration", before: patioBefore, after: patioAfter, location: "Kenosha, WI" },
-  { label: "Oil Stain Removal", before: oilBefore, after: oilAfter, location: "Kenosha, WI" },
-  { label: "Window Cleaning", full: windowCleaning, location: "Kenosha Area" },
-  { label: "Deck Cleaning", before: deckBefore, after: deckAfter, location: "Kenosha, WI" },
-];
+type Filter = "all" | WorkKind;
+const FILTERS: Filter[] = ["all", "house", "windows", "driveway", "patio", "deck", "walkway"];
+const FIRST = PAIRS[0].slug;
+/** The list and the big window share this, so the hidden one never downloads a second size */
+const SIZES = "(min-width: 1024px) 520px, 66vw";
+const REEL: ClipName[] = ["pole-house", "grafton", "brush", "deck-wash"];
 
 const OurWork = () => {
-  return (
-    <div className="min-h-screen bg-carbon">
-      <div className="fixed top-0 inset-x-0 z-50">
-        <Header />
-      </div>
+  const [filter, setFilter] = useState<Filter>("all");
+  const [open, setOpen] = useState(FIRST);
+  const [shut, setShut] = useState(false);
+  const shown = filter === "all" ? PAIRS : PAIRS.filter((p) => p.kind === filter);
 
-      {/* Hero */}
-      <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 overflow-hidden grain">
-        <div
-          aria-hidden
-          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, hsl(var(--ember) / 0.10) 0%, transparent 65%)", filter: "blur(60px)" }}
-        />
-        <div className="container relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="glass rounded-full px-4 py-2 flex items-center gap-2.5 w-fit mb-8">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone/90">
-                The Portfolio, 2025/26
-              </span>
-            </div>
-            <h1 className="font-display font-semibold text-5xl md:text-7xl leading-[1.0] tracking-[-0.04em] text-bone mb-6 max-w-4xl">
-              Real homes. Real{" "}
-              <span className="accent-serif text-ember-gradient">transformations.</span>
-            </h1>
-            <p className="text-bone-dim text-lg md:text-xl max-w-2xl leading-relaxed">
-              Browse before-and-after results from driveways, patios, windows, and
-              more across southeast Wisconsin and northern Illinois.
-            </p>
-          </motion.div>
+  const pick = (f: Filter) => {
+    setFilter(f);
+    setShut(false);
+    setOpen((f === "all" ? PAIRS : PAIRS.filter((p) => p.kind === f))[0].slug);
+  };
+
+  /** Opening one closes the one above it, so hold the tapped row still under the finger */
+  const show = (slug: string, e: MouseEvent<HTMLButtonElement>) => {
+    const row = e.currentTarget;
+    const top = row.getBoundingClientRect().top;
+    flushSync(() => {
+      setShut(slug === open && !shut);
+      setOpen(slug);
+    });
+    window.scrollBy({ top: row.getBoundingClientRect().top - top, behavior: "instant" });
+  };
+
+  return (
+    <Page current="/our-work">
+      <section className="intro slim">
+        <div className="wrap">
+          <h1>Before and after, on real jobs</h1>
+          <p className="lede">Our photos, from our jobs in Wisconsin and northern Illinois. The times are from the camera. Pick a job, then slide the window up.</p>
+          <Acts />
         </div>
       </section>
 
-      {/* Gallery */}
-      <section className="py-16 md:py-24 bg-carbon-2/50">
-        <div className="container">
-          <div className="grid md:grid-cols-2 gap-10 md:gap-x-10 md:gap-y-14">
-            {projects.map((p, i) => (
-              <motion.figure
-                key={p.label}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: (i % 2) * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="group"
-              >
-                <div className="frame bg-carbon-2 lift">
-                  {p.full ? (
-                    <div className="relative overflow-hidden aspect-[16/10]">
-                      <img
-                        src={p.full}
-                        alt={p.label}
-                        width={1600}
-                        height={1000}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                      />
-                      {p.label !== "Window Cleaning" && (
-                        <span className="absolute top-3 left-1/2 -translate-x-1/2 bg-carbon/80 backdrop-blur-sm text-bone font-mono text-[9px] uppercase tracking-[0.2em] px-3 py-1.5 rounded-full">
-                          Before / After
-                        </span>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="relative grid grid-cols-2">
-                      <div className="relative overflow-hidden aspect-[4/3]">
-                        <img
-                          src={p.before}
-                          alt={`${p.label} before`}
-                          width={800}
-                          height={600}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                        />
-                        <span className="absolute top-3 left-3 bg-carbon/80 backdrop-blur-sm text-bone font-mono text-[9px] uppercase tracking-[0.2em] px-3 py-1.5 rounded-full">
-                          Before
-                        </span>
-                      </div>
-                      <div className="relative overflow-hidden aspect-[4/3]">
-                        <img
-                          src={p.after}
-                          alt={`${p.label} after`}
-                          width={800}
-                          height={600}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                        />
-                        <span className="absolute top-3 right-3 bg-leaf text-carbon font-mono font-semibold text-[9px] uppercase tracking-[0.2em] px-3 py-1.5 rounded-full">
-                          After
-                        </span>
-                      </div>
-                      <div
-                        aria-hidden
-                        className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[2px] bg-ember z-10"
-                      />
-                    </div>
+      <section className="wrap" aria-label="Jobs">
+        <div className="chips" role="group" aria-label="Show">
+          {FILTERS.map((f) => (
+            <button key={f} type="button" aria-pressed={f === filter} onClick={() => pick(f)}>
+              {f === "all" ? "Everything" : f === "house" ? "Houses" : KIND_LABEL[f]}
+            </button>
+          ))}
+        </div>
+        <div className="work">
+          <ul className="jobs">
+            {shown.map((p) => (
+              <li key={p.slug}>
+                <button type="button" className="job" aria-expanded={open === p.slug && !shut} onClick={(e) => show(p.slug, e)}>
+                  <img src={photoThumb(`${p.slug}-after`)} alt="" width={168} height={168} loading="lazy" decoding="async" />
+                  <span>
+                    <strong>{p.title}</strong>
+                    <span>{p.town}</span>
+                  </span>
+                  {(p.when ?? p.days) && (
+                    <span className="job-when">
+                      {(p.when ?? p.days)!.from}
+                      <em>{(p.when ?? p.days)!.to}</em>
+                    </span>
                   )}
-                </div>
-                <figcaption className="caption flex items-center justify-between mt-4">
-                  <span>{p.label}</span>
-                  <span>{p.location}</span>
-                </figcaption>
-              </motion.figure>
+                </button>
+                {open === p.slug && !shut && (
+                  <div className="job-open">
+                    <Sash pair={p} sizes={SIZES} priority={p.slug === FIRST} />
+                    {(p.when || p.note) && <p className="note">{p.when ? `${p.when.day}, 2026` : p.note}</p>}
+                  </div>
+                )}
+              </li>
             ))}
+            <li>
+              <a className="more" href="/commercial">
+                Offices and shops are on the commercial page
+              </a>
+            </li>
+          </ul>
+          <div className="work-window">
+            <Sash key={open} pair={pair(open)} sizes={SIZES} priority={open === FIRST} />
+            <p className="cap">
+              <b>{pair(open).title}</b>
+              {pair(open).town}
+              {pair(open).when && `, ${pair(open).when!.day}, 2026`}
+              {pair(open).note && `. ${pair(open).note}`}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 md:py-24">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="surface rounded-3xl p-8 md:p-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative overflow-hidden"
-          >
-            <div
-              aria-hidden
-              className="absolute inset-0 pointer-events-none"
-              style={{ background: "radial-gradient(ellipse 50% 80% at 85% 20%, hsl(var(--ember) / 0.10), transparent)" }}
-            />
-            <div className="relative">
-              <h2 className="font-display font-semibold text-3xl md:text-5xl tracking-[-0.03em] text-bone mb-3">
-                Want results like these at{" "}
-                <span className="accent-serif text-ember-gradient">your home?</span>
-              </h2>
-              <p className="text-bone-dim">Free, no-pressure quotes. Usually same day.</p>
-            </div>
-            <div className="relative flex flex-wrap gap-3 shrink-0">
-              <a
-                href="/#contact"
-                className="group bg-ember text-carbon px-6 py-3.5 rounded-full font-display font-semibold text-sm flex items-center gap-2 hover:bg-ember-bright glow-ember-sm transition-colors duration-200"
-              >
-                Free Quote
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-              </a>
-              <a
-                href="tel:+12625153083"
-                className="glass text-bone px-6 py-3.5 rounded-full font-display font-medium text-sm flex items-center gap-2 hover:border-bone/25 transition-colors duration-200"
-              >
-                <Phone className="w-3.5 h-3.5 text-ember" /> Call
-              </a>
-              <a
-                href="sms:+12625153083"
-                className="glass text-bone px-6 py-3.5 rounded-full font-display font-medium text-sm flex items-center gap-2 hover:border-bone/25 transition-colors duration-200"
-              >
-                <MessageCircle className="w-3.5 h-3.5 text-ember" /> Text
-              </a>
-            </div>
-          </motion.div>
-        </div>
+      <section className="part wrap" aria-labelledby="watch-h">
+        <h2 id="watch-h">Watch us work</h2>
+        <ul className="strip" style={{ "--n": REEL.length } as React.CSSProperties} tabIndex={0} aria-label="Clips from our jobs">
+          {REEL.map((name) => (
+            <li key={name}>
+              <div className="win">
+                <div className="pane">
+                  <Film name={name} />
+                </div>
+              </div>
+              <p className="cap">
+                <b>{CLIPS[name].title}</b>
+                {CLIPS[name].town}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <Footer />
-    </div>
+      <Reviews kind="house" />
+      <Quote />
+      <div className="tail" />
+    </Page>
   );
 };
 

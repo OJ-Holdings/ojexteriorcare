@@ -1,176 +1,176 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Phone, Check } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import ContactForm from "@/components/ContactForm";
-import { LucideIcon } from "lucide-react";
+import { Check } from "lucide-react";
+import { CITY_PAGES } from "@/config/business";
+import { PRICES, SERVICES, service } from "@/content/services";
+import { CLIPS, pair } from "@/content/work";
+import Acts, { Stars } from "./site/Acts";
+import Faqs from "./site/Faqs";
+import Film from "./site/Film";
+import Page from "./site/Page";
+import Push from "./site/Push";
+import Quote from "./site/Quote";
+import Reviews from "./site/Reviews";
+import Sash from "./site/Sash";
+import Squeegee from "./site/Squeegee";
 
-interface ServicePageProps {
-  title: string;
-  tagline: string;
-  description: string;
-  priceRange: string;
-  icon: LucideIcon;
-  benefits: string[];
-  includes: string[];
-  faqs: { q: string; a: string }[];
-}
+const Clips = ({ names }: { names: (typeof SERVICES)[number]["clips"] }) => (
+  <ul className="strip" style={{ "--n": names.length } as React.CSSProperties} tabIndex={0} aria-label="Clips from our jobs">
+    {names.map((name) => (
+      <li key={name}>
+        <div className="win">
+          <div className="pane">
+            <Film name={name} />
+          </div>
+        </div>
+        <p className="cap">
+          <b>{CLIPS[name].title}</b>
+          {CLIPS[name].town}
+        </p>
+      </li>
+    ))}
+  </ul>
+);
 
-const ServicePage = ({
-  title,
-  tagline,
-  description,
-  priceRange,
-  icon: Icon,
-  benefits,
-  includes,
-  faqs,
-}: ServicePageProps) => {
+const ServicePage = ({ path }: { path: string }) => {
+  const s = service(path);
+  const price = PRICES.find((p) => p.name === s.priceRow)!;
+  const windows = path === "/services/window-cleaning";
+  const driveway = path === "/services/driveway-pressure-washing";
   return (
-    <div className="min-h-screen bg-carbon">
-      <div className="fixed top-0 inset-x-0 z-50">
-        <Header />
-      </div>
-
-      {/* Hero */}
-      <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 overflow-hidden grain">
-        <div
-          aria-hidden
-          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, hsl(var(--ember) / 0.10) 0%, transparent 65%)", filter: "blur(60px)" }}
-        />
-        <div className="container relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
-            <div className="glass rounded-full px-4 py-2 flex items-center gap-2.5 w-fit mb-8">
-              <Icon className="w-3.5 h-3.5 text-ember" strokeWidth={1.5} />
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone/90">
-                Service &middot; Southeast WI
-              </span>
-            </div>
-            <h1 className="font-display font-semibold text-5xl md:text-7xl leading-[1.0] tracking-[-0.04em] text-bone mb-6 max-w-4xl">
-              {title}
-              <span className="accent-serif text-ember-gradient">.</span>
-            </h1>
-            <p className="text-bone-dim text-lg md:text-xl max-w-2xl mb-5 leading-relaxed">{tagline}</p>
-            <p className="font-mono text-sm text-ember font-semibold mb-10">
-              Starting from {priceRange}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="#contact"
-                className="group btn-shine bg-ember text-carbon px-8 py-4 rounded-full font-display font-semibold text-base flex items-center gap-2.5 hover:bg-ember-bright glow-ember-sm transition-colors duration-200"
-              >
-                Get a Free Quote
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
-              </a>
-              <a
-                href="tel:+12625153083"
-                className="glass text-bone px-8 py-4 rounded-full font-display font-medium text-base flex items-center gap-2.5 hover:border-bone/25 transition-colors duration-200"
-              >
-                <Phone className="w-4 h-4 text-ember" /> (262) 515-3083
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Description + includes */}
-      <section className="py-16 md:py-24 bg-carbon-2/50">
-        <div className="container">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-              <span className="eyebrow block mb-5">About This Service</span>
-              <p className="font-serif text-xl md:text-2xl text-bone/85 leading-relaxed">{description}</p>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1, duration: 0.5 }}>
-              <span className="eyebrow block mb-5">What&rsquo;s Included</span>
-              <ul className="border-t border-bone/10">
-                {includes.map((item, i) => (
-                  <li key={item} className="flex items-center gap-4 py-3.5 border-b border-bone/10">
-                    <span className="font-mono text-[10px] text-bone-dim tabular-nums shrink-0">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-sm text-bone leading-relaxed flex-1">{item}</span>
-                    <Check className="w-4 h-4 text-leaf shrink-0" />
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+    <Page>
+      <section className="intro">
+        <div className="wrap intro-grid">
+          <div>
+            <h1>{s.h1}</h1>
+            <p className="lede">{s.lede}</p>
+            <Stars />
+            <Acts />
           </div>
+          <div>{windows ? <Squeegee priority /> : "pair" in s.hero && <Sash pair={pair(s.hero.pair)} shape={1} sizes="(min-width: 1024px) 540px, 66vw" priority />}</div>
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="py-16 md:py-24">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <span className="eyebrow eyebrow-dim block mb-4">Why It&rsquo;s Worth It</span>
-            <h2 className="font-display font-semibold text-3xl md:text-5xl tracking-[-0.03em] text-bone">
-              The case for{" "}
-              <span className="accent-serif text-ember-gradient">doing it right.</span>
-            </h2>
-          </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {benefits.map((b, i) => (
-              <motion.div
-                key={b}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.45 }}
-                className="surface rounded-2xl p-6 lift"
-              >
-                <span className="font-mono text-[10px] text-ember block mb-3">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="text-sm text-bone/85 leading-relaxed">{b}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQs */}
-      {faqs.length > 0 && (
-        <section className="py-16 md:py-24 bg-carbon-2/50">
-          <div className="container">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="max-w-3xl"
-            >
-              <span className="eyebrow eyebrow-dim block mb-4">Common Questions</span>
-              <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-[-0.03em] text-bone mb-10">
-                Asked &amp;{" "}
-                <span className="accent-serif text-ember-gradient">answered.</span>
-              </h2>
-              <div className="border-t border-bone/10">
-                {faqs.map((faq, i) => (
-                  <div key={faq.q} className="py-6 border-b border-bone/10">
-                    <h4 className="flex items-baseline gap-5 font-display font-medium text-lg md:text-xl tracking-[-0.01em] text-bone mb-2.5">
-                      <span className="font-mono text-[10px] text-bone-dim tabular-nums shrink-0">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      {faq.q}
-                    </h4>
-                    <p className="text-bone-dim text-sm leading-relaxed pl-[3.1rem]">{faq.a}</p>
-                  </div>
-                ))}
+      {windows && (
+        <section className="part film solo wrap" aria-label="Us washing windows">
+          <div>
+            <div className="win">
+              <div className="pane">
+                <Film name="film" />
               </div>
-            </motion.div>
+            </div>
+            <div className="sill" aria-hidden />
           </div>
         </section>
       )}
 
-      <ContactForm />
-      <Footer />
-    </div>
+      <section className="part duo wrap">
+        <div>
+          <h2>{s.problem.title}</h2>
+          {s.problem.text.map((t) => (
+            <p key={t} className="say">
+              {t}
+            </p>
+          ))}
+          <h3 className="gap">What you get</h3>
+          <ul className="tight">
+            {s.includes.map((i) => (
+              <li key={i}>
+                <Check size={18} strokeWidth={3} aria-hidden /> {i}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="price-box">
+          <h2>What it costs</h2>
+          <p className="big">{price.price}</p>
+          <ul className="costs">
+            {price.lines.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+            {!price.lines.some((l) => l.includes("minimum")) && <li>$150 minimum per visit</li>}
+          </ul>
+          <p className="note">The quote is free, and we never charge more than we quote.</p>
+          <a className="btn btn-go" href="#quote">
+            Get my price
+          </a>
+        </div>
+      </section>
+
+      {driveway && (
+        <Push title="That’s one pass.">
+          <p className="say">The dark part is years of dirt. The pale part is the concrete that was under it.</p>
+        </Push>
+      )}
+
+      {windows ? (
+        <section className="see" aria-labelledby="more-h">
+          <div className="wrap duo">
+            <Sash pair={pair(s.pairs[0])} />
+            <div>
+              <h2 id="more-h">Then look at the sill.</h2>
+              <p className="say">A house in Round Lake Park, Oct 23, with six minutes between the photos. We wipe down the sill and the frame along with the glass.</p>
+              <a className="more" href="/our-work">
+                See every before and after
+              </a>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="see" aria-labelledby="more-h">
+          <div className="wrap row-part">
+          <h2 id="more-h">Slide these up</h2>
+          <ul className={`cards ${{ 2: "two", 4: "four" }[s.pairs.length] ?? ""}`}>
+            {s.pairs.map(pair).map((p) => (
+              <li key={p.slug}>
+                <Sash pair={p} shape={1} sizes="(min-width: 1024px) 580px, 66vw" />
+                <p className="cap">
+                  <b>{p.title}</b>
+                  {p.town}
+                  {p.when && `, ${p.when.day}`}
+                  {p.note && `. ${p.note}`}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <a className="more" href="/our-work">
+            See every before and after
+          </a>
+          </div>
+        </section>
+      )}
+
+      <section className={`part wrap ${s.clips.length < 3 ? "watch" : ""}`} aria-labelledby="watch-h">
+        <div>
+          <h2 id="watch-h">Watch us work</h2>
+          <p className="say">Short clips from our own jobs.</p>
+        </div>
+        <Clips names={s.clips} />
+      </section>
+
+      <Reviews kind={s.review} />
+      <Quote preset={[s.pick]} title={s.ask} />
+
+      <section className="part ends wrap">
+        <Faqs items={s.faqs} />
+        <div>
+          <h2>Other things we clean</h2>
+          <ul className="links">
+            {[...SERVICES.filter((o) => o.path !== path), { path: "/commercial", name: "Commercial" }].map((o) => (
+              <li key={o.path}>
+                <a href={o.path}>{o.name}</a>
+              </li>
+            ))}
+          </ul>
+          <h2 className="gap">Where we work</h2>
+          <ul className="links">
+            {CITY_PAGES.map((c) => (
+              <li key={c.href}>
+                <a href={c.href}>{c.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </Page>
   );
 };
 

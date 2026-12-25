@@ -1,49 +1,166 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import TrustBar from "@/components/TrustBar";
-import BeforeAfter from "@/components/BeforeAfter";
-import Services from "@/components/Services";
-import FoundersStrip from "@/components/FoundersStrip";
-import Testimonials from "@/components/Testimonials";
-import Pricing from "@/components/Pricing";
-import Process from "@/components/Process";
-import ServiceArea from "@/components/ServiceArea";
-import FAQ from "@/components/FAQ";
-import ContactForm from "@/components/ContactForm";
-import Footer from "@/components/Footer";
-import FloatingCTA from "@/components/FloatingCTA";
-import PromoBanner from "@/components/PromoBanner";
-import SpringLockIn from "@/components/winter/SpringLockIn";
-import Snowfall from "@/components/winter/Snowfall";
-import { isWinterPhase, sectionNum } from "@/config/season";
+import { Check } from "lucide-react";
+import Acts, { Stars } from "@/components/site/Acts";
+import Faqs from "@/components/site/Faqs";
+import Film from "@/components/site/Film";
+import Page from "@/components/site/Page";
+import Photo from "@/components/site/Photo";
+import Prices from "@/components/site/Prices";
+import Quote from "@/components/site/Quote";
+import Reviews from "@/components/site/Reviews";
+import { Time } from "@/components/site/Sash";
+import Squeegee from "@/components/site/Squeegee";
+import Towns from "@/components/site/Towns";
+import Viewer from "@/components/site/Viewer";
+import { winterFaqs } from "@/config/season";
+import { HOME_FAQS } from "@/content/services";
+import { OFFICE_MORNING } from "@/content/work";
 import { useSeasonPhase } from "@/hooks/use-season-phase";
+
+const BUSINESS_FACTS = ["Before you open, in the evening, or on a day you’re closed", "One time, monthly or quarterly, with no long-term contract", "$1M general liability, and we’ll send the certificate", "Second-story glass from the ground, with a pole"];
 
 const Index = () => {
   const phase = useSeasonPhase();
-  const winter = isWinterPhase(phase);
-
   return (
-    <div className="min-h-screen bg-background">
-      <div className="fixed top-0 inset-x-0 z-50">
-        <PromoBanner />
-        <Header />
-      </div>
-      <Hero />
-      <TrustBar />
-      <BeforeAfter />
-      <Services />
-      <FoundersStrip />
-      <Testimonials />
-      <Pricing />
-      {winter && <SpringLockIn />}
-      <Process />
-      <ServiceArea />
-      <FAQ />
-      <ContactForm sectionNumber={sectionNum(8, phase)} />
-      <Footer />
-      <FloatingCTA />
-      {winter && <Snowfall />}
-    </div>
+    <Page>
+      <section className="hero">
+        <div className="hero-window">
+          <div className="win">
+            <div className="pane">
+              <Film name="inside" priority hold={2500} />
+              <p className="tape">That’s Jacob, washing this window.</p>
+            </div>
+          </div>
+        </div>
+        <div className="sill hero-sill" aria-hidden />
+        <div className="hero-words">
+          <h1>
+            <span className="shout">
+              See out <i>again.</i>
+            </span>{" "}
+            <span className="lede">Window cleaning, house washing and pressure washing around Kenosha, by Oscar and Jacob.</span>
+          </h1>
+          <Stars />
+          <p className="biz-line">
+            Insured. Homes, <a href="/commercial">offices and storefronts</a>.
+          </p>
+          <Acts />
+        </div>
+      </section>
+
+      <section className="part turn wrap" aria-labelledby="turn-h">
+        <div className="turn-head">
+          <h2 id="turn-h">Your turn.</h2>
+          <p className="say">Drag across the glass. It’s a squeegee.</p>
+        </div>
+        <div className="turn-glass">
+          <Squeegee />
+        </div>
+        <ul className="costs turn-costs">
+          <li>
+            Up to 10 windows <b>$75 to $125</b>
+          </li>
+          <li>
+            Whole house <b>$150 to $250</b>
+          </li>
+          <li>
+            Minimum per visit <b>$150</b>
+          </li>
+          <li className="under">Only a few windows? The visit is $150, so add a walkway or the front steps.</li>
+        </ul>
+      </section>
+
+      <section className="part film wrap" aria-labelledby="film-h">
+        <div>
+          <div className="win">
+            <div className="pane">
+              <Film name="film" />
+            </div>
+          </div>
+          <div className="sill" aria-hidden />
+        </div>
+        <div className="film-words">
+          <h2 id="film-h">That was one pane. We’ll get the rest.</h2>
+          <p className="say">Second-story windows from the ground, with a pole. Insides and screens too, if you ask.</p>
+          <a className="more" href="/services/window-cleaning">
+            More about window cleaning
+          </a>
+        </div>
+      </section>
+
+      <section className="see" id="services" aria-labelledby="see-h">
+        <div className="wrap">
+          <h2 id="see-h">What else can you see from in there?</h2>
+          <Viewer />
+          <p>
+            <a className="more" href="/our-work">
+              See every before and after
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section className="part us wrap" aria-labelledby="us-h">
+        <div>
+          <div className="win">
+            <div className="pane">
+              <Photo name="founders" alt="Oscar and Jacob standing outside on a sunny evening" ratio={3 / 4} sizes="(min-width: 1024px) 560px, 66vw" />
+            </div>
+          </div>
+          <div className="sill" aria-hidden />
+        </div>
+        <div>
+          <h2 id="us-h">It’s Oscar and Jacob.</h2>
+          <p className="say">The O and the J. We both grew up around Kenosha, and we started this in 2025. When you call or text, one of us answers.</p>
+          <a className="more" href="/about">
+            More about us
+          </a>
+        </div>
+      </section>
+
+      <Reviews />
+
+      <section className="night" aria-labelledby="night-h">
+        <div className="wrap">
+          <h2 id="night-h">Run a building? We were at this one by 7:43.</h2>
+          <p className="say">An office in Union Grove, on a Saturday in November. The times are from our camera.</p>
+          <ol className="day" tabIndex={0} aria-label="One Saturday at an office, in photos">
+            {OFFICE_MORNING.map((m) => (
+              <li key={m.at}>
+                <p className="clock">
+                  <Time at={m.at} />
+                </p>
+                <div className="win">
+                  <div className="pane">
+                    <Photo name={m.photo} alt={m.alt} ratio={m.ratio} sizes="(min-width: 1024px) 400px, 70vw" />
+                  </div>
+                </div>
+                <p>{m.text}</p>
+              </li>
+            ))}
+          </ol>
+          <ul className="facts">
+            {BUSINESS_FACTS.map((f) => (
+              <li key={f}>
+                <Check size={20} strokeWidth={3} aria-hidden /> {f}
+              </li>
+            ))}
+          </ul>
+          <p className="night-go">
+            <a className="btn btn-go" href="/commercial">
+              See commercial work
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <Quote />
+      <Prices />
+
+      <section className="part ends wrap">
+        <Faqs items={[...HOME_FAQS, ...winterFaqs(phase)]} />
+        <Towns />
+      </section>
+    </Page>
   );
 };
 
