@@ -21,7 +21,7 @@ const Quote = ({ business = false, preset, title }: { business?: boolean; preset
     !business && (
       <p className={`offer ${where}`}>
         <b>10% off spring</b>
-        Book your spring 2027 date by Feb 28. No deposit, and the $150 visit minimum still applies.
+        Book your spring 2027 date by Feb 28. No deposit for homeowners, and the $150 visit minimum still applies.
         {phase === "lastcall" && (
           <>
             {" "}

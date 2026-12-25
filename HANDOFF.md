@@ -11,6 +11,7 @@ Not merged and not deployed. Jacob and Oscar look first.
 
 ## Rules that don't change
 - Text consent wording, Privacy and Terms, prices, offer dates in `src/config/season.ts`, what the forms send, prerendering, sitemap and real 404s.
+- The spring offer says "No deposit for homeowners", not just "No deposit", because a big commercial job may need one (Jacob, Dec 24, 2026). Quotes come back "usually within the hour", never "same day".
 - Towns only where the photo's own location proves it. Milwaukee city, Waukesha County and Zion have no proven jobs yet.
 
 ## How the pieces fit

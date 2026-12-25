@@ -83,7 +83,7 @@ export const BANNER: Record<SeasonPhase, BannerCopy> = {
   },
   winter: {
     pill: "Off-season",
-    text: "Lock in your spring 2027 spot by Feb 28 and get 10% off. No deposit.",
+    text: "Lock in your spring 2027 spot by Feb 28 and get 10% off. No deposit for homeowners.",
     textShort: "Spring 2027: 10% off, book by Feb 28.",
     cta: "Book now",
     ctaShort: "Book",
@@ -156,7 +156,7 @@ export function winterFaqs(phase: SeasonPhase): { q: string; a: string }[] {
     },
     {
       q: "How does the spring discount work?",
-      a: "Book your spring 2027 service by Feb 28 and you get 10% off your quote. No deposit, we just put you on the calendar with a real date. The $150 visit minimum still applies.",
+      a: "Book your spring 2027 service by Feb 28 and you get 10% off your quote. No deposit for homeowners, we just put you on the calendar with a real date. The $150 visit minimum still applies.",
     },
   ];
 }
