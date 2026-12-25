@@ -1,6 +1,30 @@
 # Site v3 handoff
 
-Branch `feat/site-v3`, draft PR "Site v3: dark rebuild". Phase 1 (home, house washing, Kenosha) is built and waiting on Jacob. **Do not start phase 2 until Jacob says "go".**
+**WORK IN PROGRESS. Not ready to merge or go live.** Last updated December 25, 2026.
+
+Branch `feat/site-v3`, draft PR #9 "Site v3: dark rebuild". Phase 1 (home, house washing, Kenosha) is built and waiting on Jacob. **Do not start phase 2 until Jacob says "go".**
+
+## Where it stands
+- **Done:** the three phase 1 pages, both quote forms, the squeegee, the shared page parts, titles for every page, the tests. The full tests and the build passed on December 25.
+- **Half done:** the site as a whole. 14 pages still show a "not rebuilt yet" note: 5 services, 6 towns, commercial, our work, about. No page is stuck partway.
+- **Not checked yet:** a real phone (only a simulated one), Lighthouse on the Kenosha page, and a Vercel preview.
+- **Exact next step:** once Jacob says "go", build `/services/driveway-pressure-washing` with `ServicePage.tsx`, the same way as `src/pages/services/HouseWashing.tsx`, and move it off `"Soon"` in `src/pages/table.ts`. Then follow "What's left" below in order.
+
+## Waiting on Jacob or Oscar
+1. Jacob: look at the three pages, then say "go" or what to change.
+2. Jacob or Oscar: which towns are the `deck-crew` photo (first photo on home) and the `storefront-pole` photo from? They have no town until one of you says.
+3. Jacob: Vercel has not posted anything to GitHub since October 15, 2026, so PR #9 has no preview link. The live site did update a minute after the December 22 merge. Vercel's Deployments page may have a preview for `feat/site-v3`. No Vercel setting was touched.
+4. Jacob: when to close PR #8 (version 2), and when to merge. Neither happens without his word.
+
+## How to look at it
+In this folder run `npm run build`, then `npm run preview`, and open the address it prints. The forms there are real, so don't press send.
+
+## Only on Jacob's laptop (not on GitHub)
+Everything the site needs is on GitHub. These are extras in a temp folder that Windows may clear, and all can be made again:
+- Six full-size screenshots: `C:\Users\jacob\AppData\Local\Temp\claude\s\441898526572\scratchpad\shots\send\`
+- Browser check scripts (`act.cjs` for forms, squeegee and sliders with the network mocked, `shots.cjs`, `more.cjs`, `lib.cjs`, `serve.cjs`, `lh\run.mjs` for Lighthouse): `C:\Users\jacob\AppData\Local\Temp\claude\s\441898526572\scratchpad\`
+- Working copies of the gray deck originals (also in Drive, IMG_7066 and IMG_7071): `C:\Users\jacob\AppData\Local\Temp\claude\s\441898526572\scratchpad\orig\`
+- The pre-push hook that refuses main: `C:\Users\jacob\Desktop\oj-exterior-v2\.git\hooks\pre-push`. A fresh copy of the repo on another computer won't have it.
 
 ## Rules from Jacob that still hold
 - Never push to or merge into main (that puts it live), never merge any PR, only ever push `feat/site-v3`. A pre-push hook refuses main (it is in the shared git folder, so it covers the v2 folder too).
