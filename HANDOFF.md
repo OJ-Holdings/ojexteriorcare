@@ -17,13 +17,14 @@ Not merged and not deployed. Jacob and Oscar look first.
 - `src/content/work.ts` holds every before and after. `rest` is where the slider stops first, picked so the dirt shows. `sideBySide` is for pairs where the camera moved.
 - What a visitor taps ("Mine looks like that", the photo tiles) is one list in `src/lib/quote-picks.ts`. It lasts from page to page in that tab, fills in the form, and shows in the phone bar.
 - The form's styles load from `src/main.tsx` with the main stylesheet. If they load later, the page changes height and the Prices link lands in the wrong place.
-- The phone menu adds a step to the browser history so Back closes it.
+- The phone menu adds a step to the browser history so Back closes it. The form steps do the same (`src/hooks/use-steps.ts`), and typed answers stay in the tab until the request is sent (`src/lib/draft.ts`). The text consent box is never kept.
 - Photos: meter numbers, plates and house numbers are covered or cropped out, and so are people who aren't us. Check for them before adding one.
 
 ## Judged
 - Round 1: homeowner and property manager picked it over today's site and most of the five best sites. The designer didn't yet. Everything broken or private that they found is fixed.
-- Round 2: see the pull request.
+- Round 2: all three picked it over today's site. The designer still puts Apple ahead on finish and calls the Baumgartner site a tie. What they found is fixed, apart from the questions below and photos that wait for spring.
 
 ## Still open, for Jacob and Oscar
 - Third-floor glass, written quotes by email, "truck" on the About page, and whether far towns like Waukesha ever cost extra.
+- Can a building owner be named on the insurance certificate? What does the house wash cleaner do to plants? Does someone need to be home? People will ask, and the site doesn't say yet.
 - Prices that look off are listed in the pull request. None were changed.
