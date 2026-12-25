@@ -39,7 +39,7 @@ export const CITIES: CityContent[] = [
     ],
     workTitle: "Jobs like yours",
     workIntro: "The siding clip at the top is from Oak Creek. These are from our other jobs, each marked with its town.",
-    pairs: ["house-front", "walk-brick", "siding-roofline"],
+    pairs: ["front", "walk-brick", "siding-roofline"],
     clips: ["steps", "storefront"],
     services: [
       { path: "/services/house-washing", note: "Two-story duplexes start at $400." },
@@ -156,7 +156,7 @@ export const CITIES: CityContent[] = [
     ],
     workTitle: "Work in Racine County and next door",
     workIntro: "The office glass is in Union Grove. The rest are from Kenosha County, one town over.",
-    pairs: ["office-window", "shed-prairie", "walk-side"],
+    pairs: ["glass", "shed-prairie", "walk-side"],
     clips: ["office-glass", "house-rinse"],
     services: [
       { path: "/services/house-washing", note: "Tell us if it's aluminum, vinyl or painted wood." },
@@ -193,7 +193,7 @@ export const CITIES: CityContent[] = [
     ],
     workTitle: "Northern Illinois before and afters",
     workIntro: "Both of these are in northern Illinois.",
-    pairs: ["house-front", "deck-il"],
+    pairs: ["front", "deck-il"],
     clips: ["window-high", "deck-wash"],
     services: [
       { path: "/services/house-washing", note: "From $300 for one story." },

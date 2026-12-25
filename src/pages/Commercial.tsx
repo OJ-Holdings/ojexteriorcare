@@ -20,7 +20,7 @@ const facts = [
   "Monthly or quarterly service with no long-term contract.",
   "You deal with the owners, not a call center.",
 ];
-const office = pair("office-window");
+const office = pair("glass");
 
 const Commercial = () => (
   <Page quoteHref="#commercial-contact">
@@ -62,7 +62,7 @@ const Commercial = () => (
         <div className="mt-8 md:mt-11 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
           {(["before", "after"] as const).map((w) => (
             <div key={w} className="relative rounded-xl overflow-hidden aspect-[4/5]">
-              <Photo name={`office-window-${w}`} alt={`${w === "before" ? "Before" : "After"}: ${office[w]}`} ratio={4 / 5} sizes="(min-width: 768px) 400px, 46vw" className="w-full h-full object-cover" />
+              <Photo name={`glass-${w}`} alt={`${w === "before" ? "Before" : "After"}: ${office[w]}`} ratio={4 / 5} sizes="(min-width: 768px) 400px, 46vw" className="w-full h-full object-cover" />
               <span className={`tag tag-${w} absolute left-3 top-3`}>{w === "before" ? "Before" : "After"}</span>
             </div>
           ))}

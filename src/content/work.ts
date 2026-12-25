@@ -17,30 +17,34 @@ export type Pair = {
   /** The camera moved between the two, so show them next to each other instead of as a slider */
   sideBySide?: boolean;
   commercial?: boolean;
+  /** Camera times of the two photos, all in 2026. Only filled in when both originals were checked. */
+  when?: { day: string; from: string; to: string };
 };
 
 export type ClipInfo = { slug: string; title: string; town?: string; alt: string };
 
 const list: Pair[] = [
-  { slug: "siding-meter", kind: "house", title: "Algae on vinyl siding", town: "Salem Lakes, WI", ratio: 1, before: "gray siding covered in green algae around the electric meter", after: "the same siding, clean" },
+  { slug: "front", kind: "house", title: "Front of a two-story home", town: "Antioch, IL", ratio: 2 / 3, before: "cream siding between two white windows, streaked with green algae", after: "the same wall, clean", when: { day: "Oct 6", from: "1:50 PM", to: "2:52 PM" } },
+  { slug: "glass", kind: "windows", title: "Office window, one pane done", town: "Union Grove, WI", ratio: 4 / 5, commercial: true, before: "two office window panes covered in white water spots", after: "the left pane clear with trees reflected in it, the right pane still spotted", when: { day: "Nov 21", from: "11:26 AM", to: "11:32 AM" } },
+  { slug: "curve", kind: "walkway", title: "Curved front walk", town: "Kenosha, WI", ratio: 4 / 5, before: "front walk stained nearly black", after: "the same walk, bright and even", when: { day: "Apr 17", from: "3:33 PM", to: "5:50 PM" } },
+  { slug: "townhome", kind: "house", title: "Townhome entry", town: "Antioch, IL", ratio: 1, before: "gray siding with dark streaks around the front door", after: "the same entry, clean", when: { day: "Jun 3", from: "4:34 PM", to: "6:51 PM" } },
+  { slug: "siding-meter", kind: "house", title: "Algae on vinyl siding", town: "Salem Lakes, WI", ratio: 1, before: "gray siding covered in green algae around the electric meter", after: "the same siding, clean", when: { day: "Sep 16", from: "1:09 PM", to: "3:52 PM" } },
   { slug: "driveway-oil", kind: "driveway", title: "Stained driveway", town: "Pleasant Prairie, WI", ratio: 1, before: "concrete driveway with dark stains", after: "the same concrete, washed and even in color" },
   { slug: "patio-pergola", kind: "patio", title: "Patio under a pergola", town: "Kenosha, WI", ratio: 4 / 3, before: "patio dark with dirt and algae", after: "the same patio, bright again" },
-  { slug: "deck-il", kind: "deck", title: "Gray, green deck boards", town: "Northern Illinois", ratio: 4 / 3, before: "deck boards covered in green and gray buildup", after: "the same boards, clean" },
-  { slug: "walk-brick", kind: "walkway", title: "Front walk", town: "Kenosha, WI", ratio: 4 / 5, before: "walkway dark with buildup", after: "the same walkway, clean" },
-  { slug: "siding-corner", kind: "house", title: "Shaded corner of the house", town: "Salem Lakes, WI", ratio: 1, before: "corner of a house with green siding", after: "the same corner, clean" },
-  { slug: "siding-roofline", kind: "house", title: "Siding up to the roofline", town: "Salem Lakes, WI", ratio: 1, before: "algae on siding below the roofline", after: "the same siding, clean" },
-  { slug: "house-front", kind: "house", title: "Front of a two-story home", town: "Antioch, IL", ratio: 4 / 5, sideBySide: true, before: "white two-story home with green algae on the siding", after: "the front of the same home, clean" },
-  { slug: "shed-kenosha", kind: "house", title: "Backyard shed", town: "Kenosha, WI", ratio: 1, before: "shed siding with green algae", after: "the same shed, clean" },
-  { slug: "shed-prairie", kind: "house", title: "Shed siding", town: "Pleasant Prairie, WI", ratio: 1, before: "shed with dirty siding", after: "the same shed, clean" },
-  { slug: "driveway-moss", kind: "driveway", title: "Driveway along the garage", town: "Kenosha, WI", ratio: 4 / 5, sideBySide: true, before: "driveway with moss, dirt and dark spots", after: "the driveway after washing" },
-  { slug: "patio-round", kind: "patio", title: "Round patio", town: "Kenosha, WI", ratio: 4 / 3, before: "round patio dark with buildup", after: "the same patio, clean" },
-  { slug: "patio-aggregate", kind: "patio", title: "Aggregate patio", town: "Kenosha, WI", ratio: 4 / 3, before: "stone aggregate patio with dark buildup", after: "the same patio with the stone showing again" },
-  { slug: "patio-antioch", kind: "patio", title: "Backyard patio", town: "Antioch, IL", ratio: 4 / 5, beforeLabel: "Cleaner soaking in", before: "patio with cleaner soaking into the algae", after: "the same patio, rinsed and clean" },
-  { slug: "deck-kenosha", kind: "deck", title: "Deck and railing", town: "Kenosha, WI", ratio: 4 / 5, before: "deck with dirt and algae", after: "the same deck, clean" },
-  { slug: "deck-steps", kind: "deck", title: "Deck steps", town: "Kenosha, WI", ratio: 4 / 5, before: "deck steps with green buildup", after: "the same steps, clean" },
-  { slug: "walk-ac", kind: "walkway", title: "Side yard walkway", town: "Kenosha, WI", ratio: 4 / 5, before: "concrete walk dark with algae", after: "the same walk, clean" },
-  { slug: "walk-side", kind: "walkway", title: "Walk along the house", town: "Kenosha, WI", ratio: 4 / 5, before: "narrow concrete walk with buildup", after: "the same walk, clean" },
-  { slug: "office-window", kind: "windows", title: "Office windows", town: "Union Grove, WI", ratio: 4 / 5, sideBySide: true, commercial: true, before: "office window with a cloudy film across the glass", after: "the same office windows, clear" },
+  { slug: "deck-il", kind: "deck", title: "Gray, green deck boards", town: "Northern Illinois", ratio: 4 / 3, before: "deck boards covered in green and gray buildup", after: "the same boards, clean", when: { day: "Oct 6", from: "4:23 PM", to: "6:07 PM" } },
+  { slug: "walk-brick", kind: "walkway", title: "Front walk", town: "Kenosha, WI", ratio: 4 / 5, before: "walkway dark with buildup", after: "the same walkway, clean", when: { day: "Apr 17", from: "3:33 PM", to: "5:50 PM" } },
+  { slug: "siding-corner", kind: "house", title: "Shaded corner of the house", town: "Salem Lakes, WI", ratio: 1, before: "corner of a house with green siding", after: "the same corner, clean", when: { day: "Sep 16", from: "1:09 PM", to: "3:52 PM" } },
+  { slug: "siding-roofline", kind: "house", title: "Siding up to the roofline", town: "Salem Lakes, WI", ratio: 1, before: "algae on siding below the roofline", after: "the same siding, clean", when: { day: "Sep 16", from: "1:09 PM", to: "3:52 PM" } },
+  { slug: "shed-kenosha", kind: "house", title: "Backyard shed", town: "Kenosha, WI", ratio: 1, before: "shed siding with green algae", after: "the same shed, clean", when: { day: "Jun 18", from: "5:59 PM", to: "6:02 PM" } },
+  { slug: "shed-prairie", kind: "house", title: "Shed siding", town: "Pleasant Prairie, WI", ratio: 1, before: "shed with dirty siding", after: "the same shed, clean", when: { day: "Jul 29", from: "9:49 AM", to: "11:26 AM" } },
+  { slug: "driveway-moss", kind: "driveway", title: "Driveway along the garage", town: "Kenosha, WI", ratio: 4 / 5, sideBySide: true, before: "driveway with moss, dirt and dark spots", after: "the driveway after washing", when: { day: "May 3", from: "1:06 PM", to: "4:31 PM" } },
+  { slug: "patio-round", kind: "patio", title: "Round patio", town: "Kenosha, WI", ratio: 4 / 3, before: "round patio dark with buildup", after: "the same patio, clean", when: { day: "Jul 16", from: "2:01 PM", to: "2:41 PM" } },
+  { slug: "patio-aggregate", kind: "patio", title: "Aggregate patio", town: "Kenosha, WI", ratio: 4 / 3, before: "stone aggregate patio with dark buildup", after: "the same patio with the stone showing again", when: { day: "Jun 2", from: "10:27 AM", to: "11:02 AM" } },
+  { slug: "patio-antioch", kind: "patio", title: "Backyard patio", town: "Antioch, IL", ratio: 4 / 5, beforeLabel: "Cleaner soaking in", before: "patio with cleaner soaking into the algae", after: "the same patio, rinsed and clean", when: { day: "Mar 28", from: "2:04 PM", to: "3:20 PM" } },
+  { slug: "deck-kenosha", kind: "deck", title: "Deck and railing", town: "Kenosha, WI", ratio: 4 / 5, before: "deck with dirt and algae", after: "the same deck, clean", when: { day: "Jul 7", from: "9:33 AM", to: "12:30 PM" } },
+  { slug: "deck-steps", kind: "deck", title: "Deck steps", town: "Kenosha, WI", ratio: 4 / 5, before: "deck steps with green buildup", after: "the same steps, clean", when: { day: "Jul 7", from: "9:33 AM", to: "12:28 PM" } },
+  { slug: "walk-ac", kind: "walkway", title: "Side yard walkway", town: "Kenosha, WI", ratio: 4 / 5, before: "concrete walk dark with algae", after: "the same walk, clean", when: { day: "Jul 8", from: "2:33 PM", to: "2:52 PM" } },
+  { slug: "walk-side", kind: "walkway", title: "Walk along the house", town: "Kenosha, WI", ratio: 4 / 5, before: "narrow concrete walk with buildup", after: "the same walk, clean", when: { day: "Jun 18", from: "6:12 PM", to: "6:55 PM" } },
 ];
 
 export const PAIRS = list;
@@ -59,7 +63,7 @@ export const KIND_LABEL: Record<WorkKind, string> = {
   windows: "Windows",
 };
 
-export type ClipName = "house-rinse" | "window-high" | "office-glass" | "driveway-cleaner" | "deck-wash" | "storefront" | "steps" | "oak-creek" | "racine";
+export type ClipName = "house-rinse" | "window-high" | "office-glass" | "driveway-cleaner" | "deck-wash" | "storefront" | "steps" | "oak-creek" | "racine" | "inside" | "pole-house" | "brush" | "stripe" | "stripe-scrub";
 export const CLIPS: Record<ClipName, ClipInfo> = {
   "house-rinse": { slug: "house-rinse", title: "Rinsing siding", town: "Kenosha", alt: "One of us rinsing gray siding from the ground" },
   "window-high": { slug: "window-high", title: "Second-story windows, from the ground", town: "Pleasant Prairie", alt: "A long pole brushing a second-story window" },
@@ -70,4 +74,9 @@ export const CLIPS: Record<ClipName, ClipInfo> = {
   steps: { slug: "steps", title: "Dirt coming off concrete steps", alt: "Water stripping dark dirt off concrete steps" },
   "oak-creek": { slug: "oak-creek", title: "Washing siding", town: "Oak Creek", alt: "One of us washing the side of a cream-colored house" },
   racine: { slug: "racine", title: "Washing siding", town: "Racine", alt: "A spray wand washing white siding above a garage door" },
+  inside: { slug: "inside", title: "Seen from inside", alt: "Seen from inside a house: Jacob, outside in the sun, washing the window with a pink scrubber and smiling" },
+  "pole-house": { slug: "pole-house", title: "Second-story windows, no ladder", town: "Kenosha", alt: "Oscar in an orange shirt reaching a second-story window with a long pole on a sunny day" },
+  brush: { slug: "brush", title: "Brushing a porch window", town: "Round Lake Park", alt: "A green brush sweeping across a window with water running down the glass" },
+  stripe: { slug: "stripe", title: "Clean stripe in a driveway", alt: "A round surface cleaner leaving a pale clean stripe through dark concrete" },
+  "stripe-scrub": { slug: "stripe-scrub", title: "Clean stripe, frame by frame", alt: "A round surface cleaner leaving a pale clean stripe through dark concrete" },
 };

@@ -57,7 +57,7 @@ export const SERVICES: ServiceContent[] = [
       ],
     },
     includes: ["Siding, trim and soffits", "Cleaner that lifts algae, dirt and mildew", "Low pressure rinse, top to bottom", "A walk around the house with you when we're done"],
-    pairs: ["siding-corner", "siding-roofline", "house-front", "shed-kenosha"],
+    pairs: ["siding-corner", "siding-roofline", "front", "shed-kenosha"],
     clips: ["house-rinse", "oak-creek"],
     review: "house",
     faqs: [
@@ -116,7 +116,7 @@ export const SERVICES: ServiceContent[] = [
       ],
     },
     includes: ["Every outside pane we can safely reach", "Sills and frames wiped down", "Second-story windows, washed from the ground with a pole", "Inside glass, if you want it", "Screens, if you ask"],
-    pairs: ["office-window"],
+    pairs: ["glass"],
     clips: ["storefront", "office-glass"],
     review: "windows",
     faqs: [
