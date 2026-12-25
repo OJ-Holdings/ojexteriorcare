@@ -16,6 +16,7 @@
 .qf-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .qf-tile { position: relative; display: block; cursor: pointer; border-radius: var(--qf-round); background: var(--qf-pick); box-shadow: 0 0 0 1px var(--qf-line); overflow: hidden; }
 .qf .qf-tile picture, .qf .qf-tile picture > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.qf-tile > span { overflow-wrap: anywhere; text-align: center; }
 .qf-tile > span, .qf-chip > span { display: flex; align-items: center; justify-content: center; min-height: 46px; font-weight: 700; font-size: 16px; }
 .qf-tile input, .qf-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .qf-check { width: 0; height: 17px; flex: none; opacity: 0; }
@@ -54,6 +55,8 @@
 .qf-go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; margin-top: 18px; padding: 12px 22px; font: inherit; font-size: 19px; font-weight: 800; color: var(--qf-on-accent); background: var(--qf-accent); border: 0; border-radius: var(--qf-round); cursor: pointer; transition: transform .15s, filter .15s; }
 /* Nothing picked yet: skipping is allowed, but it isn't what we want people to press */
 .qf-go.qf-quiet { min-height: 48px; font-size: 17px; font-weight: 700; color: var(--qf-ink); background: none; text-decoration: underline; text-underline-offset: 4px; box-shadow: none; }
+/* On a short phone Next stays in view while they pick */
+.qf-float { position: sticky; bottom: 10px; z-index: 3; box-shadow: 0 0 0 6px var(--qf-bg), 0 10px 20px rgba(20, 32, 26, .25); }
 .qf-go:hover { filter: brightness(.93); }
 .qf-go:active { transform: scale(.985); }
 .qf-go:disabled { opacity: .55; cursor: default; }

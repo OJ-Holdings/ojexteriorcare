@@ -97,8 +97,9 @@ export const Area = ({ id, label, optional, error, ...input }: FieldProps & Text
   </Wrap>
 );
 
-export const NextButton = ({ children, ready, quiet }: { children: ReactNode; ready: boolean; quiet?: boolean }) => (
-  <button type="submit" className={quiet ? "qf-go qf-quiet" : "qf-go"} disabled={!ready}>
+/** `float` keeps it on screen on a short phone, once there's something to go on with */
+export const NextButton = ({ children, ready, quiet, float }: { children: ReactNode; ready: boolean; quiet?: boolean; float?: boolean }) => (
+  <button type="submit" className={quiet ? "qf-go qf-quiet" : float ? "qf-go qf-float" : "qf-go"} disabled={!ready}>
     {children} <ArrowRight className="w-5 h-5" aria-hidden />
   </button>
 );
@@ -118,13 +119,13 @@ export const SendButton = ({ busy, ready, children }: { busy: boolean; ready: bo
 export const TextTerms = () => (
   <p className="qf-terms">
     We only text you if you check the box above, and we never share your mobile number or text consent with third parties for marketing. See our{" "}
-    <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-of-service">Terms of Service</a>.
+    <a href="/privacy-policy" target="_blank">Privacy Policy</a> and <a href="/terms-of-service" target="_blank">Terms of Service</a>.
   </p>
 );
 
 export const Failed = () => (
   <p className="qf-error qf-failed" role="alert">
-    That didn't go through, and it's not your fault. Call <a href={TEL}>{PHONE_DISPLAY}</a> or <a href={SMS}>text us</a> and we'll take it from there.
+    That didn’t go through, and it’s not your fault. Call <a href={TEL}>{PHONE_DISPLAY}</a> or <a href={SMS}>text us</a> and we’ll take it from there.
   </p>
 );
 
