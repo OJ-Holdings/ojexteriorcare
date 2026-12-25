@@ -49,7 +49,7 @@
   display: grid;
   gap: 8px;
 }
-.qf-set legend {
+.qf-set legend:not(.sr-only) {
   margin-bottom: 10px;
 }
 .qf-tiles {
@@ -111,7 +111,7 @@ input:checked ~ span .qf-check {
   display: flex;
   flex-wrap: wrap;
 }
-.qf-chips legend {
+.qf-chips legend:not(.sr-only) {
   float: left;
   width: 100%;
 }

@@ -69,7 +69,7 @@ const SqueegeeGlass = forwardRef<GlassHandle, Props>(({ photo, clear, onReady, o
       if (onGlass(((x - spot.x) / spot.side) * 100, ((y - spot.y) / spot.side) * 100)) glass.current.add(n);
     }
     if (!isClear.current) paintSoap(c.getContext("2d")!, spot, dpr);
-    if (!used.current) put(w * 0.2, h * 0.36, 1);
+    if (!used.current) put(w * (w < 600 ? 0.34 : 0.2), h * 0.36, 1);
   }, [photo, put]);
 
   useEffect(() => {

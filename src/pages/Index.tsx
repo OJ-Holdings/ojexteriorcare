@@ -19,12 +19,22 @@ const Index = () => {
   const winter = winterFaqs(useSeasonPhase()).slice(0, 1);
   return (
     <Page>
-      <section className="hero">
+      <section className="hero hero-home">
         <div className="hero-photo">
           <Photo name="deck-crew" alt="One of us in an orange shirt washing a dark deck behind a gray house" ratio={4 / 5} sizes="(min-width: 900px) 52vw, 70vw" priority />
         </div>
         <div className="hero-words">
-          <h1>{headline("/")}</h1>
+          <h1>
+            {/* Each part stays on one line, so it never breaks in the middle of a service */}
+            {headline("/")
+              .split(/(?<=,) | (?=and )/)
+              .map((part, i) => (
+                <span key={part}>
+                  {i > 0 && " "}
+                  <span className="keep">{part}</span>
+                </span>
+              ))}
+          </h1>
           <p>We’re Oscar and Jacob. You’ll talk to one of us, get a price usually within the hour, and never pay more than we quote. Northern Illinois too.</p>
           <Rating />
           <Acts />
@@ -90,9 +100,6 @@ const Index = () => {
       </section>
 
       <section className="squeegee" aria-labelledby="sq-h">
-        <h2 id="sq-h" className="wrap">
-          Go ahead, clean it yourself.
-        </h2>
         <Squeegee />
       </section>
 

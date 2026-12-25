@@ -21,7 +21,7 @@ const Photo = ({ name, alt, ratio, sizes, className, priority = false }: PhotoPr
       width={800}
       height={Math.round(800 / ratio)}
       loading={priority ? "eager" : "lazy"}
-      decoding="async"
+      decoding={priority ? "sync" : "async"}
       {...(priority ? { fetchpriority: "high" } : {})}
       draggable={false}
       className={className}

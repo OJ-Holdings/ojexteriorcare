@@ -12,12 +12,23 @@ export default {
       fontFamily: {
         display: ["Archivo", "Arial", "sans-serif"],
         body: ["Instrument Sans", "Arial", "sans-serif"],
+        mono: ["Instrument Sans", "Arial", "sans-serif"], // no monospace labels on this site
       },
       colors: {
         carbon: { DEFAULT: color("carbon"), 2: color("carbon-2"), 3: color("carbon-3") },
         bone: { DEFAULT: color("bone"), dim: color("bone-dim") },
         ember: { DEFAULT: color("ember"), bright: color("ember-bright") },
         leaf: color("leaf"),
+        // The names those three pages use
+        background: color("carbon"),
+        foreground: color("bone"),
+        card: color("carbon-2"),
+        border: "hsl(var(--bone) / 0.16)",
+        secondary: color("carbon-3"),
+        muted: { DEFAULT: color("carbon-3"), foreground: color("bone-dim") },
+        primary: { DEFAULT: color("ember"), foreground: color("carbon") },
+        "gradient-orange": color("ember"),
+        destructive: "hsl(0 84% 68% / <alpha-value>)",
       },
     },
   },

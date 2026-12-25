@@ -98,27 +98,27 @@ export function paintSoap(out: CanvasRenderingContext2D, spot: Spot, dpr: number
   // Bubbles: loose ones everywhere, and crowded where suds gather
   g.globalCompositeOperation = "source-over";
   const crowds = Array.from({ length: 46 }, () => ({ x: r() * 80, y: 100 * r() ** 0.7, w: 2 + r() * 7, h: 1.5 + r() * 5 }));
-  for (let i = 0; i < 5200; i++) {
+  for (let i = 0; i < 7600; i++) {
     const crowd = i % 3 ? crowds[Math.floor(r() * crowds.length)] : null;
     const x = crowd ? crowd.x + (r() + r() + r() - 1.5) * crowd.w : r() * 82;
     const y = crowd ? crowd.y + (r() + r() + r() - 1.5) * crowd.h : r() * 102;
-    const size = 0.1 + 1.05 * r() ** (crowd ? 4 : 6);
+    const size = 0.09 + 0.86 * r() ** (crowd ? 4.8 : 7.5);
     if (!onGlass(x, y)) continue;
     g.beginPath();
     g.arc(x, y, size, 0, 7);
     g.fillStyle = milk(0.12 + r() * 0.2);
     g.fill();
-    g.lineWidth = Math.max(0.05, size * 0.13);
-    g.strokeStyle = `rgba(255,255,255,${0.35 + r() * 0.45})`;
+    g.lineWidth = Math.max(0.045, size * 0.1);
+    g.strokeStyle = `rgba(255,255,255,${0.22 + r() * 0.4})`;
     g.stroke();
     if (size < 0.28) continue;
     g.beginPath();
     g.arc(x, y, size * 0.82, 0.3, 2.2);
-    g.strokeStyle = "rgba(84,104,112,.3)";
+    g.strokeStyle = "rgba(84,104,112,.22)";
     g.stroke();
     g.beginPath();
     g.arc(x - size * 0.36, y - size * 0.4, size * 0.17, 0, 7);
-    g.fillStyle = "rgba(255,255,255,.9)";
+    g.fillStyle = "rgba(255,255,255,.75)";
     g.fill();
   }
 

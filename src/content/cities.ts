@@ -138,6 +138,7 @@ export const CITIES: CityContent[] = [
       { pair: "walk-ac", text: "A side yard walk by the AC unit. 19 minutes." },
       { pair: "patio-aggregate", text: "Pebbled patio. You can see the stones again." },
       { pair: "driveway-moss", text: "Moss and dirt along the garage. The camera moved, so these two sit side by side." },
+      { pair: "patio-round", text: "A round backyard patio. 40 minutes." },
       { clip: "pole-house", text: "Oscar on a set of upstairs windows." },
     ],
     services: [

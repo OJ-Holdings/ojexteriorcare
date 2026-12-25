@@ -44,6 +44,7 @@ const Squeegee = () => {
 
   return (
     <div className="sq">
+      <h2 id="sq-h">Go ahead, clean it yourself.</h2>
       <div className="sq-box" ref={photo}>
         <Photo name="casement-row" alt="A row of tall windows on a gray house, with trees, a driveway and pink flowers reflected in the clean glass" ratio={1} sizes="(min-width: 900px) 900px, 120vw" />
         {Glass && <Glass ref={glass} photo={photo} clear={clear} onReady={onReady} onClear={onClear} />}
