@@ -494,6 +494,14 @@ body { margin: 0; background: var(--wall); color: var(--ink); font: 400 17px/1.5
   .top-phone a { padding: 0 4px; font-size: 15px; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
+  /* Small laptops and sideways tablets: a little more room for the words beside a window or a form */
+  .intro-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 50px; }
+  .book { grid-template-columns: minmax(0, 1fr) 520px; gap: 50px; }
+  .book-words h2 { font-size: 56px; }
+  .watch { gap: 50px; }
+  .watch .strip { grid-template-columns: repeat(var(--n), 270px); }
+  .acts { gap: 10px; }
+  .acts .btn { padding-inline: 18px; font-size: 18px; white-space: nowrap; }
   .top-nav { gap: 16px; margin-left: 18px; }
   .top-nav a, .page .drop summary, .top-acts .num { font-size: 16px; }
   .top-acts { gap: 8px; }
