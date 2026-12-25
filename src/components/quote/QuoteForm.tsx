@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Snowflake } from "lucide-react";
 import SmsConsentCheckbox from "@/components/SmsConsentCheckbox";
 import { SMS } from "@/config/business";
 import { SPRING_LOCKIN_EVENT, WASHER_SERVICES, type Timing } from "@/config/season";
@@ -131,8 +130,8 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
   return (
     <form ref={form} onSubmit={submit} noValidate className="qf" aria-label="Free quote request">
       <Progress step={step} of={2} />
-      <Step on={step === 0} title="What needs cleaning?" hint="Tap everything that does.">
-        <Choices legend="What needs cleaning?" hideLegend options={SERVICE_TILES} picked={picks} type="checkbox" name="pick" onPick={(v) => choose(picks.includes(v) ? picks.filter((p) => p !== v) : [...picks, v])} />
+      <Step on={step === 0} title="What do you need cleaned?" hint="Tap everything you want a price for.">
+        <Choices legend="What do you need cleaned?" hideLegend options={SERVICE_TILES} picked={picks} type="checkbox" name="pick" onPick={(v) => choose(picks.includes(v) ? picks.filter((p) => p !== v) : [...picks, v])} />
         <Choices legend="Something else" hideLegend options={MORE_SERVICES} picked={picks} type="checkbox" name="pick" onPick={(v) => choose(picks.includes(v) ? picks.filter((p) => p !== v) : [...picks, v])} />
         {step === 0 && <NextButton ready={ready} quiet={!picks.length} float>{picks.length ? "Next" : "Not sure yet? Skip"}</NextButton>}
       </Step>
@@ -171,7 +170,7 @@ const QuoteForm = ({ preset = [] }: { preset?: string[] }) => {
         <SmsConsentCheckbox checked={smsConsent} onChange={setSmsConsent} />
         {phase === "winter" && (
           <p className="qf-season">
-            <Snowflake aria-hidden className="w-4 h-4" /> All bookings are for spring 2027. 10% off when you book by Feb 28.
+            All bookings are for spring 2027. 10% off when you book by Feb 28.
           </p>
         )}
         {state === "failed" && <Failed />}

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Snowflake } from "lucide-react";
 import SmsConsentCheckbox from "@/components/SmsConsentCheckbox";
 import { COMMERCIAL_SERVICES, HEIGHTS, WATER } from "@/content/quote";
 import { usePrerenderedForm } from "@/hooks/use-prerendered-form";
@@ -117,7 +116,7 @@ const CommercialQuoteForm = () => {
         <SmsConsentCheckbox checked={smsConsent} onChange={setSmsConsent} />
         {phase === "winter" && (
           <p className="qf-season">
-            <Snowflake aria-hidden className="w-4 h-4" /> We start back up in spring 2027. Ask now and we’ll put you on the calendar.
+            We start back up in spring 2027. Ask now and we’ll put you on the calendar.
           </p>
         )}
         {state === "failed" && <Failed />}

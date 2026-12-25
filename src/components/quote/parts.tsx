@@ -46,7 +46,7 @@ export const Choices = ({ legend, hideLegend, options, picked, onPick, type, nam
     {options.map((o) => (
       <label key={o.value} className={o.photo ? "qf-tile" : "qf-chip"}>
         <input type={type} name={type === "checkbox" ? `${name}:${o.value}` : name} value={o.value} checked={picked.includes(o.value)} onChange={() => onPick(o.value)} />
-        {o.photo && <Photo name={o.photo} alt="" ratio={o.ratio ?? 1} sizes="180px" />}
+        {o.photo && <Photo name={o.photo} alt="" ratio={o.ratio ?? 1} sizes="(min-width: 640px) 220px, 45vw" />}
         <span>
           <Check className="qf-check" aria-hidden strokeWidth={3} />
           {o.label}

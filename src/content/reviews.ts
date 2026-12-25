@@ -17,3 +17,6 @@ export const REVIEWS: { name: string; text: string; kind: ReviewKind }[] = [
   { name: "Dave", kind: "any", text: "Nice job. On time. Good communication." },
   { name: "Kathy Jurgens", kind: "any", text: "Great experience and great results!" },
 ];
+
+/** The longest review about this kind of job */
+export const reviewFor = (kind: ReviewKind) => REVIEWS.filter((r) => r.kind === kind).sort((a, b) => b.text.length - a.text.length)[0].name;

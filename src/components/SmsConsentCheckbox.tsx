@@ -6,24 +6,23 @@ interface SmsConsentCheckboxProps {
 }
 
 const SmsConsentCheckbox = ({ checked, onChange }: SmsConsentCheckboxProps) => (
-  <label className="flex items-start gap-3 cursor-pointer">
+  <label className="sms">
     <input
       type="checkbox"
       name="sms_consent"
       checked={checked}
       onChange={(e) => onChange(e.target.checked)}
-      className="mt-0.5 w-4 h-4 shrink-0 rounded border-bone/25 bg-carbon text-ember accent-ember focus:outline-none focus:ring-2 focus:ring-ember/20"
     />
-    <span className="text-bone-dim text-xs leading-relaxed">
+    <span>
       Yes, text me about my quote and appointments. I agree to receive text messages from OJ
       Exterior Care, including quote follow-ups, appointment confirmations and service reminders.
       Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for
       help. Consent is not a condition of purchase.{" "}
-      <a href="/privacy-policy" className="text-ember hover:text-ember-bright underline underline-offset-2">
+      <a href="/privacy-policy">
         Privacy Policy
       </a>{" "}
       &amp;{" "}
-      <a href="/terms-of-service" className="text-ember hover:text-ember-bright underline underline-offset-2">
+      <a href="/terms-of-service">
         Terms
       </a>
       .
