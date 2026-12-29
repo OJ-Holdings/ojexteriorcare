@@ -1,5 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
+// The website key is public, so anyone can call this. It only ever emails our own inbox, whatever the request asks for.
+const INBOX = "ojexteriorcare@gmail.com";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -10,7 +13,7 @@ serve(async (req) => {
     return new Response("ok", { headers: corsHeaders });
   }
 
-  const { templateData, recipientEmail } = await req.json();
+  const { templateData } = await req.json();
   const {
     name, phone, email, address, service, description, smsConsent,
     propertyType, businessName, waterAccess, recurringInterest,
@@ -35,7 +38,7 @@ serve(async (req) => {
     },
     body: JSON.stringify({
       from: "OJ Exterior Care <notifications@ojexteriorcare.com>",
-      to: [recipientEmail],
+      to: [INBOX],
       subject: `New ${isCommercial ? "Commercial " : ""}Quote Request – ${name}`,
       html: `
         <h2>New ${isCommercial ? "Commercial " : ""}Quote Request</h2>
